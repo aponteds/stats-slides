@@ -64,15 +64,15 @@ body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-in
 .lang button{font:inherit; font-size:.88rem; background:transparent; color:var(--nav-ink); border:0; padding:.25rem .65rem; cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--nav-ink); color:var(--nav-bg); font-weight:600}
 @media (max-width:700px){
-  div.top{flex-wrap:wrap; gap:.35rem .3rem; padding:.48rem 0 .55rem}
+  div.top{flex-wrap:wrap; gap:.35rem .25rem; padding:.48rem 0 .55rem}
   div.top > nav{order:3; flex:1 0 100%; justify-content:flex-start; padding-top:.1rem}
   .top > nav a{padding:.22rem .52rem .22rem .25rem; font-size:.85rem}
   .top .brand{display:none}
-  .top .lang button{padding:.2rem .38rem; font-size:.76rem}
-  .theme-btn{width:1.68rem; height:1.68rem; font-size:.82rem}
-  .top-right{gap:.25rem}
-  div.top .topics button{padding:.22rem .28rem; font-size:.76rem}
-  div.top .topics button b{font-size:.68rem; padding:.06rem .24rem}
+  .top .lang button{padding:.18rem .34rem; font-size:.74rem}
+  .theme-btn{width:1.62rem; height:1.62rem; font-size:.8rem}
+  .top-right{gap:.22rem}
+  div.top .topics button{padding:.18rem .2rem; font-size:.72rem}
+  div.top .topics button b{font-size:.64rem; padding:.06rem .18rem}
 }
 button:focus-visible, a:focus-visible, input:focus-visible{outline:3px solid var(--line); outline-offset:2px}
 h1{font-size:clamp(2rem,4.5vw,3.1rem); line-height:1.1; font-weight:600; margin:0 0 .75rem; letter-spacing:-.01em}
@@ -236,11 +236,15 @@ svg text.halo{paint-order:stroke; stroke:var(--paper); stroke-width:4px; stroke-
 .topic[hidden]{display:none}
 .top nav[hidden]{display:none}
 .topics{display:inline-flex; border:1.5px solid var(--nav-line); border-radius:12px; overflow:hidden; flex:none}
-.topics button{font:inherit; font-size:.95rem; background:transparent; color:var(--nav-ink); border:0; padding:.35rem .75rem; cursor:pointer; display:flex; align-items:center; gap:.45rem}
+.topics button{font:inherit; font-size:.92rem; background:transparent; color:var(--nav-ink); border:0; padding:.3rem .48rem; cursor:pointer; display:flex; align-items:center; gap:.4rem}
 .topics button + button{border-left:1.5px solid var(--nav-line)}
 .topics button b{font-family:"JetBrains Mono", monospace; font-size:.78rem; background:var(--nav-line); border-radius:6px; padding:.1rem .4rem}
 .topics button[aria-pressed="true"]{background:var(--nav-acc); color:#1B2A3A; font-weight:600}
 .topics button[aria-pressed="true"] b{background:#1B2A3A; color:var(--nav-acc)}
+.topics button.spec{border-left:2px solid rgba(243,217,118,.48)}
+.topics button.spec b{background:rgba(243,217,118,.22); color:var(--nav-acc)}
+.topics button.spec[aria-pressed="true"] b{background:#1B2A3A; color:var(--nav-acc)}
+.topics button.spec + button.spec{border-left:1.5px solid var(--nav-line)}
 @media (max-width:1700px){ .topics button span{display:none} .topics button[aria-pressed="true"] span{display:inline} }
 @media (max-width:1480px){ .topics button[aria-pressed="true"] span{display:none} }
 .codebox{display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap; margin:1rem 0 .5rem}
@@ -825,12 +829,75 @@ html .topic[data-topic="w08"]{scroll-behavior:smooth}
 .topic[data-topic="w11"] .srow label{display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; font-size:.96rem}
 .topic[data-topic="w11"] .srow label b{font-family:"JetBrains Mono", monospace}
 
+/* ===== R (Resumen) & E (Ejercicios) ===== */
+.re-head{display:flex; justify-content:space-between; align-items:baseline; gap:.8rem; flex-wrap:wrap}
+.re-jump{font-family:"JetBrains Mono", monospace; font-size:.8rem; font-weight:600; color:var(--line); text-decoration:none; padding:.22rem .68rem; border-radius:999px; border:1.5px solid var(--line); background:var(--paper); white-space:nowrap}
+.re-jump:hover{background:var(--line); color:var(--paper)}
+.res3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:1rem 0 1.25rem}
+@media (max-width:900px){ .res3{grid-template-columns:1fr} }
+.rcard{background:var(--paper); border:1px solid var(--grid); border-radius:14px; padding:1rem 1.15rem}
+.rcard.trap{border-color:var(--res); border-left:4px solid var(--res)}
+.rcard.rcode{border-left:4px solid var(--line)}
+.rcard h3{margin:0 0 .5rem; font-size:1.06rem; font-weight:600}
+.rcard.trap h3{color:var(--res)}
+.rcard.rcode h3{color:var(--line)}
+.rcard ul{margin:0; padding-left:1.15rem; font-size:.96rem}
+.rcard li{margin:.35rem 0}
+.rcard code{background:var(--bg); border:1px solid var(--grid); border-radius:4px; padding:.04rem .28rem; font-size:.82em}
+.fstrip{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:.8rem; margin:.9rem 0 1.1rem}
+.fbox{background:var(--paper); border:1px solid var(--grid); border-left:3px solid var(--line); border-radius:10px; padding:.65rem .9rem}
+.fbox .flbl{font-size:.86rem; color:var(--muted); margin-bottom:.2rem; display:block}
+.fbox .fmath{font-family:"Newsreader", Georgia, serif; font-size:1.05rem; line-height:1.95; overflow-x:auto}
+.topic[data-topic="res"] .sumt{margin:1rem 0}
+.topic[data-topic="res"] .sumt code{background:var(--bg); border:1px solid var(--grid); border-radius:4px; padding:.04rem .26rem; font-size:.82em}
+
+.scorebar{background:var(--paper); border:1px solid var(--grid); border-radius:14px; padding:1rem 1.25rem; margin:1rem 0 1.5rem; display:flex; flex-direction:column; gap:.75rem}
+.score-top{display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap}
+.score-nums{display:flex; align-items:baseline; gap:1.25rem; flex-wrap:wrap}
+.score-big{font-family:"JetBrains Mono", monospace; font-size:1.8rem; font-weight:600; color:var(--line); line-height:1}
+.score-big small{font-size:.55em; color:var(--muted); font-weight:400}
+.score-pills{display:flex; flex-wrap:wrap; gap:.45rem}
+.score-pills a{font-family:"JetBrains Mono", monospace; font-size:.8rem; text-decoration:none; color:var(--ink); background:var(--bg); border:1px solid var(--grid); border-radius:999px; padding:.22rem .7rem}
+.score-pills a.done{border-color:var(--ok); color:var(--ok); font-weight:600}
+.score-track{height:8px; background:var(--grid); border-radius:999px; overflow:hidden}
+.score-track i{display:block; height:100%; width:0; background:linear-gradient(90deg, var(--line), var(--ok)); transition:width .25s}
+
+.exlist{display:grid; gap:1.15rem; margin-top:1rem}
+.exitem{background:var(--paper); border:1px solid var(--grid); border-radius:14px; padding:1.15rem 1.3rem}
+.exitem.ok{border-color:var(--ok); border-left:4px solid var(--ok)}
+.exitem.ko{border-color:var(--res); border-left:4px solid var(--res)}
+.exmeta{display:flex; justify-content:space-between; align-items:center; gap:.6rem; flex-wrap:wrap; margin-bottom:.45rem}
+.exnum{font-family:"JetBrains Mono", monospace; font-size:.82rem; font-weight:600; color:var(--muted)}
+.extag{font-family:"JetBrains Mono", monospace; font-size:.74rem; padding:.12rem .55rem; border-radius:999px; border:1px solid var(--grid); background:var(--bg); color:var(--muted)}
+.extag.calc{color:var(--line); border-color:var(--line); background:var(--bar)}
+.extag.rout{color:var(--mean); border-color:var(--mean)}
+.extag.trap{color:var(--res); border-color:var(--res)}
+.exitem h3{margin:0 0 .45rem; font-size:1.12rem; font-weight:600; line-height:1.35}
+.exitem .exctx{margin:.3rem 0 .65rem; font-size:1rem}
+.exitem pre.rout{margin:.5rem 0 .75rem; background:var(--bg); border:1px solid var(--grid); border-left:3px solid var(--ink); border-radius:8px; padding:.7rem .9rem; overflow-x:auto; font-family:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size:.8rem; line-height:1.5}
+.exitem .exopts{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; margin:.65rem 0}
+@media (max-width:740px){ .exitem .exopts{grid-template-columns:1fr} }
+.exitem .exopts button{font:inherit; font-size:.96rem; text-align:left; background:var(--bg); color:var(--ink); border:1.5px solid var(--grid); border-radius:10px; padding:.6rem .85rem; cursor:pointer; display:grid; grid-template-columns:1.55rem 1fr; gap:.45rem; align-items:baseline; transition:border-color .15s, background .15s}
+.exitem .exopts button:hover{border-color:var(--line)}
+.exitem .exopts button b{font-family:"JetBrains Mono", monospace; font-size:.85rem; color:var(--muted)}
+.exitem .exopts button.right{border-color:var(--ok); background:rgba(46,125,79,.12)}
+.exitem .exopts button.right b{color:var(--ok)}
+.exitem .exopts button.wrong{border-color:var(--res); background:rgba(194,65,59,.11); opacity:.82}
+.exitem .exopts button.wrong b{color:var(--res)}
+.exacts{display:flex; gap:.55rem; flex-wrap:wrap; align-items:center; margin-top:.4rem}
+.exacts button{font:inherit; font-size:.86rem; background:transparent; color:var(--muted); border:1px solid var(--axis); border-radius:999px; padding:.2rem .7rem; cursor:pointer}
+.exacts button:hover{color:var(--ink); border-color:var(--ink)}
+.exhint{margin:.6rem 0 0; padding:.6rem .85rem; background:var(--bg); border-left:3px solid var(--mean); border-radius:8px; font-size:.95rem; color:var(--ink)}
+.exsol{margin:.65rem 0 0; padding:.75rem .95rem; background:var(--bg); border-left:3px solid var(--ok); border-radius:8px; font-size:.96rem; line-height:1.55}
+.exsol.bad{border-left-color:var(--res)}
+.exsol p{margin:.25rem 0}
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="topics" role="group" aria-label="Tema / Topic"><button data-topic="w07" aria-pressed="true"><b>W07</b><span data-i18n="tp7"></span></button><button data-topic="w08" aria-pressed="false"><b>W08</b><span data-i18n="tp8"></span></button><button data-topic="w09" aria-pressed="false"><b>W09</b><span data-i18n="tp9"></span></button><button data-topic="w10" aria-pressed="false"><b>W10</b><span data-i18n="tp10"></span></button><button data-topic="w11" aria-pressed="false"><b>W11</b><span data-i18n="tp11"></span></button></div>
+    <div class="topics" role="group" aria-label="Tema / Topic"><button data-topic="w07" aria-pressed="true"><b>W07</b><span data-i18n="tp7"></span></button><button data-topic="w08" aria-pressed="false"><b>W08</b><span data-i18n="tp8"></span></button><button data-topic="w09" aria-pressed="false"><b>W09</b><span data-i18n="tp9"></span></button><button data-topic="w10" aria-pressed="false"><b>W10</b><span data-i18n="tp10"></span></button><button data-topic="w11" aria-pressed="false"><b>W11</b><span data-i18n="tp11"></span></button><button class="spec" data-topic="res" aria-pressed="false" title="Resumen por temas / Summary"><b>R</b><span data-i18n="tpR"></span></button><button class="spec" data-topic="ex" aria-pressed="false" title="Ejercicios de examen / Practice"><b>E</b><span data-i18n="tpE"></span></button></div>
     <nav data-topic="w07">
       <a href="#mapa"><i>0</i><span data-i18n="n7a"></span></a><a href="#correlacion"><i>1</i><span data-i18n="n7b"></span></a><a href="#regresion"><i>2</i><span data-i18n="n7c"></span></a><a href="#contraste"><i>3</i><span data-i18n="n7d"></span></a><a href="#ajuste"><i>4</i><span data-i18n="n7e"></span></a><a href="#chuleta"><i>5</i><span data-i18n="n7f"></span></a>
     </nav>
@@ -845,6 +912,12 @@ html .topic[data-topic="w08"]{scroll-behavior:smooth}
     </nav>
     <nav data-topic="w11" hidden>
       <a href="#w11int"><i>1</i><span data-i18n="n11a"></span></a><a href="#w11der"><i>2</i><span data-i18n="n11b"></span></a><a href="#w11con"><i>3</i><span data-i18n="n11c"></span></a><a href="#w11quad"><i>4</i><span data-i18n="n11d"></span></a><a href="#w11age"><i>5</i><span data-i18n="n11e"></span></a><a href="#w11log"><i>6</i><span data-i18n="n11f"></span></a><a href="#w11sum"><i>7</i><span data-i18n="n11g"></span></a>
+    </nav>
+    <nav data-topic="res" hidden>
+      <a href="#r-w07"><i>W07</i><span data-i18n="nr7"></span></a><a href="#r-w08"><i>W08</i><span data-i18n="nr8"></span></a><a href="#r-w09"><i>W09</i><span data-i18n="nr9"></span></a><a href="#r-w10"><i>W10</i><span data-i18n="nr10"></span></a><a href="#r-w11"><i>W11</i><span data-i18n="nr11"></span></a><a href="#r-exam"><i>★</i><span data-i18n="nrx"></span></a>
+    </nav>
+    <nav data-topic="ex" hidden>
+      <a href="#e-w07"><i>W07</i><span data-i18n="nr7"></span></a><a href="#e-w08"><i>W08</i><span data-i18n="nr8"></span></a><a href="#e-w09"><i>W09</i><span data-i18n="nr9"></span></a><a href="#e-w10"><i>W10</i><span data-i18n="nr10"></span></a><a href="#e-w11"><i>W11</i><span data-i18n="nr11"></span></a>
     </nav>
     <div class="top-right">
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar tema / Toggle theme" title="Tema claro / oscuro"></button>
@@ -1959,6 +2032,17 @@ Coefficients:
   <p class="intro" data-i18n11="examP"></p>
   <div class="examgrid" id="w11Exam"></div>
 </div>
+<div class="topic" data-topic="res" hidden>
+  <h1 id="resTitle"></h1>
+  <p class="lede" id="resLede"></p>
+  <div id="resBody"></div>
+</div>
+<div class="topic" data-topic="ex" hidden>
+  <h1 id="exTitle"></h1>
+  <p class="lede" id="exLede"></p>
+  <div class="scorebar" id="exScore"></div>
+  <div id="exBody"></div>
+</div>
 </div>
 
 <dialog class="pop" id="pop" aria-labelledby="popT">
@@ -2300,9 +2384,10 @@ en:{
 Object.assign(T.es, {
   tp7:'Correlación', tp8:'R² y supuestos', t7doc:'Statistics I · Correlación y regresión bivariada', t8doc:'Statistics I · R² y supuestos',
   n7a:'Mapa', n7b:'Correlación', n7c:'Regresión', n7d:'Contraste', n7e:'Bondad de ajuste', n7f:'Chuleta', n8a:'R²', n8b:'Supuestos', n8c:'Regresión múltiple', n8d:'R² ajustado',
-  tp9:'Especificación', tp10:'Dummies y outliers', tp11:'Interacciones y curvas', t10doc:'Statistics I · Dummies y outliers', t11doc:'Statistics I · Interacciones y no linealidad',
+  tp9:'Especificación', tp10:'Dummies y outliers', tp11:'Interacciones y curvas', tpR:'Resumen', tpE:'Ejercicios', t10doc:'Statistics I · Dummies y outliers', t11doc:'Statistics I · Interacciones y no linealidad', tRdoc:'Statistics I · Resumen maestro (W07–W11)', tEdoc:'Statistics I · Ejercicios de examen (W07–W11)',
   n10a:'Dummies', n10b:'Rectas paralelas', n10c:'Categorías', n10d:'Outliers', n10e:'Regresión parcial', n10f:'DFBETAS', n10g:'¿Lo quito?',
   n11a:'Dummy × X', n11b:'Derivadas', n11c:'Continua × X', n11d:'Cuadráticas', n11e:'Edad y salario', n11f:'Logaritmos', n11g:'Examen',
+  nr7:'Correlación', nr8:'R² y supuestos', nr9:'Especificación', nr10:'Dummies y outliers', nr11:'Interacciones', nrx:'Chuleta R',
   t10title:'Dummies y outliers: grupos y observaciones que mandan',
   t10lede:'Primera mitad: cómo meter en una regresión variables que no son números (sí/no, región, canal) y qué significan sus coeficientes. Segunda mitad: cómo detectar si una sola observación está decidiendo tus resultados, y qué hacer con ella. Mismo orden que la clase.',
   r10H:'Repaso: sesgo frente a ineficiencia',
@@ -2416,9 +2501,10 @@ Object.assign(T.es.pops, {
 Object.assign(T.en, {
   tp7:'Correlation', tp8:'R² & assumptions', t7doc:'Statistics I · Correlation and bivariate regression', t8doc:'Statistics I · R² and assumptions',
   n7a:'Map', n7b:'Correlation', n7c:'Regression', n7d:'Testing', n7e:'Goodness of fit', n7f:'Cheat sheet', n8a:'R²', n8b:'Assumptions', n8c:'Multiple regression', n8d:'Adjusted R²',
-  tp9:'Specification', tp10:'Dummies & outliers', tp11:'Interactions & curves', t10doc:'Statistics I · Dummies & outliers', t11doc:'Statistics I · Interactions & nonlinear regressions',
+  tp9:'Specification', tp10:'Dummies & outliers', tp11:'Interactions & curves', tpR:'Summary', tpE:'Exercises', t10doc:'Statistics I · Dummies & outliers', t11doc:'Statistics I · Interactions & nonlinear regressions', tRdoc:'Statistics I · Master summary (W07–W11)', tEdoc:'Statistics I · Exam practice (W07–W11)',
   n10a:'Dummies', n10b:'Parallel lines', n10c:'Categories', n10d:'Outliers', n10e:'Partial regression', n10f:'DFBETAS', n10g:'Drop it?',
   n11a:'Dummy × X', n11b:'Derivatives', n11c:'Continuous × X', n11d:'Quadratics', n11e:'Age & wages', n11f:'Logs', n11g:'Exam sheet',
+  nr7:'Correlation', nr8:'R² & assumptions', nr9:'Specification', nr10:'Dummies & outliers', nr11:'Interactions', nrx:'R sheet',
   t10title:'Dummies and outliers: groups and observations that call the shots',
   t10lede:'First half: how to put non-numeric variables (yes/no, region, channel) into a regression and what their coefficients mean. Second half: how to tell whether a single observation is deciding your results, and what to do about it. Same order as the lecture.',
   r10H:'Recap: bias versus inefficiency',
@@ -2531,7 +2617,7 @@ Object.assign(T.en.pops, {
 });
 
 let lang = 'es';
-let topic='w07'; try{ const s2=localStorage.getItem('statTopic'); if(['w07','w08','w09','w10','w11'].includes(s2)) topic=s2; }catch(e){}
+let topic='w07'; try{ const s2=localStorage.getItem('statTopic'); if(['w07','w08','w09','w10','w11','res','ex'].includes(s2)) topic=s2; }catch(e){}
 try { const s = localStorage.getItem('specLang'); if (s==='es'||s==='en') lang = s; } catch(e){}
 try { const st = localStorage.getItem('statTheme'); if (st==='light'||st==='dark') document.documentElement.setAttribute('data-theme', st); } catch(e){}
 const t = k => T[lang][k];
@@ -3105,7 +3191,7 @@ function renderW10(){ renderRev10(); renderCode(); renderDum(); renderRTab(); re
 
 function renderAll(){ renderW10(); renderPh(); renderBr(); renderVenn1(); renderQuiz(); renderIce(); renderSign(); renderEx(); renderPt(); renderFlip(); renderMcVenn(); renderSim(false); renderRout(); renderHm(); renderVif(); renderVb(); renderStatic(); }
 function applyLang(){
-  document.documentElement.lang=lang; document.title=t(({w07:'t7doc',w08:'t8doc',w09:'doctitle',w10:'t10doc',w11:'t11doc'})[topic]);
+  document.documentElement.lang=lang; document.title=t(({w07:'t7doc',w08:'t8doc',w09:'doctitle',w10:'t10doc',w11:'t11doc',res:'tRdoc',ex:'tEdoc'})[topic]);
   document.querySelectorAll('[data-i18n]').forEach(e=>{ const v=t(e.dataset.i18n); if(typeof v==='string') e.innerHTML=v; });
   document.querySelectorAll('.info').forEach(b=>b.setAttribute('aria-label', lang==='es'?'Saber más':'Learn more'));
   document.getElementById('popX').setAttribute('aria-label', lang==='es'?'Cerrar':'Close');
@@ -3147,7 +3233,7 @@ function setTopic(tp, fromClick){
   document.querySelectorAll('.topic').forEach(d=>d.hidden=d.dataset.topic!==tp);
   document.querySelectorAll('.top nav').forEach(n=>n.hidden=n.dataset.topic!==tp);
   document.querySelectorAll('.topics button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.topic===tp));
-  document.title=t(({w07:'t7doc',w08:'t8doc',w09:'doctitle',w10:'t10doc',w11:'t11doc'})[topic]);
+  document.title=t(({w07:'t7doc',w08:'t8doc',w09:'doctitle',w10:'t10doc',w11:'t11doc',res:'tRdoc',ex:'tEdoc'})[topic]);
   try{ localStorage.setItem('statTopic',tp); }catch(e){}
   if(fromClick){ window.scrollTo({top:0, behavior:'instant'}); try{ history.replaceState(null,'','#'+tp); }catch(e){} }
   spy();
@@ -3155,7 +3241,7 @@ function setTopic(tp, fromClick){
 document.querySelectorAll('.topics button').forEach(b=>b.addEventListener('click',()=>setTopic(b.dataset.topic,true)));
 function fromHash(){
   const h=decodeURIComponent(location.hash.slice(1));
-  if(['w07','w08','w09','w10','w11'].includes(h)){ if(h!==topic) setTopic(h,false); return; }
+  if(['w07','w08','w09','w10','w11','res','ex'].includes(h)){ if(h!==topic) setTopic(h,false); return; }
   const tg=h && document.getElementById(h); const tp=tg && tg.closest('.topic');
   if(tp && tp.dataset.topic!==topic){ setTopic(tp.dataset.topic,false); tg.scrollIntoView(); }
 }
@@ -5750,6 +5836,974 @@ document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click
   applyLang11();
 }));
 applyLang11();
+})();
+</script>
+<script>
+/* ===== R (Resumen maestro) & E (Ejercicios de examen) ===== */
+(function(){
+const {frac:mF, sqrt:mR, hat:mH, what:mW, bar:mB, sum:mS, v:mV, sep:mSep} = window.MT;
+let lang = 'es';
+try { const s = localStorage.getItem('specLang'); if (s==='es'||s==='en') lang = s; } catch(e){}
+const L = (es, en) => lang === 'es' ? es : en;
+
+/* ==================== R: RESUMEN POR TEMAS ==================== */
+function renderRes(){
+  document.getElementById('resTitle').textContent = L(
+    'Resumen maestro por temas (W07 – W11)',
+    'Master summary by topic (W07 – W11)'
+  );
+  document.getElementById('resLede').textContent = L(
+    'Todo el temario condensado para repasar en 10 minutos antes del examen: fórmulas clave, lectura rápida de R, tablas comparativas y trampas clásicas de cada semana.',
+    'The entire course condensed for a 10-minute pre-exam review: core formulas, quick R reading, comparison tables, and classic exam traps for each week.'
+  );
+
+  const sections = [
+    {
+      id:'r-w07', wk:'W07', jump:'#w07',
+      es:'Correlación y regresión bivariada', en:'Correlation and bivariate regression',
+      formulas:[
+        [L('Correlación de Pearson', 'Pearson’s r'), `${mV('r')} = ${mF(`Cov(${mV('x')}, ${mV('y')})`, `${mV('s')}<sub>${mV('x')}</sub> · ${mV('s')}<sub>${mV('y')}</sub>`)} = ${mF(`${mS}${mV('z')}<sub>${mV('x')}</sub>${mV('z')}<sub>${mV('y')}</sub>`, `${mV('n')} − 1`)}`],
+        [L('Recta y pendiente MCO', 'OLS line & slope'), `${mH(mV('y'))}<sub>${mV('i')}</sub> = ${mV('a')} + ${mV('b')}${mV('x')}<sub>${mV('i')}</sub>${mSep}${mV('b')} = ${mF(`Cov(${mV('x')}, ${mV('y')})`, `Var(${mV('x')})`)} = ${mV('r')} · ${mF(`${mV('s')}<sub>${mV('y')}</sub>`, `${mV('s')}<sub>${mV('x')}</sub>`)}`],
+        [L('Error estándar de b', 'Standard error of b'), `se(${mV('b')}) = ${mF('RMSE', mR(`${mS}(${mV('x')}<sub>${mV('i')}</sub> − ${mB(mV('x'))})<sup>2</sup>`))}`],
+        [L('Contraste t e IC 95 %', 't-test & 95% CI'), `${mV('t')} = ${mF(`${mV('b')} − β<sub>H₀</sub>`, `se(${mV('b')})`)}${mSep}${L('IC','CI')}<sub>95</sub> = ${mV('b')} ± ${mV('t')}<sub>${L('crít','crit')}</sub> · se(${mV('b')})`]
+      ],
+      ideas: L([
+        '<strong>r</strong> mide fuerza y dirección <em>lineal</em> entre −1 y 1, sin unidades y simétrica. <strong>b</strong> tiene unidades (unidades de Y por cada +1 de X) y no es simétrica.',
+        'MCO elige <code>a</code> y <code>b</code> minimizando la suma de residuos verticales al cuadrado: <code>Σ(yᵢ − ŷᵢ)²</code>. Toda recta MCO pasa por <code>(x̄, ȳ)</code>.',
+        'Los 3 caminos de contraste siempre coinciden: <code>|t| &gt; t_crít (≈ 2)</code> ⇔ <code>p &lt; 0,05</code> ⇔ el IC al 95 % no contiene el 0.',
+        'En regresión bivariada (1 sola X): <code>R² = r²</code> y <code>F = t²</code>.'
+      ],[
+        '<strong>r</strong> measures <em>linear</em> strength and direction (−1 to 1), unit-free and symmetric. <strong>b</strong> has units (Y units per +1 X) and is not symmetric.',
+        'OLS chooses <code>a</code> and <code>b</code> to minimise squared vertical residuals: <code>Σ(yᵢ − ŷᵢ)²</code>. Every OLS line passes through <code>(x̄, ȳ)</code>.',
+        'All 3 hypothesis-testing routes agree: <code>|t| &gt; t_crit (≈ 2)</code> ⇔ <code>p &lt; 0.05</code> ⇔ 95% CI excludes 0.',
+        'In bivariate regression (1 X): <code>R² = r²</code> and <code>F = t²</code>.'
+      ]),
+      rcode: L([
+        '<code>cor(x, y, use = "complete.obs")</code> para correlación; <code>summary(lm(y ~ x, data = d))</code> para regresión.',
+        '<code>Estimate</code> = <code>a</code> (Intercept) y <code>b</code>; <code>t value = Estimate / Std. Error</code>.',
+        '<code>Residual standard error</code> = RMSE (error típico en unidades de Y); grados de libertad = <code>n − k − 1</code>.',
+        'Estrellas: <code>*</code> p&lt;0,05, <code>**</code> p&lt;0,01, <code>***</code> p&lt;0,001.'
+      ],[
+        '<code>cor(x, y, use = "complete.obs")</code> for correlation; <code>summary(lm(y ~ x, data = d))</code> for regression.',
+        '<code>Estimate</code> = <code>a</code> (Intercept) and <code>b</code>; <code>t value = Estimate / Std. Error</code>.',
+        '<code>Residual standard error</code> = RMSE (typical error in Y units); degrees of freedom = <code>n − k − 1</code>.',
+        'Stars: <code>*</code> p&lt;0.05, <code>**</code> p&lt;0.01, <code>***</code> p&lt;0.001.'
+      ]),
+      traps: L([
+        '<strong>r = 0</strong> NO significa «sin relación»: solo «sin relación lineal» (Anscombe / Datasaurus / curva en U).',
+        '<strong>p-valor</strong> NO es la probabilidad de que H₀ sea cierta ni mide importancia práctica: es <code>P(ver un |t| así o mayor | β = 0)</code>.',
+        '<strong>Extrapolar</strong> fuera del rango observado (como predecir helados a 0 °C) da resultados absurdos; la constante <code>a</code> a menudo no tiene sentido real.',
+        '<strong>Paradoja de Simpson</strong>: una relación agregada puede invertirse al separar por grupos.'
+      ],[
+        '<strong>r = 0</strong> does NOT mean “no relationship”—only “no linear relationship” (Anscombe / Datasaurus / U-shape).',
+        '<strong>p-value</strong> is NOT P(H₀ is true) nor substantive importance: it is <code>P(seeing |t| this large or larger | β = 0)</code>.',
+        '<strong>Extrapolating</strong> outside observed X (e.g. ice cream at 0 °C) is risky; intercept <code>a</code> is often substantively meaningless.',
+        '<strong>Simpson’s paradox</strong>: an aggregate trend can reverse once split by subgroups.'
+      ])
+    },
+    {
+      id:'r-w08', wk:'W08', jump:'#w08',
+      es:'R², los 5 supuestos y regresión múltiple', en:'R², the 5 OLS assumptions & multiple regression',
+      formulas:[
+        [L('Descomposición y R²', 'Variance decomposition & R²'), `${mV('R')}<sup>2</sup> = ${mF('RSS', 'TSS')} = ${mF(`${mS}(${mH(mV('y'))}<sub>${mV('i')}</sub> − ${mB(mV('y'))})<sup>2</sup>`, `${mS}(${mV('y')}<sub>${mV('i')}</sub> − ${mB(mV('y'))})<sup>2</sup>`)}`],
+        [L('R² ajustado', 'Adjusted R²'), `${mV('R')}<sup>2</sup><sub>${L('aj','adj')}</sub> = 1 − (1 − ${mV('R')}<sup>2</sup>) · ${mF(`${mV('n')} − 1`, `${mV('n')} − ${mV('k')} − 1`)}`],
+        [L('Regresión múltiple e identidad OVB', 'Multiple regression & OVB identity'), `${mV('y')} = ${mV('a')} + ${mV('b')}<sub>1</sub>${mV('x')}<sub>1</sub> + ${mV('b')}<sub>2</sub>${mV('x')}<sub>2</sub> + ${mV('e')}${mSep}${mV('b')}<sub>simple</sub> = ${mV('b')}<sub>1</sub> + ${mV('b')}<sub>2</sub> · δ`]
+      ],
+      ideas: L([
+        '<strong>Error (ε)</strong> es la distancia a la recta <em>verdadera</em> (inobservable); <strong>residuo (e = y − ŷ)</strong> es la distancia a <em>nuestra</em> recta estimada.',
+        '<strong>Ceteris paribus</strong>: en regresión múltiple, <code>b₁</code> es el efecto de <code>x₁</code> <em>manteniendo constantes las demás X</em> (teorema de Frisch-Waugh).',
+        '<strong>R² normal</strong> siempre sube al añadir variables (aunque sean ruido); usa <strong>R² ajustado</strong> para comparar modelos y <strong>R² normal</strong> para interpretar el elegido.',
+        'Regla práctica: una variable extra sube el R² ajustado si y solo si su <code>|t| &gt; 1</code>.'
+      ],[
+        '<strong>Error (ε)</strong> is distance to the <em>true</em> line (unobserved); <strong>residual (e = y − ŷ)</strong> is distance to <em>our</em> fitted line.',
+        '<strong>Ceteris paribus</strong>: in multiple regression, <code>b₁</code> is the effect of <code>x₁</code> <em>holding all other Xs constant</em> (Frisch–Waugh theorem).',
+        '<strong>Plain R²</strong> never falls when adding predictors (even pure noise); use <strong>adjusted R²</strong> to compare models and <strong>plain R²</strong> to interpret the chosen one.',
+        'Rule of thumb: adding a variable raises adjusted R² if and only if its <code>|t| &gt; 1</code>.'
+      ]),
+      rcode: L([
+        '<code>lm(y ~ x1 + x2 + x3, data = d)</code> estima la regresión múltiple.',
+        'R descarta filas con <code>NA</code> en cualquier variable (listwise deletion): al añadir controles puede bajar <code>n</code>. Compara modelos con la misma muestra.',
+        'Comprueba supuestos con gráficos de residuos: <code>plot(m1)</code>, errores robustos con <code>sandwich::vcovHC()</code>.'
+      ],[
+        '<code>lm(y ~ x1 + x2 + x3, data = d)</code> fits multiple regression.',
+        'R drops rows with <code>NA</code> in any variable (listwise deletion): adding controls can shrink <code>n</code>. Compare models on identical samples.',
+        'Check assumptions with residual plots: <code>plot(m1)</code>; robust SEs via <code>sandwich::vcovHC()</code>.'
+      ]),
+      traps: L([
+        'Un <strong>R² alto</strong> NO implica causalidad ni que el modelo esté bien especificado.',
+        'NO elijas controles porque sean significativos (<em>stepwise</em>) ni porque suban el R²: elígelos por <strong>teoría</strong>.',
+        'NO interpretes causalmente los coeficientes de tus variables de control (falacia de la Tabla 2).',
+        'Con <strong>heteroscedasticidad</strong> o <strong>autocorrelación</strong>, los coeficientes <code>b</code> siguen siendo <strong>insesgados</strong>: lo que se rompe son los errores estándar y p-valores.'
+      ],[
+        'A <strong>high R²</strong> does NOT imply causality or correct specification.',
+        'Do NOT pick controls by significance (<em>stepwise</em>) or R² gain: choose them from <strong>theory</strong>.',
+        'Do NOT casually interpret control variable coefficients as causal effects (Table 2 fallacy).',
+        'Under <strong>heteroskedasticity</strong> or <strong>autocorrelation</strong>, coefficients <code>b</code> remain <strong>unbiased</strong>—only standard errors and p-values break.'
+      ]),
+      extra: () => `<div class="sumt"><table>
+        <tr><th>#</th><th>${L('Supuesto','Assumption')}</th><th>${L('Qué exige','Requirement')}</th><th>${L('Si falla','If violated')}</th><th>${L('Solución','Fix')}</th></tr>
+        <tr><td>1</td><td>${L('Linealidad','Linearity')}</td><td>${L('Forma funcional correcta (en parámetros)','Correct functional form (in parameters)')}</td><td class="r">${L('Sesga b','Biases b')}</td><td>${L('Cuadráticas, logs, interacciones (W11)','Quadratics, logs, interactions (W11)')}</td></tr>
+        <tr><td>2</td><td>${L('Independencia en media','Mean independence')}</td><td><code>E(ε | X) = 0</code></td><td class="r">${L('Sesga b (grave)','Biases b (severe)')}</td><td>${L('Controles teóricos, experimentos, IV, DiD','Theory controls, experiments, IV, DiD')}</td></tr>
+        <tr><td>3</td><td>${L('Homoscedasticidad','Homoskedasticity')}</td><td>${L('Varianza de ε constante en todo X','Constant error variance across X')}</td><td class="m">${L('SE y p-valores mal (b insesgado)','Wrong SE & p (b unbiased)')}</td><td>${L('Errores estándar robustos (HC)','Robust standard errors (HC)')}</td></tr>
+        <tr><td>4</td><td>${L('Sin autocorrelación','No autocorrelation')}</td><td>${L('Errores independientes entre observaciones','Errors independent across observations')}</td><td class="m">${L('SE y p-valores mal (b insesgado)','Wrong SE & p (b unbiased)')}</td><td>${L('SE agrupados (clustered) / HAC / panel','Clustered SEs / HAC / panel methods')}</td></tr>
+        <tr><td>5</td><td>${L('Normalidad del error','Normality of errors')}</td><td><code>ε ~ N(0, σ²)</code></td><td>${L('Solo importa para p-valores con n pequeña','Only matters for p-values in small n')}</td><td>${L('Con n grande actúa el TCL; bootstrap','Large n invokes CLT; bootstrap')}</td></tr>
+      </table></div>`
+    },
+    {
+      id:'r-w09', wk:'W09', jump:'#w09',
+      es:'Especificación del modelo: ni de más ni de menos', en:'Model specification: not too much, not too little',
+      formulas:[
+        [L('Sesgo por variable omitida (OVB)', 'Omitted variable bias (OVB)'), `${L('sesgo de','bias in')} ${mH('β')}<sub>1</sub> ≈ <span class="hl">β<sub>2</sub></span> × <span class="hr">corr(${mV('x')}<sub>1</sub>, ${mV('x')}<sub>2</sub>)</span>`],
+        [L('Tolerancia y VIF', 'Tolerance & VIF'), `${L('tolerancia','tolerance')} = 1 − ${mV('R')}<sup>2</sup><sub>${mV('j')}</sub>${mSep}VIF = ${mF('1', `1 − ${mV('R')}<sup>2</sup><sub>${mV('j')}</sub>`)}`],
+        [L('Inflación del error estándar', 'Standard error inflation'), `se<sub>MC</sub> = se<sub>sin MC</sub> × <span class="hl">${mR('VIF')}</span>`]
+      ],
+      ideas: L([
+        '<strong>Infraespecificar (OVB):</strong> dejas fuera un confusor que afecta a Y (<code>β₂ ≠ 0</code>) y correlaciona con X (<code>corr ≠ 0</code>) → <strong>coeficientes sesgados</strong>.',
+        '<strong>Post-tratamiento (mediador):</strong> controlas por una consecuencia de tu X (ej. consumo de cerveza al evaluar un impuesto) → <strong>borras el efecto total</strong> y sesgas.',
+        '<strong>Multicolinealidad:</strong> metes variables redundantes muy correlacionadas → coeficientes <strong>insesgados</strong> (sigue siendo BLUE), pero <strong>errores estándar enormes</strong> (ineficiencia / falsos negativos).',
+        '<strong>p-hacking:</strong> probar 20 especificaciones sin efecto real da <code>1 − 0,95²⁰ ≈ 64 %</code> de sacar al menos una con <code>p &lt; 0,05</code> por azar.'
+      ],[
+        '<strong>Underspecifying (OVB):</strong> omitting a confounder that affects Y (<code>β₂ ≠ 0</code>) and correlates with X (<code>corr ≠ 0</code>) → <strong>biased coefficients</strong>.',
+        '<strong>Post-treatment (mediator):</strong> controlling for a consequence of X (e.g. beer consumption when testing a beer tax) → <strong>erases the total effect</strong> and biases estimates.',
+        '<strong>Multicollinearity:</strong> including redundant correlated Xs → coefficients stay <strong>unbiased</strong> (still BLUE), but <strong>standard errors explode</strong> (inefficiency / false negatives).',
+        '<strong>p-hacking:</strong> testing 20 specifications with zero true effect yields <code>1 − 0.95²⁰ ≈ 64%</code> chance of at least one <code>p &lt; 0.05</code> by luck.'
+      ]),
+      rcode: L([
+        '<code>cor(df, use = "complete.obs")</code> solo detecta parejas; <code>car::vif(m1)</code> detecta colinealidad múltiple.',
+        'Cortes orientativos: <code>VIF &gt; 5</code> o <code>&gt; 10</code> (tolerancia <code>&lt; 0,2</code> o <code>&lt; 0,1</code>). <code>VIF = 4</code> ya duplica el error estándar (<code>√4 = 2</code>).',
+        'Si hay multicolinealidad <strong>perfecta</strong> (ej. °C y °F a la vez), R elimina una variable y pone <code>NA</code>.'
+      ],[
+        '<code>cor(df, use = "complete.obs")</code> only spots pairs; <code>car::vif(m1)</code> catches multi-variable collinearity.',
+        'Rule-of-thumb cut-offs: <code>VIF &gt; 5</code> or <code>&gt; 10</code> (tolerance <code>&lt; 0.2</code> or <code>&lt; 0.1</code>). <code>VIF = 4</code> already doubles the s.e. (<code>√4 = 2</code>).',
+        'Under <strong>perfect</strong> multicollinearity (e.g. °C and °F together), R drops one variable and prints <code>NA</code>.'
+      ]),
+      traps: L([
+        '<strong>NO hay test estadístico</strong> para distinguir post-tratamiento de un confusor: depende solo de la teoría y el orden temporal (pre-tratamiento sí, post-tratamiento no).',
+        '<strong>Quitar una variable por VIF alto</strong> puede ser peor que el problema: cambias imprecisión por sesgo OVB si era un confusor.',
+        'Un <strong>VIF alto en un control</strong> que no interpretas no importa; solo afecta a la precisión de ese control.',
+        'En los diagramas de Venn (Ballentine), la zona roja compartida SÍ cuenta para el <code>R²</code>, pero NO para estimar las pendientes individuales.'
+      ],[
+        'There is <strong>no statistical test</strong> to separate post-treatment bias from confounding: only theory and time order (pre-treatment yes, post-treatment no).',
+        '<strong>Dropping a variable just for high VIF</strong> can backfire: you trade wide SEs for OVB if it was a confounder.',
+        'A <strong>high VIF on a control</strong> you don’t interpret is harmless—it only widens that control’s SE.',
+        'In Venn (Ballentine) diagrams, the shared red overlap DOES count toward <code>R²</code>, but NOT toward estimating individual slopes.'
+      ]),
+      extra: () => `<div class="sumt"><table>
+        <tr><th>${L('Problema','Problem')}</th><th>${L('Causa','Cause')}</th><th>${L('¿Sesga b?','Biases b?')}</th><th>${L('¿Infla SE?','Inflates SE?')}</th><th>${L('Qué hacer','What to do')}</th></tr>
+        <tr><td>${L('Variable omitida (OVB)','Omitted variable (OVB)')}</td><td>${L('Falta un confusor','Missing confounder')}</td><td class="r">${L('Sí (grave)','Yes (severe)')}</td><td>${L('No (puede subestimarlo)','No (may understate)')}</td><td>${L('Incluir el control / diseño causal','Include control / causal design')}</td></tr>
+        <tr><td>${L('Post-tratamiento','Post-treatment')}</td><td>${L('Metes un mediador (consecuencia de X)','Controlling for a mediator')}</td><td class="r">${L('Sí (borra efecto)','Yes (erases effect)')}</td><td>${L('Depende','Depends')}</td><td>${L('Quitarla: solo controles previos a X','Drop it: pre-treatment controls only')}</td></tr>
+        <tr><td>${L('Multicolinealidad','Multicollinearity')}</td><td>${L('X redundantes muy correlacionadas','Highly correlated redundant Xs')}</td><td class="o">${L('No (sigue BLUE)','No (still BLUE)')}</td><td class="r">${L('Sí (×√VIF)','Yes (×√VIF)')}</td><td>${L('Más datos, combinar índice, o aceptar SE','More data, combine index, or accept SE')}</td></tr>
+      </table></div>`
+    },
+    {
+      id:'r-w10', wk:'W10', jump:'#w10',
+      es:'Variables dummy y outliers influyentes', en:'Dummy variables and influential outliers',
+      formulas:[
+        [L('Dummy + variable continua', 'Dummy + continuous X'), `${mH(mV('y'))} = ${mV('a')} + ${mV('b')}<sub>1</sub>${mV('x')} + ${mV('b')}<sub>2</sub>${mV('D')}${mSep}(${L('rectas paralelas','parallel lines')})`],
+        [L('Palanca (hat value)', 'Leverage (hat value)'), `${mV('h')}<sub>${mV('i')}</sub> = ${mF('1', mV('n'))} + ${mF(`(${mV('x')}<sub>${mV('i')}</sub> − ${mB(mV('x'))})<sup>2</sup>`, `${mS}(${mV('x')}<sub>${mV('j')}</sub> − ${mB(mV('x'))})<sup>2</sup>`)}`],
+        [L('Influencia y DFBETAS', 'Influence & DFBETAS'), `${L('influencia = palanca × discrepancia','influence = leverage × discrepancy')}${mSep}DFBETAS<sub>${mV('ij')}</sub> = ${mF(`${mV('b')}<sub>${mV('j')}</sub> − ${mV('b')}<sub>${mV('j')}(−${mV('i')})</sub>`, `se(${mV('b')}<sub>${mV('j')}(−${mV('i')})</sub>)`)}`]
+      ],
+      ideas: L([
+        'Una <strong>dummy (0/1)</strong> sola equivale a una prueba t de diferencia de medias: <code>a</code> es la media del grupo 0, <code>b</code> es la diferencia (grupo 1 − grupo 0), y <code>a + b</code> es la media del grupo 1.',
+        'Con <strong>k categorías</strong> metes <strong>k − 1 dummies</strong> (la que queda fuera es la referencia en el intercepto). Cambiar la referencia NO cambia <code>R²</code> ni predicciones, solo las comparaciones.',
+        '<strong>Outlier influyente:</strong> necesita dos cosas a la vez: <strong>palanca</strong> (lejos en X) y <strong>discrepancia</strong> (lejos de la recta en Y). Un punto extremo que sigue la recta no la tuerce.',
+        '<strong>avPlot</strong> (regresión parcial) revela outliers en regresión múltiple; <strong>DFBETAS</strong> mide en errores estándar cuánto cambia el coeficiente <code>bⱼ</code> al quitar la observación <code>i</code>.'
+      ],[
+        'A single <strong>dummy (0/1)</strong> equals a two-sample t-test: <code>a</code> is group 0’s mean, <code>b</code> is the gap (group 1 − group 0), and <code>a + b</code> is group 1’s mean.',
+        'With <strong>k categories</strong> include <strong>k − 1 dummies</strong> (omitted category goes into the intercept). Changing reference does NOT change <code>R²</code> or predictions—only comparisons.',
+        '<strong>Influential outlier:</strong> needs both <strong>leverage</strong> (extreme X) and <strong>discrepancy</strong> (off the line in Y). An extreme X sitting right on the line has high leverage but low influence.',
+        '<strong>avPlot</strong> (added-variable plot) reveals outliers in multiple regression; <strong>DFBETAS</strong> measures in SEs how much coefficient <code>bⱼ</code> shifts when observation <code>i</code> is dropped.'
+      ]),
+      rcode: L([
+        '<code>d$region &lt;- relevel(factor(d$region), ref = "Sur")</code> para elegir referencia grande y clara (Francia antes que Andorra).',
+        '<code>car::avPlot(m1, "open")</code> o <code>car::avPlots(m1)</code> para gráficos de regresión parcial.',
+        '<code>dfbetas(m1)</code> y <code>car::dfbetasPlots(m1, terms = ~open)</code>. Cortes habituales: <code>|1|</code>, <code>|2|</code> o <code>2/√n</code>.'
+      ],[
+        '<code>d$region &lt;- relevel(factor(d$region), ref = "South")</code> to pick a large, clear reference (France over Andorra).',
+        '<code>car::avPlot(m1, "open")</code> or <code>car::avPlots(m1)</code> for partial regression plots.',
+        '<code>dfbetas(m1)</code> and <code>car::dfbetasPlots(m1, terms = ~open)</code>. Cut-offs: <code>|1|</code>, <code>|2|</code>, or <code>2/√n</code>.'
+      ]),
+      traps: L([
+        '<strong>Trampa de las dummies:</strong> meter las <code>k</code> dummies y la constante produce multicolinealidad perfecta (suman 1 = constante).',
+        '<strong>NUNCA borres un outlier en automático</strong> solo porque pasa un corte de DFBETAS o estropea el p-valor (caso Singapur en clase: <code>p</code> pasa de 0,041 a 0,422).',
+        'Solo se justifica excluir si es un <strong>error de datos</strong> o está <strong>fuera de la población teórica</strong> (ej. ciudad-estado). Buena práctica: <strong>reportar con y sin el outlier</strong> o usar regresión robusta.'
+      ],[
+        '<strong>Dummy variable trap:</strong> including all <code>k</code> dummies plus an intercept causes perfect multicollinearity (they sum to 1).',
+        '<strong>NEVER delete outliers automatically</strong> just because they cross a DFBETAS threshold or ruin significance (Singapore in class: <code>p</code> jumps from 0.041 to 0.422).',
+        'Dropping is justified only for a <strong>data error</strong> or <strong>out-of-population case</strong> (e.g. city-state). Always <strong>report both with and without</strong> or use robust regression.'
+      ])
+    },
+    {
+      id:'r-w11', wk:'W11', jump:'#w11',
+      es:'Interacciones y regresión no lineal', en:'Interactions and nonlinear regressions',
+      formulas:[
+        [L('Interacción y efecto marginal', 'Interaction & marginal effect'), `${mV('y')} = ${mV('a')} + ${mV('b')}<sub>1</sub>${mV('x')} + ${mV('b')}<sub>2</sub>${mV('z')} + ${mV('b')}<sub>3</sub>(${mV('x')}×${mV('z')}) + ε${mSep}${mF(`∂${mV('y')}`, `∂${mV('x')}`)} = ${mV('b')}<sub>1</sub> + ${mV('b')}<sub>3</sub>${mV('z')}`],
+        [L('Cuadrática, derivada y vértice', 'Quadratic, derivative & turning point'), `${mV('y')} = ${mV('a')} + ${mV('b')}<sub>1</sub>${mV('x')} + ${mV('b')}<sub>2</sub>${mV('x')}<sup>2</sup> + ${mV('b')}<sub>3</sub>${mV('z')} + ${mV('e')}${mSep}${mF(`∂${mV('y')}`, `∂${mV('x')}`)} = ${mV('b')}<sub>1</sub> + 2${mV('b')}<sub>2</sub>${mV('x')}${mSep}${mV('x')}<sup>*</sup> = −${mF(`${mV('b')}<sub>1</sub>`, `2${mV('b')}<sub>2</sub>`)}`],
+        [L('Regla de logaritmos (4 casos)', 'Log rules (4 cases)'), `log-level: %Δ${mV('y')} ≈ 100${mV('b')}<sub>1</sub>Δ${mV('x')}${mSep}level-log: Δ${mV('y')} ≈ ${mF(`${mV('b')}<sub>1</sub>`, '100')}%Δ${mV('x')}${mSep}log-log: %Δ${mV('y')} = ${mV('b')}<sub>1</sub>%Δ${mV('x')}`]
+      ],
+      ideas: L([
+        '<strong>Interacción dummy × X:</strong> rompe el paralelismo. Para <code>z = 0</code> la pendiente es <code>b₁</code>; para <code>z = 1</code> es <code>b₁ + b₃</code>.',
+        '<strong>Interacción continua × X:</strong> hay una pendiente distinta para cada <code>z</code>; se interpreta con un <strong>gráfico de efectos marginales</strong> y su banda de confianza al 95 %.',
+        '<strong>Cuadrática:</strong> MCO trata <code>x²</code> como una columna más. Si <code>b₁ &gt; 0, b₂ &lt; 0</code> → cóncava ∩ (máximo, ej. edad–salario pico ~51,6 años); si <code>b₁ &lt; 0, b₂ &gt; 0</code> → convexa ∪ (mínimo).',
+        '<strong>Logaritmos:</strong> la variable que lleva <code>ln</code> se interpreta en porcentaje. <code>log-log</code> estima directamente la <strong>elasticidad</strong>.'
+      ],[
+        '<strong>Dummy × X interaction:</strong> breaks parallelism. When <code>z = 0</code> slope is <code>b₁</code>; when <code>z = 1</code> slope is <code>b₁ + b₃</code>.',
+        '<strong>Continuous × X interaction:</strong> different slope at every <code>z</code>; interpret using a <strong>marginal effects plot</strong> with 95% confidence band.',
+        '<strong>Quadratic:</strong> OLS treats <code>x²</code> as another column. <code>b₁ &gt; 0, b₂ &lt; 0</code> → concave ∩ (peak, e.g. age–wages peak ~51.6 yrs); <code>b₁ &lt; 0, b₂ &gt; 0</code> → convex ∪ (valley).',
+        '<strong>Logs:</strong> whichever variable is logged is read in percentage terms. <code>log-log</code> directly estimates <strong>elasticity</strong>.'
+      ]),
+      rcode: L([
+        '<code>lm(results ~ study * growth)</code> incluye automáticamente <code>study + growth + study:growth</code>.',
+        '<code>lm(wages ~ age + I(age^2) + education)</code>: el wrapper <code>I(...)</code> es obligatorio para elevar al cuadrado.',
+        '<code>lm(log(wage) ~ ed)</code> (log-level) y <code>lm(log(sales) ~ log(price))</code> (log-log); <code>log()</code> en R es el logaritmo natural <code>ln</code>.'
+      ],[
+        '<code>lm(results ~ study * growth)</code> automatically expands to <code>study + growth + study:growth</code>.',
+        '<code>lm(wages ~ age + I(age^2) + education)</code>: the <code>I(...)</code> wrapper is required for squaring.',
+        '<code>lm(log(wage) ~ ed)</code> (log-level) and <code>lm(log(sales) ~ log(price))</code> (log-log); R’s <code>log()</code> is natural log <code>ln</code>.'
+      ]),
+      traps: L([
+        '<strong>b₁ NO es un «efecto principal»:</strong> es el efecto de <code>x</code> únicamente cuando <code>z = 0</code>. Centrar <code>z</code> en su media (<code>z − z̄</code>) lo hace interpretable.',
+        'Nunca incluyas <code>x:z</code> sin incluir también <code>x</code> y <code>z</code> por separado (regla de jerarquía).',
+        'Al derivar <code>b₂x²</code> NO olvides el factor <strong>2</strong>: es <code>b₁ + 2b₂x</code>, nunca <code>b₁ + b₂x</code>.',
+        'No apliques <code>log()</code> a variables con 0 o valores negativos (funciona mejor con valores &gt; 1: salarios, precios, ventas, PIB).'
+      ],[
+        '<strong>b₁ is NOT a “main effect”:</strong> it is x’s effect ONLY when <code>z = 0</code>. Mean-centring <code>z</code> (<code>z − z̄</code>) makes it readable.',
+        'Never include <code>x:z</code> without both constituent terms <code>x</code> and <code>z</code> (hierarchy principle).',
+        'When differentiating <code>b₂x²</code> don’t forget the factor of <strong>2</strong>: it is <code>b₁ + 2b₂x</code>, never <code>b₁ + b₂x</code>.',
+        'Never apply <code>log()</code> to variables with zeros or negatives (works best for values &gt; 1: wages, prices, sales, GDP).'
+      ])
+    }
+  ];
+
+  const html = sections.map(s => `
+    <h2 id="${s.id}" class="big"><div class="re-head"><span><span class="sec">${s.wk}</span>${L(s.es, s.en)}</span><a class="re-jump" href="${s.jump}">${L(`Abrir tema ${s.wk} completo →`, `Open full ${s.wk} lab →`)}</a></div></h2>
+    <div class="fstrip">${s.formulas.map(([fl, fm]) => `<div class="fbox"><span class="flbl">${fl}</span><div class="fmath">${fm}</div></div>`).join('')}</div>
+    <div class="res3">
+      <div class="rcard"><h3>${L('Ideas clave', 'Key ideas')}</h3><ul>${s.ideas.map(i=>`<li>${i}</li>`).join('')}</ul></div>
+      <div class="rcard rcode"><h3>${L('En R y cómo leerlo', 'In R & how to read it')}</h3><ul>${s.rcode.map(i=>`<li>${i}</li>`).join('')}</ul></div>
+      <div class="rcard trap"><h3>${L('Trampas clásicas de examen', 'Classic exam traps')}</h3><ul>${s.traps.map(i=>`<li>${i}</li>`).join('')}</ul></div>
+    </div>
+    ${s.extra ? s.extra() : ''}
+  `).join('');
+
+  const quickTable = `
+    <h2 id="r-exam" class="big"><span class="sec">★</span>${L('Mapa rápido de decisión y comandos R para el examen', 'Quick exam decision map & R cheat sheet')}</h2>
+    <div class="sumt"><table>
+      <tr><th>${L('¿Qué quieres hacer / comprobar?','What do you want to do / test?')}</th><th>${L('Modelo / herramienta','Model / tool')}</th><th>${L('Código en R','R code')}</th><th>${L('Tema','Topic')}</th></tr>
+      <tr><td>${L('Relación lineal entre dos números','Linear link between two numbers')}</td><td>${L('Correlación r / regresión simple','Pearson r / simple OLS')}</td><td><code>cor(x, y)</code> · <code>lm(y ~ x)</code></td><td><a class="re-jump" href="#w07">W07</a></td></tr>
+      <tr><td>${L('Controlar por confusores / comparar modelos','Control for confounders / compare models')}</td><td>${L('Regresión múltiple + R² ajustado','Multiple OLS + Adjusted R²')}</td><td><code>summary(lm(y ~ x + z1 + z2))</code></td><td><a class="re-jump" href="#w08">W08</a></td></tr>
+      <tr><td>${L('Detectar multicolinealidad','Diagnose multicollinearity')}</td><td>${L('VIF y tolerancia (1/VIF)','VIF & tolerance (1/VIF)')}</td><td><code>car::vif(m1)</code></td><td><a class="re-jump" href="#w09">W09</a></td></tr>
+      <tr><td>${L('Incluir categorías (sí/no o k grupos)','Include categories (yes/no or k groups)')}</td><td>${L('Dummies (k − 1) + referencia','Dummies (k − 1) + reference')}</td><td><code>relevel(factor(g), ref = "...")</code></td><td><a class="re-jump" href="#w10">W10</a></td></tr>
+      <tr><td>${L('Detectar outliers influyentes','Detect influential outliers')}</td><td>${L('Regresión parcial + DFBETAS','Partial regression + DFBETAS')}</td><td><code>car::avPlots(m1)</code> · <code>dfbetas(m1)</code></td><td><a class="re-jump" href="#w10">W10</a></td></tr>
+      <tr><td>${L('El efecto de X depende de Z','Effect of X depends on Z')}</td><td>${L('Interacción + efecto marginal b₁ + b₃z','Interaction + marginal effect b₁ + b₃z')}</td><td><code>lm(y ~ x * z)</code></td><td><a class="re-jump" href="#w11">W11</a></td></tr>
+      <tr><td>${L('Efecto en U o U invertida (curva)','U or inverted-U curve')}</td><td>${L('Cuadrática + vértice −b₁/(2b₂)','Quadratic + peak −b₁/(2b₂)')}</td><td><code>lm(y ~ x + I(x^2) + z)</code></td><td><a class="re-jump" href="#w11">W11</a></td></tr>
+      <tr><td>${L('Efectos porcentuales o elasticidad','Percentage effects or elasticity')}</td><td>${L('Log-level / level-log / log-log','Log-level / level-log / log-log')}</td><td><code>lm(log(y) ~ x)</code> · <code>lm(log(y) ~ log(x))</code></td><td><a class="re-jump" href="#w11">W11</a></td></tr>
+    </table></div>`;
+
+  document.getElementById('resBody').innerHTML = html + quickTable;
+}
+
+/* ==================== E: 25 EJERCICIOS DE EXAMEN POR TEMAS ==================== */
+const EX_BANK = [
+  /* ----- W07 ----- */
+  {
+    id:'e7_1', wk:'w07', tag:'rout',
+    tagEs:'Salida de R', tagEn:'R output',
+    qEs:'Calcula el estadístico t y decide si la participación electoral afecta a la desigualdad (α = 0,05)',
+    qEn:'Compute the t-statistic and decide whether voter turnout affects inequality (α = 0.05)',
+    ctxEs:'En una regresión de desigualdad (<code>gini</code>) sobre participación electoral (<code>turnout</code>) con n = 78 países (g.l. = 76) obtienes:',
+    ctxEn:'In a regression of inequality (<code>gini</code>) on voter turnout (<code>turnout</code>) across n = 78 countries (df = 76) you get:',
+    rout:`             Estimate  Std. Error  t value  Pr(>|t|)\n(Intercept)    48.120       4.110    11.71   < 2e-16\nturnout        -0.238       0.065      ???      ???`,
+    optsEs:['t = −3,66 → rechazamos H₀ (significativo al 5 %)', 't = −0,27 → no rechazamos H₀', 't = −3,66 → no rechazamos H₀ porque es negativo', 't = +3,66 → rechazamos H₀'],
+    optsEn:['t = −3.66 → reject H₀ (significant at 5%)', 't = −0.27 → fail to reject H₀', 't = −3.66 → fail to reject H₀ because it is negative', 't = +3.66 → reject H₀'],
+    ok:0,
+    hintEs:'Usa t = (b − 0) / se(b). Con 76 g.l., el t crítico al 5 % es ≈ ±1,99 (regla del ojo: |t| > 2).',
+    hintEn:'Use t = (b − 0) / se(b). With 76 df, the 5% critical t is ≈ ±1.99 (rule of thumb: |t| > 2).',
+    solEs:`${mV('t')} = ${mF('−0,238 − 0', '0,065')} = <strong>−3,66</strong>. Como |−3,66| = 3,66 &gt; 1,99, rechazamos H₀ (p &lt; 0,001). El signo negativo indica relación inversa (más participación, menor desigualdad), no falta de significación.`,
+    solEn:`${mV('t')} = ${mF('−0.238 − 0', '0.065')} = <strong>−3.66</strong>. Since |−3.66| = 3.66 &gt; 1.99, we reject H₀ (p &lt; 0.001). The negative sign shows an inverse relationship, not lack of significance.`
+  },
+  {
+    id:'e7_2', wk:'w07', tag:'calc',
+    tagEs:'Cálculo', tagEn:'Calculation',
+    qEs:'Pasar de correlación r a pendiente b y bondad de ajuste R²',
+    qEn:'Convert correlation r into OLS slope b and R²',
+    ctxEs:'Entre dos variables numéricas X e Y en una muestra tienes <code>r = −0,50</code>, <code>s_x = 5</code> y <code>s_y = 20</code>. En la regresión simple <code>y ~ x</code>, ¿cuánto valen la pendiente <code>b</code> y el <code>R²</code>?',
+    ctxEn:'For two numeric variables X and Y in a sample, <code>r = −0.50</code>, <code>s_x = 5</code>, and <code>s_y = 20</code>. In the simple regression <code>y ~ x</code>, what are the slope <code>b</code> and <code>R²</code>?',
+    optsEs:['b = −2,00 y R² = 0,25', 'b = −0,125 y R² = 0,25', 'b = −2,00 y R² = −0,25', 'b = +2,00 y R² = 0,50'],
+    optsEn:['b = −2.00 and R² = 0.25', 'b = −0.125 and R² = 0.25', 'b = −2.00 and R² = −0.25', 'b = +2.00 and R² = 0.50'],
+    ok:0,
+    hintEs:'Recuerda b = r · (s_y / s_x) y, con una sola X, R² = r².',
+    hintEn:'Recall b = r · (s_y / s_x) and, with a single X, R² = r².',
+    solEs:`${mV('b')} = −0,50 · ${mF('20', '5')} = <strong>−2,00</strong>. Y en regresión simple ${mV('R')}<sup>2</sup> = (−0,50)<sup>2</sup> = <strong>0,25</strong> (siempre positivo, explica el 25 % de la varianza de Y).`,
+    solEn:`${mV('b')} = −0.50 · ${mF('20', '5')} = <strong>−2.00</strong>. And in simple regression ${mV('R')}<sup>2</sup> = (−0.50)<sup>2</sup> = <strong>0.25</strong> (always non-negative: explains 25% of Y’s variance).`
+  },
+  {
+    id:'e7_3', wk:'w07', tag:'trap',
+    tagEs:'Trampa de examen', tagEn:'Exam trap',
+    qEs:'¿Cuál es la interpretación CORRECTA de un p-valor = 0,012?',
+    qEn:'What is the CORRECT interpretation of p-value = 0.012?',
+    ctxEs:'Estimas la pendiente de una política pública y sale <code>b = 1,40</code> con <code>p = 0,012</code>.',
+    ctxEn:'You estimate the slope of a public policy and obtain <code>b = 1.40</code> with <code>p = 0.012</code>.',
+    optsEs:[
+      'Hay un 1,2 % de probabilidad de que la hipótesis nula (β = 0) sea cierta.',
+      'Si el efecto real en la población fuera β = 0, habría un 1,2 % de probabilidad de obtener una pendiente tan extrema como 1,40 (o más) por puro azar muestral.',
+      'Hay un 98,8 % de probabilidad de que el efecto sea grande y relevante en la práctica.',
+      'El 1,2 % de las observaciones son outliers.'
+    ],
+    optsEn:[
+      'There is a 1.2% probability that the null hypothesis (β = 0) is true.',
+      'If the true population effect were β = 0, there would be a 1.2% chance of observing a slope as extreme as 1.40 (or more) purely by sampling luck.',
+      'There is a 98.8% chance that the effect is substantively large and important.',
+      '1.2% of the observations are outliers.'
+    ],
+    ok:1,
+    hintEs:'El p-valor SIEMPRE está condicionado a suponer que H₀ es cierta (β = 0).',
+    hintEn:'A p-value is ALWAYS conditional on assuming H₀ is true (β = 0).',
+    solEs:'El p-valor nunca es P(H₀ cierta) ni mide magnitud práctica: es <strong>P(datos tan extremos o más | H₀ cierta)</strong>. Con muestras enormes, efectos minúsculos pueden dar p = 0,012.',
+    solEn:'A p-value is never P(H₀ is true) nor substantive size: it is <strong>P(data this extreme or more | H₀ true)</strong>. With huge samples, tiny effects can easily yield p = 0.012.'
+  },
+  {
+    id:'e7_4', wk:'w07', tag:'calc',
+    tagEs:'Cálculo', tagEn:'Calculation',
+    qEs:'Intervalo de confianza al 95 % y qué nos dice sobre H₀',
+    qEn:'95% confidence interval and what it tells us about H₀',
+    ctxEs:'Con muchos datos (t crítico ≈ 1,96), obtienes <code>b = 3,00</code> y <code>se(b) = 1,80</code>. ¿Cuál es el IC al 95 % y la conclusión?',
+    ctxEn:'With a large sample (critical t ≈ 1.96), you get <code>b = 3.00</code> and <code>se(b) = 1.80</code>. What is the 95% CI and conclusion?',
+    optsEs:['(−0,53 ; 6,53) → contiene el 0, no rechazamos H₀', '(1,20 ; 4,80) → no contiene el 0, rechazamos H₀', '(−0,53 ; 6,53) → rechazamos H₀ porque b = 3 es grande', '(0,53 ; 6,53) → rechazamos H₀'],
+    optsEn:['(−0.53 ; 6.53) → includes 0, fail to reject H₀', '(1.20 ; 4.80) → excludes 0, reject H₀', '(−0.53 ; 6.53) → reject H₀ because b = 3 is large', '(0.53 ; 6.53) → reject H₀'],
+    ok:0,
+    hintEs:'IC = b ± 1,96 · se(b). Comprueba si el 0 cae dentro.',
+    hintEn:'CI = b ± 1.96 · se(b). Check whether 0 lies inside.',
+    solEs:'1,96 × 1,80 = 3,528. Por tanto IC = 3,00 ± 3,53 = <strong>(−0,53 ; 6,53)</strong>. Como incluye el 0 (y t = 3/1,8 = 1,67 &lt; 1,96), <strong>no rechazamos H₀</strong>.',
+    solEn:'1.96 × 1.80 = 3.528. Thus CI = 3.00 ± 3.53 = <strong>(−0.53 ; 6.53)</strong>. Because it includes 0 (and t = 3/1.8 = 1.67 &lt; 1.96), we <strong>fail to reject H₀</strong>.'
+  },
+  {
+    id:'e7_5', wk:'w07', tag:'trap',
+    tagEs:'Trampa de examen', tagEn:'Exam trap',
+    qEs:'Correlación r = 0,02 en un gráfico en forma de U invertida',
+    qEn:'Correlation r = 0.02 on an inverted-U scatter plot',
+    ctxEs:'Calculas la correlación de Pearson entre ansiedad y rendimiento y obtienes <code>r = 0,02</code> (p = 0,84). Un compañero concluye que la ansiedad no tiene relación alguna con el rendimiento. ¿Tiene razón?',
+    ctxEn:'You compute Pearson’s correlation between anxiety and performance and get <code>r = 0.02</code> (p = 0.84). A classmate concludes anxiety has zero relationship with performance. Are they right?',
+    optsEs:[
+      'Sí: si r ≈ 0 y p > 0,05 las dos variables son independientes.',
+      'No: r solo mide relación lineal; en una U invertida las partes ascendente y descendente se cancelan. Hay que mirar el gráfico.',
+      'Sí, pero solo si las variables tienen la misma desviación típica.',
+      'No, porque r siempre debería ser mayor que R².'
+    ],
+    optsEn:[
+      'Yes: if r ≈ 0 and p > 0.05 the two variables are independent.',
+      'No: r only captures linear association; on an inverted U the upward and downward sides cancel out. Always plot the data.',
+      'Yes, provided both variables share the same standard deviation.',
+      'No, because r should always be larger than R².'
+    ],
+    ok:1,
+    hintEs:'Piensa en el cuarteto de Anscombe (caso II) y el Datasaurus.',
+    hintEn:'Think of Anscombe’s quartet (panel II) and the Datasaurus.',
+    solEs:'<code>r ≈ 0</code> solo descarta una tendencia <em>rectilínea</em>. Una curva fuerte (U invertida) puede dar <code>r = 0</code> exacto y requeriría un término cuadrático (W11).',
+    solEn:'<code>r ≈ 0</code> only rules out a <em>straight-line</em> trend. A strong inverted-U curve can produce <code>r = 0</code> and requires a quadratic term (W11).'
+  },
+
+  /* ----- W08 ----- */
+  {
+    id:'e8_1', wk:'w08', tag:'calc',
+    tagEs:'Cálculo', tagEn:'Calculation',
+    qEs:'Calcular R² a partir de TSS y ESS (suma de residuos al cuadrado)',
+    qEn:'Compute R² from TSS and ESS (sum of squared residuals)',
+    ctxEs:'En una regresión sabes que la variación total alrededor de la media es <code>TSS = 200</code> y la suma de los residuos al cuadrado (parte no explicada) es <code>ESS = 50</code>. ¿Cuánto vale <code>R²</code>?',
+    ctxEn:'In a regression you know total variation around the mean is <code>TSS = 200</code> and the sum of squared residuals (unexplained part) is <code>ESS = 50</code>. What is <code>R²</code>?',
+    optsEs:['R² = 0,25 (el modelo explica el 25 %)', 'R² = 0,75 (el modelo explica el 75 %)', 'R² = 0,80 (el modelo explica el 80 %)', 'No se puede calcular sin conocer n'],
+    optsEn:['R² = 0.25 (explains 25%)', 'R² = 0.75 (explains 75%)', 'R² = 0.80 (explains 80%)', 'Cannot be computed without n'],
+    ok:1,
+    hintEs:'TSS = RSS + ESS, así que R² = RSS / TSS = 1 − ESS / TSS.',
+    hintEn:'TSS = RSS + ESS, so R² = RSS / TSS = 1 − ESS / TSS.',
+    solEs:`RSS = TSS − ESS = 200 − 50 = 150. Entonces ${mV('R')}<sup>2</sup> = ${mF('150', '200')} = <strong>0,75</strong> (el modelo explica el 75 % de la varianza de Y).`,
+    solEn:`RSS = TSS − ESS = 200 − 50 = 150. Thus ${mV('R')}<sup>2</sup> = ${mF('150', '200')} = <strong>0.75</strong> (the model explains 75% of Y’s variance).`
+  },
+  {
+    id:'e8_2', wk:'w08', tag:'trap',
+    tagEs:'Trampa de examen', tagEn:'Exam trap',
+    qEs:'Consecuencia exacta de violar la homoscedasticidad (supuesto 3)',
+    qEn:'Exact consequence of violating homoskedasticity (assumption 3)',
+    ctxEs:'Al inspeccionar los residuos frente a los valores predichos ves un claro patrón en abanico (la dispersión del error crece con X). ¿Qué le ocurre al estimador MCO y cómo se arregla?',
+    ctxEn:'Inspecting residuals vs fitted values shows a clear fan shape (error variance grows with X). What happens to OLS and how do you fix it?',
+    optsEs:[
+      'Los coeficientes b están sesgados; hay que añadir más controles.',
+      'Los coeficientes b siguen siendo insesgados, pero los errores estándar y p-valores están mal; se arregla con errores estándar robustos (HC).',
+      'Solo importa si la muestra es pequeña (n < 30); con n grande no afecta a nada.',
+      'El R² sale negativo automáticamente.'
+    ],
+    optsEn:[
+      'Coefficients b are biased; you must add more control variables.',
+      'Coefficients b stay unbiased, but standard errors and p-values are wrong; fix with robust (HC) standard errors.',
+      'It only matters in small samples (n < 30); with large n nothing is affected.',
+      'R² automatically becomes negative.'
+    ],
+    ok:1,
+    hintEs:'Recuerda la escalera de los 5 supuestos: 1 y 2 protegen los coeficientes; 3 y 4 protegen los errores estándar.',
+    hintEn:'Recall the 5-assumption ladder: 1 & 2 protect coefficients; 3 & 4 protect standard errors.',
+    solEs:'La heteroscedasticidad rompe Gauss-Markov (eficiencia y fórmula clásica del SE), pero <strong>no sesga b</strong>. Solución estándar: <strong>errores estándar robustos</strong> (Huber-White / HC).',
+    solEn:'Heteroskedasticity breaks Gauss–Markov efficiency and classic SE formulas, but <strong>does not bias b</strong>. Standard fix: <strong>robust standard errors</strong> (Huber–White / HC).'
+  },
+  {
+    id:'e8_3', wk:'w08', tag:'rout',
+    tagEs:'Salida de R', tagEn:'R output',
+    qEs:'Lectura ceteris paribus y por qué cambia el coeficiente al añadir educación',
+    qEn:'Ceteris paribus reading & why the slope changes when adding education',
+    ctxEs:'Observa los dos modelos de clase para ingresos (en miles de €) según horas de formación:',
+    ctxEn:'Look at the two lecture models for income (€ thousands) on training hours:',
+    rout:`Modelo (1): ingresos = 21.05 + 0.309·horas                 (Adj. R² = 0.518)\nModelo (2): ingresos =  9.15 + 0.153·horas + 1.229·educ    (Adj. R² = 0.686)`,
+    optsEs:[
+      'Entre dos personas con los mismos años de educación, 1 hora más de formación se asocia con ~153 € más al año; el modelo (1) sobreestimaba el efecto por omitir educación.',
+      'En el modelo (2) la educación causa un aumento exacto de 1.229 € y la formación perdió utilidad porque los datos cambiaron.',
+      'El modelo (1) es mejor porque el coeficiente de horas es el doble de grande.',
+      'Como los dos modelos tienen R² > 0,5, ambos son igual de insesgados.'
+    ],
+    optsEn:[
+      'Comparing two people with the same years of education, 1 extra training hour goes with ~€153 more per year; model (1) overstated the effect by omitting education.',
+      'In model (2) education causally raises income by €1,229 and training became less useful because the sample changed.',
+      'Model (1) is better because the coefficient on hours is twice as large.',
+      'Since both models have R² > 0.5, both are equally unbiased.'
+    ],
+    ok:0,
+    hintEs:'Quien tiene más educación hace más formación (corr > 0) y gana más (b₂ > 0).',
+    hintEn:'People with more education do more training (corr > 0) and earn more (b₂ > 0).',
+    solEs:'<code>0,153 × 1000 € = 153 €</code> manteniendo constante la educación (<em>ceteris paribus</em>). En (1), <code>horas</code> cargaba también con el sesgo positivo de la educación omitida (<code>0,309 = 0,153 + 1,229 × 0,126</code>).',
+    solEn:'<code>0.153 × €1,000 = €153</code> holding education constant (<em>ceteris paribus</em>). In (1), <code>hours</code> absorbed positive omitted-variable bias from education (<code>0.309 = 0.153 + 1.229 × 0.126</code>).'
+  },
+  {
+    id:'e8_4', wk:'w08', tag:'calc',
+    tagEs:'Cálculo', tagEn:'Calculation',
+    qEs:'R² frente a R² ajustado al añadir variables basura',
+    qEn:'Plain R² vs Adjusted R² when adding pure-noise variables',
+    ctxEs:'Tienes n = 50 observaciones, k = 2 variables y R² = 0,60. Añades 5 variables aleatorias que no tienen ninguna relación real con Y. ¿Qué pasará con R² y R² ajustado?',
+    ctxEn:'You have n = 50 observations, k = 2 predictors, and R² = 0.60. You add 5 random noise variables unrelated to Y. What happens to plain R² and adjusted R²?',
+    optsEs:[
+      'R² puede subir ligeramente (nunca baja), mientras que R² ajustado casi seguro bajará por la penalización de grados de libertad.',
+      'Los dos subirán exactamente lo mismo.',
+      'R² bajará y R² ajustado subirá.',
+      'Ninguno cambiará en absoluto porque las variables son ruido.'
+    ],
+    optsEn:[
+      'Plain R² edges up (it can never fall), whereas adjusted R² will almost certainly drop due to the degrees-of-freedom penalty.',
+      'Both will rise by the exact same amount.',
+      'Plain R² will drop while adjusted R² will rise.',
+      'Neither will change at all because the variables are noise.'
+    ],
+    ok:0,
+    hintEs:'Mira el factor (n − 1) / (n − k − 1) en R²_aj = 1 − (1 − R²)·(n − 1)/(n − k − 1).',
+    hintEn:'Look at the (n − 1) / (n − k − 1) penalty in R²_adj = 1 − (1 − R²)·(n − 1)/(n − k − 1).',
+    solEs:'El R² normal nunca puede disminuir al añadir predictores (el ruido explica algo por puro azar). El R² ajustado divide por <code>n − k − 1</code>, así que penaliza cada predictor extra si su <code>|t| &lt; 1</code>.',
+    solEn:'Plain R² can never decrease when adding predictors (noise fits a sliver by chance). Adjusted R² divides by <code>n − k − 1</code>, penalising each extra variable whose <code>|t| &lt; 1</code>.'
+  },
+  {
+    id:'e8_5', wk:'w08', tag:'trap',
+    tagEs:'Conceptual', tagEn:'Conceptual',
+    qEs:'Diferencia entre el término de error ε y el residuo e',
+    qEn:'Difference between error term ε and residual e',
+    ctxEs:'¿Cuál de las siguientes afirmaciones distingue correctamente <code>εᵢ</code> de <code>eᵢ</code>?',
+    ctxEn:'Which statement correctly distinguishes <code>εᵢ</code> from <code>eᵢ</code>?',
+    optsEs:[
+      'Son exactamente lo mismo; ε es la notación griega para el residuo en R.',
+      'εᵢ es la distancia a la recta verdadera de la población (inobservable); eᵢ = yᵢ − ŷᵢ es la distancia a nuestra recta estimada (observable).',
+      'eᵢ solo existe en muestras pequeñas y εᵢ solo en muestras grandes.',
+      'εᵢ siempre suma exactamente cero en cualquier muestra, mientras que eᵢ no.'
+    ],
+    optsEn:[
+      'They are identical; ε is just the Greek notation for R’s residual.',
+      'εᵢ is the distance to the true population line (unobserved); eᵢ = yᵢ − ŷᵢ is the distance to our estimated line (observed).',
+      'eᵢ only exists in small samples and εᵢ only in large samples.',
+      'εᵢ always sums to exactly zero in any sample, whereas eᵢ does not.'
+    ],
+    ok:1,
+    hintEs:'Al revés: son los residuos MCO eᵢ los que suman exactamente 0 por construcción.',
+    hintEn:'The reverse is true: OLS residuals eᵢ sum to exactly 0 by construction.',
+    solEs:'Nunca observamos la recta poblacional <code>α + βx</code> ni <code>εᵢ</code>; usamos los residuos observables <code>eᵢ = yᵢ − ŷᵢ</code> como nuestra mejor pista para diagnosticar los supuestos.',
+    solEn:'We never observe the true population line <code>α + βx</code> or <code>εᵢ</code>; we use observable residuals <code>eᵢ = yᵢ − ŷᵢ</code> as our best clue to check OLS assumptions.'
+  },
+
+  /* ----- W09 ----- */
+  {
+    id:'e9_1', wk:'w09', tag:'calc',
+    tagEs:'Regla de signos', tagEn:'Sign rule',
+    qEs:'Predecir la dirección del sesgo por variable omitida (gasto escolar y notas)',
+    qEn:'Predict the direction of omitted variable bias (school spending & test scores)',
+    ctxEs:'Estimas <code>nota = β₀ + β₁·gasto + u</code> pero omites la <code>tasa de pobreza</code> del distrito. Sabes que la pobreza reduce las notas (<code>β₂ &lt; 0</code>) y que los distritos más pobres gastan menos por alumno (<code>corr(gasto, pobreza) &lt; 0</code>). ¿Hacia dónde va el sesgo en <code>b₁</code>?',
+    ctxEn:'You estimate <code>score = β₀ + β₁·spending + u</code> omitting the district <code>poverty rate</code>. You know poverty lowers scores (<code>β₂ &lt; 0</code>) and poorer districts spend less per pupil (<code>corr(spending, poverty) &lt; 0</code>). Which direction is the bias in <code>b₁</code>?',
+    optsEs:[
+      'Sesgo positivo (sobreestimas el efecto del gasto escolar)',
+      'Sesgo negativo (subestimas el efecto del gasto escolar)',
+      'Sin sesgo porque los dos signos negativos se anulan a cero',
+      'No hay sesgo, solo errores estándar más grandes'
+    ],
+    optsEn:[
+      'Positive bias (you overestimate the effect of school spending)',
+      'Negative bias (you underestimate the effect of school spending)',
+      'Zero bias because the two negative signs cancel out to zero',
+      'No bias, only inflated standard errors'
+    ],
+    ok:0,
+    hintEs:'Multiplica los signos: sesgo ≈ signo(β₂) × signo(corr(x₁, x₂)).',
+    hintEn:'Multiply the signs: bias ≈ sign(β₂) × sign(corr(x₁, x₂)).',
+    solEs:`<code>(−) × (−) = (+)</code> → <strong>sesgo positivo</strong>. Los colegios que gastan más también tienen menos pobreza, así que el gasto se lleva crédito por la menor pobreza y su coeficiente sale inflado hacia arriba.`,
+    solEn:`<code>(−) × (−) = (+)</code> → <strong>positive bias</strong>. Higher-spending schools also have less poverty, so spending gets credit for lower poverty and its slope is biased upward.`
+  },
+  {
+    id:'e9_2', wk:'w09', tag:'trap',
+    tagEs:'Trampa de examen', tagEn:'Exam trap',
+    qEs:'Sesgo post-tratamiento: ¿controlar por consumo de cerveza o por km conducidos?',
+    qEn:'Post-treatment bias: control for beer consumption or miles driven?',
+    ctxEs:'Quieres estimar el <strong>efecto total</strong> de un impuesto a la cerveza sobre las muertes en carretera. Tu compañero propone añadir <code>consumo de cerveza</code> y <code>kilómetros conducidos</code> como controles. ¿Qué debes hacer?',
+    ctxEn:'You want the <strong>total effect</strong> of a beer tax on traffic fatalities. A colleague suggests controlling for <code>beer consumption</code> and <code>miles driven</code>. What should you do?',
+    optsEs:[
+      'Meter los dos: cuantos más controles, menos sesgo.',
+      'Incluir kilómetros conducidos (no es consecuencia del impuesto) pero NO incluir consumo de cerveza, porque es el mecanismo mediador y borraría el efecto.',
+      'Incluir consumo de cerveza para mejorar el R² y quitar kilómetros conducidos.',
+      'No incluir ninguno porque ambos producen multicolinealidad perfecta.'
+    ],
+    optsEn:[
+      'Include both: more controls always reduce bias.',
+      'Include miles driven (not caused by the tax) but EXCLUDE beer consumption, because it is the mediating mechanism and would erase the effect.',
+      'Include beer consumption to boost R² and drop miles driven.',
+      'Exclude both because they cause perfect multicollinearity.'
+    ],
+    ok:1,
+    hintEs:'Pregunta clave de orden temporal: ¿el control es causa o consecuencia de tu X (el impuesto)?',
+    hintEn:'Key time-order test: is the control a cause or a consequence of your X (the tax)?',
+    solEs:'Controlar por <code>consumo de cerveza</code> pregunta «a igual consumo, ¿el impuesto reduce muertes?» y borra el efecto total (sesgo post-tratamiento). <code>Kilómetros conducidos</code> sí es un control legítimo.',
+    solEn:'Controlling for <code>beer consumption</code> asks “at identical consumption, does the tax cut deaths?” and erases the total effect (post-treatment bias). <code>Miles driven</code> is a valid control.'
+  },
+  {
+    id:'e9_3', wk:'w09', tag:'calc',
+    tagEs:'Cálculo', tagEn:'Calculation',
+    qEs:'Calcular Tolerancia, VIF y factor de inflación del error estándar',
+    qEn:'Compute Tolerance, VIF, and the standard error inflation factor',
+    ctxEs:'Al regresar <code>X₁</code> sobre las demás variables explicativas obtienes <code>R₁² = 0,75</code>. ¿Cuánto valen la tolerancia, el VIF y por cuánto se multiplica el error estándar de <code>b₁</code>?',
+    ctxEn:'Regressing <code>X₁</code> on all other explanatory variables yields <code>R₁² = 0.75</code>. What are the tolerance, VIF, and standard error multiplier for <code>b₁</code>?',
+    optsEs:['Tolerancia = 0,25 · VIF = 4 · error estándar × 2', 'Tolerancia = 0,75 · VIF = 1,33 · error estándar × 1,15', 'Tolerancia = 0,25 · VIF = 4 · error estándar × 4', 'Tolerancia = 0,25 · VIF = 16 · error estándar × 4'],
+    optsEn:['Tolerance = 0.25 · VIF = 4 · standard error × 2', 'Tolerance = 0.75 · VIF = 1.33 · standard error × 1.15', 'Tolerance = 0.25 · VIF = 4 · standard error × 4', 'Tolerance = 0.25 · VIF = 16 · standard error × 4'],
+    ok:0,
+    hintEs:'Tolerancia = 1 − Rⱼ², VIF = 1 / Tolerancia, y el SE se multiplica por √VIF (la varianza por VIF).',
+    hintEn:'Tolerance = 1 − Rⱼ², VIF = 1 / Tolerance, and the SE multiplies by √VIF (variance by VIF).',
+    solEs:`Tolerancia = 1 − 0,75 = <strong>0,25</strong>; VIF = ${mF('1', '0,25')} = <strong>4</strong>; error estándar × ${mR('4')} = <strong>× 2</strong> (¡cuidado: VIF multiplica la varianza, √VIF el error estándar!).`,
+    solEn:`Tolerance = 1 − 0.75 = <strong>0.25</strong>; VIF = ${mF('1', '0.25')} = <strong>4</strong>; standard error × ${mR('4')} = <strong>× 2</strong> (watch out: VIF scales variance, √VIF scales the standard error!).`
+  },
+  {
+    id:'e9_4', wk:'w09', tag:'trap',
+    tagEs:'Trampa de examen', tagEn:'Exam trap',
+    qEs:'¿Debes eliminar automáticamente una variable con VIF = 8?',
+    qEn:'Should you automatically drop a variable with VIF = 8?',
+    ctxEs:'En tu regresión, un control teórico importante (<code>pib</code>) tiene <code>VIF = 8,2</code>. ¿Qué consecuencia tiene la multicolinealidad y qué conviene hacer?',
+    ctxEn:'In your regression, a theoretically important control (<code>gdp</code>) has <code>VIF = 8.2</code>. What does multicollinearity do and what should you do?',
+    optsEs:[
+      'Quitar pib de inmediato porque VIF > 5 sesga todos los coeficientes.',
+      'NO quitarlo sin pensar: la multicolinealidad no sesga b (solo infla SE), y quitar un confusor introduciría sesgo OVB. Además, si es solo un control que no interpretas, su VIF alto da igual.',
+      'Reemplazarlo por una variable aleatoria para bajar el VIF.',
+      'Multiplicar su coeficiente por √8,2 para corregir el sesgo.'
+    ],
+    optsEn:[
+      'Drop gdp immediately because VIF > 5 biases all coefficients.',
+      'Do NOT blindly drop it: multicollinearity does not bias b (only widens SEs), and dropping a confounder introduces OVB. Moreover, if it’s just an uninterpreted control, its high VIF is harmless.',
+      'Replace it with a random variable to reduce the VIF.',
+      'Multiply its coefficient by √8.2 to remove the bias.'
+    ],
+    ok:1,
+    hintEs:'Compara sesgo (apuntar mal) frente a ineficiencia (intervalo ancho).',
+    hintEn:'Compare bias (aiming off target) versus inefficiency (wide interval).',
+    solEs:'Más vale un estimador impreciso pero insesgado que uno preciso y sesgado. Quitar un confusor por VIF alto provoca OVB; y si el VIF alto está en un control que no interpretas, ni siquiera afecta al resto.',
+    solEn:'Better an imprecise unbiased estimate than a precise biased one. Dropping a confounder for high VIF creates OVB; and a high VIF on an uninterpreted control doesn’t even hurt your main estimate.'
+  },
+  {
+    id:'e9_5', wk:'w09', tag:'calc',
+    tagEs:'Probabilidad', tagEn:'Probability',
+    qEs:'p-hacking: probar 20 especificaciones cuando el efecto real es cero',
+    qEn:'p-hacking: testing 20 specifications when the true effect is zero',
+    ctxEs:'Tu variable no tiene ningún efecto real (β = 0), pero pruebas 20 especificaciones independientes hasta encontrar alguna con <code>p &lt; 0,05</code>. ¿Cuál es aproximadamente la probabilidad de conseguir al menos una «significativa» por pura suerte?',
+    ctxEn:'Your variable has zero true effect (β = 0), yet you try 20 independent specifications hoping for <code>p &lt; 0.05</code>. Roughly what is the chance at least one comes out “significant” by pure luck?',
+    optsEs:['5 % (siempre es 0,05)', '≈ 64 %  (1 − 0,95²⁰)', '≈ 20 %  (20 × 0,01)', '0 % porque el efecto verdadero es cero'],
+    optsEn:['5% (it is always 0.05)', '≈ 64%  (1 − 0.95²⁰)', '≈ 20%  (20 × 0.01)', '0% because the true effect is zero'],
+    ok:1,
+    hintEs:'Probabilidad de que ninguna salga significativa: 0,95²⁰.',
+    hintEn:'Probability that none turns up significant: 0.95²⁰.',
+    solEs:'<code>P(al menos 1 falsa alarma) = 1 − 0,95²⁰ = 1 − 0,358 ≈ 0,642 (64 %)</code>. Por eso no se elige la especificación mirando los p-valores.',
+    solEn:'<code>P(at least 1 false positive) = 1 − 0.95²⁰ = 1 − 0.358 ≈ 0.642 (64%)</code>. That’s why specification must come from theory, never p-value fishing.'
+  },
+
+  /* ----- W10 ----- */
+  {
+    id:'e10_1', wk:'w10', tag:'rout',
+    tagEs:'Salida de R', tagEn:'R output',
+    qEs:'Leer una regresión con una sola dummy (sentimiento hacia Trump)',
+    qEn:'Reading a single-dummy regression (feeling toward Trump)',
+    ctxEs:'De la salida de clase (<code>republican1 = 1</code> para republicanos, <code>0</code> para no republicanos):',
+    ctxEn:'From the lecture output (<code>republican1 = 1</code> for Republicans, <code>0</code> for non-Republicans):',
+    rout:`             Estimate  Std. Error  t value  Pr(>|t|)\n(Intercept)     14.95        0.69    21.67   <0.0001\nrepublican1     36.06        1.33    27.11   <0.0001`,
+    optsEs:[
+      'Media no republicanos = 14,95 · media republicanos = 51,01 · diferencia = +36,06 (significativa)',
+      'Media no republicanos = 14,95 · media republicanos = 36,06 · diferencia = +21,11',
+      'Media republicanos = 14,95 · media no republicanos = 51,01',
+      'El intercepto 14,95 no tiene interpretación porque la variable es categórica'
+    ],
+    optsEn:[
+      'Non-Republican mean = 14.95 · Republican mean = 51.01 · gap = +36.06 (significant)',
+      'Non-Republican mean = 14.95 · Republican mean = 36.06 · gap = +21.11',
+      'Republican mean = 14.95 · Non-Republican mean = 51.01',
+      'Intercept 14.95 has no interpretation because the variable is categorical'
+    ],
+    ok:0,
+    hintEs:'Grupo 0 → a; Grupo 1 → a + b; b es la diferencia de medias.',
+    hintEn:'Group 0 → a; Group 1 → a + b; b is the difference in means.',
+    solEs:'<code>a = 14,95</code> (media con dummy = 0), <code>b = +36,06</code> (cuánto más puntúan los republicanos), media republicanos = <code>14,95 + 36,06 = 51,01</code>.',
+    solEn:'<code>a = 14.95</code> (mean when dummy = 0), <code>b = +36.06</code> (how much higher Republicans score), Republican mean = <code>14.95 + 36.06 = 51.01</code>.'
+  },
+  {
+    id:'e10_2', wk:'w10', tag:'calc',
+    tagEs:'Cálculo', tagEn:'Calculation',
+    qEs:'Rectas paralelas (ejemplo de fútbol de clase): predicción e interpretación',
+    qEn:'Parallel lines (lecture football example): prediction & interpretation',
+    ctxEs:`Dada la regresión de clase ${mW('Goaldiff')} = 0,266 + 1,026·Home − 0,025·Opponentqual, ¿qué diferencia de goles se predice jugando <strong>en casa</strong> (<code>Home = 1</code>) contra un rival de calidad <code>Opponentqual = 10</code>?`,
+    ctxEn:`Given the lecture regression ${mW('Goaldiff')} = 0.266 + 1.026·Home − 0.025·Opponentqual, what goal differential is predicted playing <strong>at home</strong> (<code>Home = 1</code>) against an opponent of quality <code>Opponentqual = 10</code>?`,
+    optsEs:['+1,042 goles', '+1,292 goles', '+0,016 goles', '+1,542 goles'],
+    optsEn:['+1.042 goals', '+1.292 goals', '+0.016 goals', '+1.542 goals'],
+    ok:0,
+    hintEs:'Sustituye Home = 1 y Opponentqual = 10 en la ecuación.',
+    hintEn:'Plug Home = 1 and Opponentqual = 10 into the equation.',
+    solEs:'<code>0,266 + 1,026(1) − 0,025(10) = 1,292 − 0,250 = <strong>+1,042 goles</strong></code>. Como no hay interacción <code>Home×Opponentqual</code>, las dos rectas (casa y fuera) son paralelas con pendiente −0,025.',
+    solEn:'<code>0.266 + 1.026(1) − 0.025(10) = 1.292 − 0.250 = <strong>+1.042 goals</strong></code>. Without a <code>Home×Opponentqual</code> interaction, the home and away lines are parallel with slope −0.025.'
+  },
+  {
+    id:'e10_3', wk:'w10', tag:'trap',
+    tagEs:'Trampa de examen', tagEn:'Exam trap',
+    qEs:'Variable categórica con 5 regiones y cambio de categoría de referencia',
+    qEn:'5-category variable & changing the reference category',
+    ctxEs:'Tienes una variable <code>región</code> con 5 categorías. ¿Cuántas dummies debes incluir (con constante) y qué cambia si cambias la categoría de referencia de «Norte» a «Sur»?',
+    ctxEn:'You have a <code>region</code> variable with 5 categories. How many dummies should you include (with an intercept), and what changes if you switch the reference from “North” to “South”?',
+    optsEs:[
+      '5 dummies; cambiar la referencia mejora el R².',
+      '4 dummies; cambian el intercepto, los coeficientes individuales y sus p-valores (porque cambia contra quién comparas), pero NO cambian las predicciones ni el R².',
+      '4 dummies; no cambia ningún coeficiente ni ningún p-valor.',
+      '3 dummies; las otras dos pasan al error.'
+    ],
+    optsEn:[
+      '5 dummies; changing the reference raises R².',
+      '4 dummies; the intercept, individual coefficients, and their p-values change (because the comparison group changes), but predictions and R² are 100% identical.',
+      '4 dummies; no coefficient or p-value changes at all.',
+      '3 dummies; the other two go into the error term.'
+    ],
+    ok:1,
+    hintEs:'k categorías → k − 1 dummies para evitar la trampa de las dummies.',
+    hintEn:'k categories → k − 1 dummies to avoid the dummy variable trap.',
+    solEs:'Con 5 categorías entran <strong>4 dummies</strong> (5 causaría multicolinealidad perfecta). Cambiar la referencia es solo elegir desde qué escalón miras las diferencias: mismo modelo, mismo R², mismas predicciones.',
+    solEn:'With 5 categories include <strong>4 dummies</strong> (5 causes perfect multicollinearity). Switching the reference only changes which baseline group each coefficient is compared against: same model, same R², same predictions.'
+  },
+  {
+    id:'e10_4', wk:'w10', tag:'trap',
+    tagEs:'Conceptual', tagEn:'Conceptual',
+    qEs:'Palanca (leverage) frente a discrepancia e influencia',
+    qEn:'Leverage versus discrepancy and influence',
+    ctxEs:'Un país tiene un PIB altísimo (muy lejos de <code>x̄</code>), pero su valor de Y cae <strong>justo encima</strong> de la recta estimada con el resto de países. ¿Cómo son su palanca, su discrepancia y su influencia?',
+    ctxEn:'A country has an extremely high GDP (far from <code>x̄</code>), yet its Y value sits <strong>right on top</strong> of the line fitted to the other countries. What are its leverage, discrepancy, and influence?',
+    optsEs:[
+      'Alta palanca, alta discrepancia y alta influencia',
+      'Alta palanca, baja discrepancia y baja influencia (no tuerce la recta)',
+      'Baja palanca, alta discrepancia y alta influencia',
+      'Baja palanca, baja discrepancia y alta influencia'
+    ],
+    optsEn:[
+      'High leverage, high discrepancy, and high influence',
+      'High leverage, low discrepancy, and low influence (does not pull the line)',
+      'Low leverage, high discrepancy, and high influence',
+      'Low leverage, low discrepancy, and high influence'
+    ],
+    ok:1,
+    hintEs:'Influencia ≈ palanca × discrepancia. Si un factor es casi 0…',
+    hintEn:'Influence ≈ leverage × discrepancy. If one factor is near 0…',
+    solEs:'Como está muy lejos en X tiene <strong>alta palanca</strong>, pero al caer sobre la recta su residuo (<strong>discrepancia</strong>) es ≈ 0, así que su <strong>influencia</strong> es casi nula.',
+    solEn:'Being far out in X gives it <strong>high leverage</strong>, but sitting right on the line means its residual (<strong>discrepancy</strong>) is ≈ 0, so its <strong>influence</strong> is near zero.'
+  },
+  {
+    id:'e10_5', wk:'w10', tag:'rout',
+    tagEs:'Diagnóstico', tagEn:'Diagnostics',
+    qEs:'DFBETAS alto (caso Singapur): ¿qué hacer si un único país decide la significación?',
+    qEn:'High DFBETAS (Singapore case): what to do when one country drives significance?',
+    ctxEs:'En tu regresión de derechos políticos sobre apertura comercial (<code>open</code>), Singapur destaca en el <code>avPlot</code> con <code>DFBETAS ≈ −0,95</code>. Al quitarlo, <code>p</code> pasa de <code>0,041</code> a <code>0,422</code>. ¿Cuál es la práctica correcta?',
+    ctxEn:'In your regression of political rights on trade openness (<code>open</code>), Singapore stands out in the <code>avPlot</code> with <code>DFBETAS ≈ −0.95</code>. Dropping it shifts <code>p</code> from <code>0.041</code> to <code>0.422</code>. What is the right practice?',
+    optsEs:[
+      'Borrarlo en silencio si te conviene que sea no significativo, o dejarlo en silencio si prefieres p < 0,05.',
+      'Nunca borrarlo en automático: comprobar si hay error de datos o argumento teórico (ciudad-estado fuera de la población de estados-nación) y mostrar los dos resultados (con y sin Singapur).',
+      'Borrar cualquier observación con |DFBETAS| > 2/√n sin excepción.',
+      'Cambiar el nivel de significación a α = 0,50.'
+    ],
+    optsEn:[
+      'Silently drop it if you prefer non-significance, or silently keep it if you want p < 0.05.',
+      'Never delete automatically: check for data errors or a theoretical reason (city-state outside nation-state population) and transparently report BOTH regressions (with and without Singapore).',
+      'Delete every observation with |DFBETAS| > 2/√n with no exceptions.',
+      'Change the significance level to α = 0.50.'
+    ],
+    ok:1,
+    hintEs:'El corte de DFBETAS es una alarma para investigar, nunca un permiso automático para borrar.',
+    hintEn:'A DFBETAS cut-off is an alarm to investigate, never automatic permission to delete.',
+    solEs:'Que tu conclusión dependa de un solo caso es información crucial para el lector. Revisa errores, decide por teoría y <strong>presenta siempre los resultados con y sin el outlier</strong> (o usa regresión robusta).',
+    solEn:'The fact that your conclusion rests on a single case is vital information for readers. Check for errors, decide on theory, and <strong>always report both with and without the outlier</strong> (or use robust regression).'
+  },
+
+  /* ----- W11 ----- */
+  {
+    id:'e11_1', wk:'w11', tag:'rout',
+    tagEs:'Salida de R', tagEn:'R output',
+    qEs:'Interacción con dummy (study × growth): pendiente para growth = 1 e intercepto',
+    qEn:'Dummy interaction (study × growth): slope for growth = 1 & intercept gap',
+    ctxEs:'Con la salida de clase (<code>growth = 1</code> mentalidad de crecimiento, <code>0</code> fija):',
+    ctxEn:'From the lecture output (<code>growth = 1</code> growth mindset, <code>0</code> fixed mindset):',
+    rout:`             Estimate  Std. Error\nstudy           1.033     (0.127) ***\ngrowth          5.446     (2.320) **\nstudy:growth    0.988     (0.192) ***\nConstant       50.599     (1.453) ***`,
+    optsEs:[
+      'Efecto de 1 hora extra con growth = 1 es 0,988 puntos.',
+      'Efecto de 1 hora extra con growth = 1 es 2,021 puntos (1,033 + 0,988); y 5,446 es la diferencia solo cuando study = 0.',
+      'Efecto de 1 hora extra con growth = 1 es 7,467 puntos (1,033 + 5,446 + 0,988).',
+      'No se puede calcular porque falta el R².'
+    ],
+    optsEn:[
+      'Effect of 1 extra study hour when growth = 1 is 0.988 points.',
+      'Effect of 1 extra study hour when growth = 1 is 2.021 points (1.033 + 0.988); and 5.446 is the gap specifically when study = 0.',
+      'Effect of 1 extra study hour when growth = 1 is 7.467 points (1.033 + 5.446 + 0.988).',
+      'Cannot be computed without R².'
+    ],
+    ok:1,
+    hintEs:'Deriva respecto a study: ∂results/∂study = b₁ + b₃·growth.',
+    hintEn:'Differentiate with respect to study: ∂results/∂study = b₁ + b₃·growth.',
+    solEs:`${mF('∂results', '∂study')} = 1,033 + 0,988·growth. Con growth = 1: <code>1,033 + 0,988 = <strong>2,021</strong></code> puntos/hora. El término <code>5,446</code> solo multiplica a <code>growth</code> (salto en study = 0).`,
+    solEn:`${mF('∂results', '∂study')} = 1.033 + 0.988·growth. At growth = 1: <code>1.033 + 0.988 = <strong>2.021</strong></code> pts/hr. The <code>5.446</code> term only multiplies <code>growth</code> (intercept gap at study = 0).`
+  },
+  {
+    id:'e11_2', wk:'w11', tag:'calc',
+    tagEs:'Cálculo + trampa', tagEn:'Calc + trap',
+    qEs:'Interacción continua (estrés) y la trampa de llamar a b₁ «efecto principal»',
+    qEn:'Continuous interaction (stress) & the “main effect” trap on b₁',
+    ctxEs:`En el ejemplo de clase ${mW(mV('result'))} = 49,58 + 1,09·study + 0,78·stress − 1,54·(study × stress), ¿cuál es el efecto marginal de estudiar cuando <code>stress = 2</code>, y qué significa <code>1,09</code>?`,
+    ctxEn:`In the lecture model ${mW(mV('result'))} = 49.58 + 1.09·study + 0.78·stress − 1.54·(study × stress), what is the marginal effect of studying when <code>stress = 2</code>, and what does <code>1.09</code> mean?`,
+    optsEs:[
+      '−1,99 puntos/hora; y 1,09 es el efecto de estudiar únicamente cuando stress = 0 (NO el efecto medio global).',
+      '+1,09 puntos/hora; porque 1,09 es el efecto principal de estudiar.',
+      '−0,45 puntos/hora; y 1,09 es la media de todas las pendientes.',
+      '−1,54 puntos/hora; y 1,09 es el intercepto.'
+    ],
+    optsEn:[
+      '−1.99 points/hour; and 1.09 is the effect of studying ONLY when stress = 0 (NOT the overall main effect).',
+      '+1.09 points/hour; because 1.09 is the main effect of studying.',
+      '−0.45 points/hour; and 1.09 is the average of all slopes.',
+      '−1.54 points/hour; and 1.09 is the intercept.'
+    ],
+    ok:0,
+    hintEs:'∂result/∂study = 1,09 − 1,54·stress. Sustituye stress = 2.',
+    hintEn:'∂result/∂study = 1.09 − 1.54·stress. Plug in stress = 2.',
+    solEs:`${mF('∂result', '∂study')} = 1,09 − 1,54(2) = 1,09 − 3,08 = <strong>−1,99</strong>. Y recuerda la diapositiva 25: <code>b₁ = 1,09</code> es <strong>solo</strong> el efecto cuando <code>stress = 0</code>.`,
+    solEn:`${mF('∂result', '∂study')} = 1.09 − 1.54(2) = 1.09 − 3.08 = <strong>−1.99</strong>. And remember slide 25: <code>b₁ = 1.09</code> is <strong>only</strong> the effect when <code>stress = 0</code>.`
+  },
+  {
+    id:'e11_3', wk:'w11', tag:'calc',
+    tagEs:'Cálculo', tagEn:'Calculation',
+    qEs:'Regresión cuadrática: efecto marginal a los 60 años y edad del salario máximo',
+    qEn:'Quadratic regression: marginal effect at age 60 & peak wage age',
+    ctxEs:`Con ${mW(mV('wages'))} = −17,89 + 1,02·age − 0,01·age² + 0,80·educ, ¿cuál es el efecto marginal de un año más de edad a los <strong>60 años</strong> y a qué edad se alcanza el pico salarial?`,
+    ctxEn:`Given ${mW(mV('wages'))} = −17.89 + 1.02·age − 0.01·age² + 0.80·educ, what is the marginal effect of an extra year at <strong>age 60</strong>, and at what age do wages peak?`,
+    optsEs:[
+      'A los 60 años: −0,18 $/h · Pico salarial: 51 años',
+      'A los 60 años: +0,42 $/h · Pico salarial: 102 años',
+      'A los 60 años: +1,02 $/h · Pico salarial: 60 años',
+      'A los 60 años: −0,18 $/h · Mínimo salarial (convexa): 51 años'
+    ],
+    optsEn:[
+      'At age 60: −$0.18/hr · Wage peak: age 51',
+      'At age 60: +$0.42/hr · Wage peak: age 102',
+      'At age 60: +$1.02/hr · Wage peak: age 60',
+      'At age 60: −$0.18/hr · Wage minimum (convex): age 51'
+    ],
+    ok:0,
+    hintEs:'Derivada: ∂wages/∂age = b₁ + 2b₂·age (¡no olvides el 2!). Iguala a 0 para el pico.',
+    hintEn:'Derivative: ∂wages/∂age = b₁ + 2b₂·age (don’t forget the 2!). Set equal to 0 for the peak.',
+    solEs:`${mF('∂wages', '∂age')} = 1,02 − 2(0,01)·age = 1,02 − 0,02·age. En age = 60: <code>1,02 − 1,20 = <strong>−0,18</strong></code>. Vértice: ${mV('x')}<sup>*</sup> = ${mF('1,02', '0,02')} = <strong>51 años</strong> (cóncava ∩ porque b₂ &lt; 0 → máximo).`,
+    solEn:`${mF('∂wages', '∂age')} = 1.02 − 2(0.01)·age = 1.02 − 0.02·age. At age = 60: <code>1.02 − 1.20 = <strong>−0.18</strong></code>. Turning point: ${mV('x')}<sup>*</sup> = ${mF('1.02', '0.02')} = <strong>age 51</strong> (concave ∩ since b₂ &lt; 0 → peak).`
+  },
+  {
+    id:'e11_4', wk:'w11', tag:'calc',
+    tagEs:'Modelos log', tagEn:'Log models',
+    qEs:'Interpretar log-level (salarios) y log-log (elasticidad de billetes)',
+    qEn:'Interpret log-level (wages) and log-log (airline ticket elasticity)',
+    ctxEs:'Tienes dos modelos de clase: (A) <code>ln(wage) = 5,84 + 0,065·ed</code> y (B) <code>ln(ticketsales) = 10,5 − 1,2·ln(price)</code>. ¿Cuál es la lectura correcta de ambos?',
+    ctxEn:'You have two lecture models: (A) <code>ln(wage) = 5.84 + 0.065·ed</code> and (B) <code>ln(ticketsales) = 10.5 − 1.2·ln(price)</code>. Which reading is right for both?',
+    optsEs:[
+      '(A) +1 año de educación → +6,5 % de salario · (B) +1 % en el precio → −1,2 % en billetes vendidos.',
+      '(A) +1 % de educación → +0,065 € de salario · (B) +1 € en el precio → −120 % en billetes.',
+      '(A) +1 año de educación → +0,065 % de salario · (B) +1 % en el precio → −0,012 % en billetes.',
+      '(A) +1 año de educación → +6,5 € de salario · (B) +1 € en el precio → −1,2 billetes.'
+    ],
+    optsEn:[
+      '(A) +1 year of education → +6.5% wage · (B) +1% price → −1.2% ticket sales.',
+      '(A) +1% education → +$0.065 wage · (B) +$1 price → −120% ticket sales.',
+      '(A) +1 year of education → +0.065% wage · (B) +1% price → −0.012% ticket sales.',
+      '(A) +1 year of education → +$6.50 wage · (B) +$1 price → −1.2 tickets.'
+    ],
+    ok:0,
+    hintEs:'Regla de oro: la variable con log se lee en %. En log-level multiplicas b₁ por 100; en log-log b₁ ya es elasticidad.',
+    hintEn:'Golden rule: whichever variable is logged is read in %. Log-level multiplies b₁ by 100; log-log b₁ is directly elasticity.',
+    solEs:'En <strong>log-level (A)</strong>: <code>%Δy ≈ 100·b₁·Δx = 100 × 0,065 = <strong>+6,5 %</strong></code> por año extra. En <strong>log-log (B)</strong>: <code>%Δy = b₁·%Δx</code> → <strong>−1,2 %</strong> por cada +1 % de precio.',
+    solEn:'In <strong>log-level (A)</strong>: <code>%Δy ≈ 100·b₁·Δx = 100 × 0.065 = <strong>+6.5%</strong></code> per extra year. In <strong>log-log (B)</strong>: <code>%Δy = b₁·%Δx</code> → <strong>−1.2%</strong> per +1% price.'
+  },
+  {
+    id:'e11_5', wk:'w11', tag:'calc',
+    tagEs:'Modelos log + trampa', tagEn:'Log + trap',
+    qEs:'Modelo level-log (PIB en logaritmo) y cuándo NO se puede usar log()',
+    qEn:'Level-log model (logged GDP) & when you CANNOT use log()',
+    ctxEs:'En la regresión <code>polrts = a + 1,51·ln(gdp) + …</code>, ¿cuánto cambia <code>polrts</code> si el PIB sube un <strong>+10 %</strong>, y qué condición debe cumplir cualquier variable a la que aplicas <code>log()</code>?',
+    ctxEn:'In <code>polrts = a + 1.51·ln(gdp) + …</code>, how much does <code>polrts</code> change when GDP rises by <strong>+10%</strong>, and what condition must any logged variable satisfy?',
+    optsEs:[
+      '≈ +0,151 puntos de polrts (1,51/100 × 10); la variable logaritmada debe ser estrictamente positiva (idealmente > 1, sin ceros ni negativos).',
+      '≈ +15,1 puntos de polrts; se puede aplicar log() a cualquier número real, incluido el 0.',
+      '≈ +15,1 % de polrts; solo sirve si polrts es una dummy 0/1.',
+      '≈ +1,51 puntos de polrts; la variable debe tener media igual a 0.'
+    ],
+    optsEn:[
+      '≈ +0.151 polrts points (1.51/100 × 10); the logged variable must be strictly positive (best for > 1, no zeros or negatives).',
+      '≈ +15.1 polrts points; log() works on any real number including 0.',
+      '≈ +15.1% of polrts; only valid if polrts is a 0/1 dummy.',
+      '≈ +1.51 polrts points; the variable must have mean 0.'
+    ],
+    ok:0,
+    hintEs:'En level-log: Δy ≈ (b₁ / 100) · %Δx.',
+    hintEn:'In level-log: Δy ≈ (b₁ / 100) · %Δx.',
+    solEs:`<code>Δy ≈ (1,51 / 100) × 10 = <strong>+0,151 puntos</strong></code> (exacto: <code>1,51·ln(1,10) = +0,144</code>). Y <code>ln(x)</code> exige <code>x &gt; 0</code> (diap. 39: mejor valores &gt; 1 como PIB, salarios, precios o ventas).`,
+    solEn:`<code>Δy ≈ (1.51 / 100) × 10 = <strong>+0.151 points</strong></code> (exact: <code>1.51·ln(1.10) = +0.144</code>). And <code>ln(x)</code> requires <code>x &gt; 0</code> (slide 39: best for values &gt; 1 like GDP, wages, prices, or sales).`
+  }
+];
+
+const exState = {}; // id -> picked option index
+const exHints = {}; // id -> bool
+const exShowSol = {}; // id -> bool
+let showAllSol = false;
+
+function renderEx(){
+  document.getElementById('exTitle').textContent = L(
+    'Potenciales ejercicios de examen por temas (25 preguntas)',
+    'Potential exam exercises by topic (25 questions)'
+  );
+  document.getElementById('exLede').textContent = L(
+    'Preguntas de cálculo, lectura de salidas de R y trampas típicas organizadas de W07 a W11. Practica tema por tema, usa pistas si te atascas y revisa la solución detallada.',
+    'Calculation, R-output reading, and classic-trap questions organised from W07 to W11. Practise topic by topic, reveal hints when stuck, and check worked step-by-step solutions.'
+  );
+
+  const weeks = [
+    ['w07', 'W07', L('Correlación y regresión bivariada', 'Correlation & bivariate regression')],
+    ['w08', 'W08', L('R², los 5 supuestos y regresión múltiple', 'R², 5 OLS assumptions & multiple regression')],
+    ['w09', 'W09', L('Especificación: OVB, post-tratamiento y VIF', 'Specification: OVB, post-treatment & VIF')],
+    ['w10', 'W10', L('Dummies, categorías y outliers influyentes', 'Dummies, categories & influential outliers')],
+    ['w11', 'W11', L('Interacciones, derivadas, cuadráticas y logaritmos', 'Interactions, derivatives, quadratics & logs')]
+  ];
+
+  // Score dashboard
+  const total = EX_BANK.length;
+  let answered = 0, correct = 0;
+  EX_BANK.forEach(q => {
+    if (exState[q.id] !== undefined) {
+      answered++;
+      if (exState[q.id] === q.ok) correct++;
+    }
+  });
+  const pct = answered ? Math.round(100 * correct / answered) : 0;
+  const perWk = weeks.map(([k, lbl]) => {
+    const sub = EX_BANK.filter(q => q.wk === k);
+    const okN = sub.filter(q => exState[q.id] === q.ok).length;
+    const ansN = sub.filter(q => exState[q.id] !== undefined).length;
+    return `<a href="#e-${k}" class="${okN===sub.length?'done':''}">${lbl}: ${okN}/${sub.length}${ansN>okN?' · ✗':''}</a>`;
+  }).join('');
+
+  document.getElementById('exScore').innerHTML = `
+    <div class="score-top">
+      <div class="score-nums">
+        <div class="score-big">${correct} <small>/ ${total} ${L('aciertos', 'correct')}</small></div>
+        <span class="lbl">${L(`${answered} respondidas`, `${answered} answered`)}${answered ? ` · <strong>${pct}%</strong>` : ''}</span>
+      </div>
+      <div class="pills">
+        <button id="exToggleAll" aria-pressed="${showAllSol}">${showAllSol ? L('Ocultar soluciones', 'Hide all solutions') : L('Mostrar todas las soluciones', 'Show all solutions')}</button>
+        <button id="exReset">${L('Reiniciar todo', 'Reset all')}</button>
+      </div>
+    </div>
+    <div class="score-track"><i style="width:${Math.round(100 * correct / total)}%"></i></div>
+    <div class="score-pills">${perWk}</div>`;
+
+  document.getElementById('exToggleAll').onclick = () => { showAllSol = !showAllSol; renderEx(); };
+  document.getElementById('exReset').onclick = () => {
+    for (const k in exState) delete exState[k];
+    for (const k in exHints) delete exHints[k];
+    for (const k in exShowSol) delete exShowSol[k];
+    showAllSol = false;
+    renderEx();
+  };
+
+  // Render topic groups
+  const body = document.getElementById('exBody'); body.innerHTML = '';
+  weeks.forEach(([wk, lbl, title]) => {
+    const h2 = document.createElement('h2');
+    h2.id = 'e-' + wk;
+    h2.className = 'big';
+    h2.innerHTML = `<div class="re-head"><span><span class="sec">${lbl}</span>${title}</span><a class="re-jump" href="#r-${wk}">${L(`Repasar resumen ${lbl} →`, `Review ${lbl} summary →`)}</a></div>`;
+    body.appendChild(h2);
+
+    const list = document.createElement('div'); list.className = 'exlist';
+    const qs = EX_BANK.filter(q => q.wk === wk);
+    qs.forEach((q, qi) => {
+      const picked = exState[q.id];
+      const isRight = picked === q.ok;
+      const card = document.createElement('article');
+      card.className = 'exitem' + (picked !== undefined ? (isRight ? ' ok' : ' ko') : '');
+      const opts = L(q.optsEs, q.optsEn);
+      const solVisible = showAllSol || picked !== undefined || exShowSol[q.id];
+      card.innerHTML = `
+        <div class="exmeta">
+          <span class="exnum">${lbl} · ${L('Ejercicio', 'Exercise')} ${qi + 1} / ${qs.length}</span>
+          <span class="extag ${q.tag}">${L(q.tagEs, q.tagEn)}</span>
+        </div>
+        <h3>${L(q.qEs, q.qEn)}</h3>
+        <p class="exctx">${L(q.ctxEs, q.ctxEn)}</p>
+        ${q.rout ? `<pre class="rout">${q.rout}</pre>` : ''}
+        <div class="exopts"></div>
+        <div class="exacts">
+          <button type="button" data-act="hint">${exHints[q.id] ? L('Ocultar pista', 'Hide hint') : L('Ver pista', 'Show hint')}</button>
+          ${picked === undefined ? `<button type="button" data-act="sol">${exShowSol[q.id] ? L('Ocultar solución', 'Hide solution') : L('Ver solución', 'Reveal solution')}</button>` : ''}
+        </div>
+        ${exHints[q.id] ? `<div class="exhint"><strong>${L('Pista:', 'Hint:')}</strong> ${L(q.hintEs, q.hintEn)}</div>` : ''}
+        ${solVisible ? `<div class="exsol${picked !== undefined && !isRight ? ' bad' : ''}"><p><strong>${picked !== undefined ? (isRight ? L('¡Correcto!', 'Correct!') : L('Incorrecto.', 'Not quite.')) : L('Solución:', 'Solution:')}</strong> ${L(q.solEs, q.solEn)}</p></div>` : ''}`;
+
+      const optBox = card.querySelector('.exopts');
+      opts.forEach((txt, oi) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        if (picked !== undefined) {
+          if (oi === q.ok) b.className = 'right';
+          else if (oi === picked) b.className = 'wrong';
+        } else if (solVisible && oi === q.ok) {
+          b.className = 'right';
+        }
+        b.innerHTML = `<b>${['A','B','C','D'][oi]}</b><span>${txt}</span>`;
+        b.onclick = () => { exState[q.id] = oi; renderEx(); };
+        optBox.appendChild(b);
+      });
+      card.querySelector('[data-act="hint"]').onclick = () => { exHints[q.id] = !exHints[q.id]; renderEx(); };
+      const sb = card.querySelector('[data-act="sol"]');
+      if (sb) sb.onclick = () => { exShowSol[q.id] = !exShowSol[q.id]; renderEx(); };
+      list.appendChild(card);
+    });
+    body.appendChild(list);
+  });
+}
+
+function applyLangRE(){
+  renderRes();
+  renderEx();
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+  lang = b.dataset.lang;
+  applyLangRE();
+}));
+applyLangRE();
 })();
 </script>
 </body>
