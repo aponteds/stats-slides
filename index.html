@@ -40,7 +40,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--top-h, 5rem) +
 body{margin:0; background:var(--bg); color:var(--ink); font-family:"Newsreader", Georgia, "Times New Roman", serif; font-size:1.125rem; line-height:1.6}
 .wrap{width:90%; margin:0 auto; padding:.5rem 0 4rem}
 @media (max-width:700px){ .wrap{width:auto; padding:0 1rem 3rem} }
-.top{display:flex; justify-content:space-between; align-items:center; gap:.5rem .85rem; flex-wrap:nowrap; margin-bottom:2rem; position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:var(--nav-bg); color:var(--nav-ink); padding:.65rem 0 .75rem; box-shadow:0 0 0 100vmax var(--nav-bg); clip-path:inset(0 -100vmax)}
+.top{display:flex; justify-content:space-between; align-items:center; gap:.35rem .55rem; flex-wrap:nowrap; margin-bottom:2rem; position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:var(--nav-bg); color:var(--nav-ink); padding:.55rem 0 .65rem; box-shadow:0 0 0 100vmax var(--nav-bg); clip-path:inset(0 -100vmax)}
 :root{--nav-bg:#1E3A5C; --nav-ink:#F4F7FA; --nav-mute:#AFC2D6; --nav-acc:#F3D976; --nav-line:rgba(255,255,255,.22)}
 body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:21; background:var(--nav-bg)}
 .top .brand{display:flex; align-items:center; gap:.6rem; font-weight:600; font-size:1.05rem; white-space:nowrap}
@@ -48,31 +48,35 @@ body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-in
 .top .brand span{color:var(--nav-mute); font-weight:400}
 .prog{position:absolute; left:-100vmax; right:-100vmax; bottom:0; height:4px; background:var(--nav-line)}
 .prog i{display:block; height:100%; width:0; margin-left:100vmax; background:linear-gradient(90deg,var(--v-blue),var(--nav-acc),#DE5B55); transition:width .1s linear}
-.top-right{display:inline-flex; align-items:center; gap:.45rem; flex:none}
-.theme-btn{display:inline-grid; place-items:center; width:2.1rem; height:2.1rem; border-radius:999px; border:1.5px solid var(--nav-line); background:transparent; color:var(--nav-ink); cursor:pointer; font-size:1rem; line-height:1; padding:0; flex:none}
+.top-right{display:inline-flex; align-items:center; gap:.35rem; flex:none}
+.theme-btn{display:inline-grid; place-items:center; width:1.9rem; height:1.9rem; border-radius:999px; border:1.5px solid var(--nav-line); background:transparent; color:var(--nav-ink); cursor:pointer; font-size:.92rem; line-height:1; padding:0; flex:none}
 .theme-btn:hover{border-color:var(--nav-acc); color:var(--nav-acc)}
 @media (max-width:860px){ .top .brand span{display:none} }
-.top > nav{display:flex; gap:.2rem; flex-wrap:nowrap; overflow-x:auto; flex:1 1 auto; min-width:0; justify-content:safe center; scrollbar-width:none}
-.top > nav::-webkit-scrollbar{display:none}
-.top nav a{display:inline-flex; align-items:center; gap:.3rem; color:var(--nav-ink); text-decoration:none; padding:.22rem .5rem .22rem .24rem; border-radius:999px; border:1.5px solid transparent; font-size:.87rem; white-space:nowrap; flex:none; transition:background .15s, color .15s}
-.top nav a i{font-style:normal; display:grid; place-items:center; min-width:1.4rem; height:1.4rem; padding:0 .18rem; border-radius:999px; background:var(--nav-line); font-family:"JetBrains Mono", monospace; font-size:.7rem; font-weight:600}
+.top > nav{display:flex; gap:.16rem .22rem; flex-wrap:wrap; flex:1 1 auto; min-width:0; justify-content:center}
+.top nav a{display:inline-flex; align-items:center; gap:.24rem; color:var(--nav-ink); text-decoration:none; padding:.16rem .42rem .16rem .18rem; border-radius:999px; border:1px solid transparent; font-size:.8rem; line-height:1.2; white-space:nowrap; flex:none; transition:background .15s, color .15s}
+.top nav a i{font-style:normal; display:grid; place-items:center; min-width:1.22rem; height:1.22rem; padding:0 .14rem; border-radius:999px; background:var(--nav-line); font-family:"JetBrains Mono", monospace; font-size:.66rem; font-weight:600}
 .top nav a:hover{border-color:var(--nav-line)}
 .top nav a.on{background:var(--nav-acc); color:#1B2A3A}
 .top nav a.on i{background:#1B2A3A; color:var(--nav-acc)}
 .top a:focus-visible, .top button:focus-visible{outline-color:var(--nav-acc)}
 .lang{display:inline-flex; border:1.5px solid var(--nav-line); border-radius:999px; overflow:hidden; flex:none}
-.lang button{font:inherit; font-size:.88rem; background:transparent; color:var(--nav-ink); border:0; padding:.25rem .65rem; cursor:pointer}
+.lang button{font:inherit; font-size:.82rem; background:transparent; color:var(--nav-ink); border:0; padding:.2rem .55rem; cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--nav-ink); color:var(--nav-bg); font-weight:600}
+@media (max-width:1100px){
+  div.top{flex-wrap:wrap; gap:.35rem .4rem}
+  div.top > nav{order:3; flex:1 0 100%; justify-content:center; padding-top:.1rem}
+}
 @media (max-width:700px){
-  div.top{flex-wrap:wrap; gap:.35rem .25rem; padding:.48rem 0 .55rem}
-  div.top > nav{order:3; flex:1 0 100%; justify-content:flex-start; padding-top:.1rem}
-  .top > nav a{padding:.22rem .52rem .22rem .25rem; font-size:.85rem}
+  div.top{flex-wrap:wrap; gap:.3rem .22rem; padding:.42rem 0 .48rem}
+  div.top > nav{order:3; flex:1 0 100%; justify-content:flex-start; gap:.2rem .22rem; padding-top:.08rem}
+  .top nav a{padding:.14rem .38rem .14rem .16rem; font-size:.73rem; gap:.2rem}
+  .top nav a i{min-width:1.1rem; height:1.1rem; font-size:.62rem; padding:0 .12rem}
   .top .brand{display:none}
-  .top .lang button{padding:.18rem .34rem; font-size:.74rem}
-  .theme-btn{width:1.62rem; height:1.62rem; font-size:.8rem}
-  .top-right{gap:.22rem}
-  div.top .topics button{padding:.18rem .2rem; font-size:.72rem}
-  div.top .topics button b{font-size:.64rem; padding:.06rem .18rem}
+  .top .lang button{padding:.16rem .34rem; font-size:.72rem}
+  .theme-btn{width:1.58rem; height:1.58rem; font-size:.78rem}
+  .top-right{gap:.2rem}
+  div.top .topics button{padding:.16rem .2rem; font-size:.7rem}
+  div.top .topics button b{font-size:.63rem; padding:.05rem .18rem}
 }
 button:focus-visible, a:focus-visible, input:focus-visible{outline:3px solid var(--line); outline-offset:2px}
 h1{font-size:clamp(2rem,4.5vw,3.1rem); line-height:1.1; font-weight:600; margin:0 0 .75rem; letter-spacing:-.01em}
@@ -235,10 +239,10 @@ html, body{overflow-x:clip}
 svg text.halo{paint-order:stroke; stroke:var(--paper); stroke-width:4px; stroke-linejoin:round}
 .topic[hidden]{display:none}
 .top nav[hidden]{display:none}
-.topics{display:inline-flex; border:1.5px solid var(--nav-line); border-radius:12px; overflow:hidden; flex:none}
-.topics button{font:inherit; font-size:.92rem; background:transparent; color:var(--nav-ink); border:0; padding:.3rem .48rem; cursor:pointer; display:flex; align-items:center; gap:.4rem}
+.topics{display:inline-flex; border:1.5px solid var(--nav-line); border-radius:10px; overflow:hidden; flex:none}
+.topics button{font:inherit; font-size:.88rem; background:transparent; color:var(--nav-ink); border:0; padding:.24rem .36rem; cursor:pointer; display:flex; align-items:center; gap:.35rem}
 .topics button + button{border-left:1.5px solid var(--nav-line)}
-.topics button b{font-family:"JetBrains Mono", monospace; font-size:.78rem; background:var(--nav-line); border-radius:6px; padding:.1rem .4rem}
+.topics button b{font-family:"JetBrains Mono", monospace; font-size:.74rem; background:var(--nav-line); border-radius:5px; padding:.08rem .32rem}
 .topics button[aria-pressed="true"]{background:var(--nav-acc); color:#1B2A3A; font-weight:600}
 .topics button[aria-pressed="true"] b{background:#1B2A3A; color:var(--nav-acc)}
 .topics button.spec{border-left:2px solid rgba(243,217,118,.48)}
@@ -3223,7 +3227,7 @@ function spy(){
   const nav=document.querySelector(`.top nav[data-topic="${topic}"]`); const links=[...nav.querySelectorAll('a')];
   const off=(document.querySelector('.top').offsetHeight||70)+window.innerHeight*0.3; let cur=-1;
   links.forEach((a,i)=>{ const e=document.getElementById(a.getAttribute('href').slice(1)); if(e && e.getBoundingClientRect().top<off) cur=i; });
-  links.forEach((a,i)=>{ const was=a.classList.contains('on'); a.classList.toggle('on', i===cur); if(i===cur && !was && window.innerWidth<=700){ nav.scrollTo({left:a.offsetLeft-nav.offsetLeft-12, behavior:'smooth'}); } });
+  links.forEach((a,i)=>{ a.classList.toggle('on', i===cur); });
   const h=document.documentElement.scrollHeight-window.innerHeight; document.getElementById('prog').style.width=(h>0?Math.min(100,100*window.scrollY/h):0)+'%';
 }
 function setTopic(tp, fromClick){
