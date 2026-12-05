@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Statistics I interactive lecture companion: Correlation &amp; bivariate regression (W07), R² &amp; OLS assumptions (W08), Model specification (W09), Dummies &amp; outliers (W10).">
+<meta name="description" content="Statistics I interactive lecture companion: Correlation &amp; bivariate regression (W07), R² &amp; OLS assumptions (W08), Model specification (W09), Dummies &amp; outliers (W10), Interactions &amp; nonlinear regressions (W11).">
 <title>Statistics I</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E3A5C'/%3E%3Cpath d='M6 24 L26 8' stroke='%23F3D976' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='21' r='2.5' fill='%2372A9E2'/%3E%3Ccircle cx='17' cy='14' r='2.5' fill='%2372A9E2'/%3E%3Ccircle cx='23' cy='11' r='2.5' fill='%23EE7D75'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,27 +52,27 @@ body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-in
 .theme-btn{display:inline-grid; place-items:center; width:2.1rem; height:2.1rem; border-radius:999px; border:1.5px solid var(--nav-line); background:transparent; color:var(--nav-ink); cursor:pointer; font-size:1rem; line-height:1; padding:0; flex:none}
 .theme-btn:hover{border-color:var(--nav-acc); color:var(--nav-acc)}
 @media (max-width:860px){ .top .brand span{display:none} }
-.top > nav{display:flex; gap:.24rem; flex-wrap:nowrap; overflow-x:auto; flex:1 1 auto; min-width:0; justify-content:safe center; scrollbar-width:none}
+.top > nav{display:flex; gap:.2rem; flex-wrap:nowrap; overflow-x:auto; flex:1 1 auto; min-width:0; justify-content:safe center; scrollbar-width:none}
 .top > nav::-webkit-scrollbar{display:none}
-.top nav a{display:inline-flex; align-items:center; gap:.34rem; color:var(--nav-ink); text-decoration:none; padding:.24rem .58rem .24rem .26rem; border-radius:999px; border:1.5px solid transparent; font-size:.9rem; white-space:nowrap; flex:none; transition:background .15s, color .15s}
-.top nav a i{font-style:normal; display:grid; place-items:center; min-width:1.45rem; height:1.45rem; padding:0 .2rem; border-radius:999px; background:var(--nav-line); font-family:"JetBrains Mono", monospace; font-size:.72rem; font-weight:600}
+.top nav a{display:inline-flex; align-items:center; gap:.3rem; color:var(--nav-ink); text-decoration:none; padding:.22rem .5rem .22rem .24rem; border-radius:999px; border:1.5px solid transparent; font-size:.87rem; white-space:nowrap; flex:none; transition:background .15s, color .15s}
+.top nav a i{font-style:normal; display:grid; place-items:center; min-width:1.4rem; height:1.4rem; padding:0 .18rem; border-radius:999px; background:var(--nav-line); font-family:"JetBrains Mono", monospace; font-size:.7rem; font-weight:600}
 .top nav a:hover{border-color:var(--nav-line)}
 .top nav a.on{background:var(--nav-acc); color:#1B2A3A}
 .top nav a.on i{background:#1B2A3A; color:var(--nav-acc)}
 .top a:focus-visible, .top button:focus-visible{outline-color:var(--nav-acc)}
 .lang{display:inline-flex; border:1.5px solid var(--nav-line); border-radius:999px; overflow:hidden; flex:none}
-.lang button{font:inherit; font-size:.9rem; background:transparent; color:var(--nav-ink); border:0; padding:.26rem .7rem; cursor:pointer}
+.lang button{font:inherit; font-size:.88rem; background:transparent; color:var(--nav-ink); border:0; padding:.25rem .65rem; cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--nav-ink); color:var(--nav-bg); font-weight:600}
 @media (max-width:700px){
-  div.top{flex-wrap:wrap; gap:.4rem .4rem; padding:.5rem 0 .6rem}
+  div.top{flex-wrap:wrap; gap:.35rem .3rem; padding:.48rem 0 .55rem}
   div.top > nav{order:3; flex:1 0 100%; justify-content:flex-start; padding-top:.1rem}
-  .top > nav a{padding:.22rem .55rem .22rem .26rem; font-size:.86rem}
+  .top > nav a{padding:.22rem .52rem .22rem .25rem; font-size:.85rem}
   .top .brand{display:none}
-  .top .lang button{padding:.22rem .48rem; font-size:.82rem}
-  .theme-btn{width:1.85rem; height:1.85rem; font-size:.88rem}
-  .top-right{gap:.35rem}
-  .topics button{padding:.24rem .42rem; font-size:.82rem}
-  .topics button b{font-size:.74rem; padding:.08rem .32rem}
+  .top .lang button{padding:.2rem .38rem; font-size:.76rem}
+  .theme-btn{width:1.68rem; height:1.68rem; font-size:.82rem}
+  .top-right{gap:.25rem}
+  div.top .topics button{padding:.22rem .28rem; font-size:.76rem}
+  div.top .topics button b{font-size:.68rem; padding:.06rem .24rem}
 }
 button:focus-visible, a:focus-visible, input:focus-visible{outline:3px solid var(--line); outline-offset:2px}
 h1{font-size:clamp(2rem,4.5vw,3.1rem); line-height:1.1; font-weight:600; margin:0 0 .75rem; letter-spacing:-.01em}
@@ -778,12 +778,59 @@ html .topic[data-topic="w08"]{scroll-behavior:smooth}
 .mop{font-style:normal}
 .topic[data-topic="w07"] .xp-s{font-family:"Newsreader", Georgia, serif; font-size:.96rem; font-variant-numeric:lining-nums tabular-nums}
 
+/* ===== W11 ===== */
+.topic[data-topic="w11"] .dual{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:1.25rem; align-items:start; margin-top:1.25rem}
+@media (max-width:960px){ .topic[data-topic="w11"] .dual{grid-template-columns:1fr} }
+.topic[data-topic="w11"] .statbar{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:.8rem; margin:.2rem 0 .6rem}
+.topic[data-topic="w11"] .statbar .st{background:var(--bg); border:1px solid var(--grid); border-radius:10px; padding:.6rem .8rem}
+.topic[data-topic="w11"] .statbar .st .lbl{font-size:.85rem; display:block}
+.topic[data-topic="w11"] .statbar .st .val{font-family:"JetBrains Mono", monospace; font-size:1.45rem; font-weight:600; line-height:1.2}
+.topic[data-topic="w11"] .statbar .st .val.c-l{color:var(--line)}
+.topic[data-topic="w11"] .statbar .st .val.c-m{color:var(--mean)}
+.topic[data-topic="w11"] .statbar .st .val.c-r{color:var(--res)}
+.topic[data-topic="w11"] .statbar .st .val.c-o{color:var(--ok)}
+.topic[data-topic="w11"] .rules3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:1.25rem 0}
+@media (max-width:780px){ .topic[data-topic="w11"] .rules3{grid-template-columns:1fr} }
+.topic[data-topic="w11"] .rule{background:var(--paper); border:1px solid var(--grid); border-radius:14px; padding:1rem 1.15rem}
+.topic[data-topic="w11"] .rule .rn{display:inline-grid; place-items:center; width:1.9rem; height:1.9rem; border-radius:50%; background:var(--ink); color:var(--paper); font-family:"JetBrains Mono", monospace; font-size:.88rem; font-weight:600; margin-bottom:.45rem}
+.topic[data-topic="w11"] .rule h3{margin:0 0 .3rem; font-size:1.08rem; font-weight:600}
+.topic[data-topic="w11"] .rule p{margin:0; font-size:.96rem; color:var(--muted)}
+.topic[data-topic="w11"] .qgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:1rem; margin-top:1.1rem}
+.topic[data-topic="w11"] .qcard{background:var(--paper); border:1px solid var(--grid); border-radius:14px; padding:1rem 1.15rem; display:flex; flex-direction:column; gap:.45rem}
+.topic[data-topic="w11"] .qcard h3{margin:0; font-size:1.05rem; font-weight:600; line-height:1.35}
+.topic[data-topic="w11"] .qcard .qexpr{font-family:"Newsreader", Georgia, serif; font-size:1.02rem; background:var(--bg); border-radius:8px; padding:.45rem .7rem; margin:.15rem 0}
+.topic[data-topic="w11"] .sign2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.1rem}
+@media (max-width:720px){ .topic[data-topic="w11"] .sign2{grid-template-columns:1fr} }
+.topic[data-topic="w11"] .scard{background:var(--paper); border:1px solid var(--grid); border-radius:14px; padding:1rem 1.2rem; display:grid; grid-template-columns:120px 1fr; gap:1rem; align-items:center}
+@media (max-width:520px){ .topic[data-topic="w11"] .scard{grid-template-columns:1fr} }
+.topic[data-topic="w11"] .scard h3{margin:0 0 .25rem; font-size:1.1rem}
+.topic[data-topic="w11"] .scard p{margin:.25rem 0 0; font-size:.96rem; color:var(--muted)}
+.topic[data-topic="w11"] pre.rout{margin:1rem 0; background:var(--paper); border:1px solid var(--grid); border-left:3px solid var(--ink); border-radius:10px; padding:.85rem 1.05rem; overflow-x:auto; font-family:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size:.82rem; line-height:1.58; max-width:95ch}
+.topic[data-topic="w11"] pre.rout b.hi{color:var(--res); font-weight:600}
+.topic[data-topic="w11"] pre.rout b.hl{color:var(--line); font-weight:600}
+.topic[data-topic="w11"] .trapbox{background:var(--paper); border:1.5px solid var(--res); border-left:5px solid var(--res); border-radius:12px; padding:1.1rem 1.3rem; margin:1.35rem 0; max-width:95ch}
+.topic[data-topic="w11"] .trapbox h3{margin:0 0 .4rem; font-size:1.18rem; color:var(--res)}
+.topic[data-topic="w11"] .trapbox p{margin:.35rem 0}
+.topic[data-topic="w11"] .examgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:.9rem; margin-top:1.1rem}
+.topic[data-topic="w11"] .excard{background:var(--paper); border:1px solid var(--grid); border-radius:12px; padding:.9rem 1.05rem; display:flex; flex-direction:column; gap:.4rem}
+.topic[data-topic="w11"] .excard .exh{display:flex; justify-content:space-between; align-items:center; gap:.5rem}
+.topic[data-topic="w11"] .excard h3{margin:0; font-size:1.02rem; font-weight:600}
+.topic[data-topic="w11"] .excard .wk{font-family:"JetBrains Mono", monospace; font-size:.75rem; font-weight:600; padding:.14rem .5rem; border-radius:999px; background:var(--bar); color:var(--line); text-decoration:none; border:1px solid var(--line); flex:none}
+.topic[data-topic="w11"] .excard .wk:hover{background:var(--line); color:var(--paper)}
+.topic[data-topic="w11"] .excard .exf{font-family:"Newsreader", Georgia, serif; font-size:1.05rem; background:var(--bg); border-radius:8px; padding:.5rem .75rem; line-height:1.9; overflow-x:auto}
+.topic[data-topic="w11"] .excard p{margin:0; font-size:.93rem; color:var(--muted)}
+.topic[data-topic="w11"] .logt tr.on td{background:var(--bar); font-weight:600}
+.topic[data-topic="w11"] .logt td{cursor:pointer}
+.topic[data-topic="w11"] .srow{display:flex; flex-direction:column; gap:.55rem}
+.topic[data-topic="w11"] .srow label{display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; font-size:.96rem}
+.topic[data-topic="w11"] .srow label b{font-family:"JetBrains Mono", monospace}
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="topics" role="group" aria-label="Tema / Topic"><button data-topic="w07" aria-pressed="true"><b>W07</b><span data-i18n="tp7"></span></button><button data-topic="w08" aria-pressed="false"><b>W08</b><span data-i18n="tp8"></span></button><button data-topic="w09" aria-pressed="false"><b>W09</b><span data-i18n="tp9"></span></button><button data-topic="w10" aria-pressed="false"><b>W10</b><span data-i18n="tp10"></span></button></div>
+    <div class="topics" role="group" aria-label="Tema / Topic"><button data-topic="w07" aria-pressed="true"><b>W07</b><span data-i18n="tp7"></span></button><button data-topic="w08" aria-pressed="false"><b>W08</b><span data-i18n="tp8"></span></button><button data-topic="w09" aria-pressed="false"><b>W09</b><span data-i18n="tp9"></span></button><button data-topic="w10" aria-pressed="false"><b>W10</b><span data-i18n="tp10"></span></button><button data-topic="w11" aria-pressed="false"><b>W11</b><span data-i18n="tp11"></span></button></div>
     <nav data-topic="w07">
       <a href="#mapa"><i>0</i><span data-i18n="n7a"></span></a><a href="#correlacion"><i>1</i><span data-i18n="n7b"></span></a><a href="#regresion"><i>2</i><span data-i18n="n7c"></span></a><a href="#contraste"><i>3</i><span data-i18n="n7d"></span></a><a href="#ajuste"><i>4</i><span data-i18n="n7e"></span></a><a href="#chuleta"><i>5</i><span data-i18n="n7f"></span></a>
     </nav>
@@ -795,6 +842,9 @@ html .topic[data-topic="w08"]{scroll-behavior:smooth}
     </nav>
     <nav data-topic="w10" hidden>
       <a href="#dum"><i>1</i><span data-i18n="n10a"></span></a><a href="#dmv"><i>2</i><span data-i18n="n10b"></span></a><a href="#cat"><i>3</i><span data-i18n="n10c"></span></a><a href="#out"><i>4</i><span data-i18n="n10d"></span></a><a href="#avp"><i>5</i><span data-i18n="n10e"></span></a><a href="#dfb"><i>6</i><span data-i18n="n10f"></span></a><a href="#del"><i>7</i><span data-i18n="n10g"></span></a>
+    </nav>
+    <nav data-topic="w11" hidden>
+      <a href="#w11int"><i>1</i><span data-i18n="n11a"></span></a><a href="#w11der"><i>2</i><span data-i18n="n11b"></span></a><a href="#w11con"><i>3</i><span data-i18n="n11c"></span></a><a href="#w11quad"><i>4</i><span data-i18n="n11d"></span></a><a href="#w11age"><i>5</i><span data-i18n="n11e"></span></a><a href="#w11log"><i>6</i><span data-i18n="n11f"></span></a><a href="#w11sum"><i>7</i><span data-i18n="n11g"></span></a>
     </nav>
     <div class="top-right">
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar tema / Toggle theme" title="Tema claro / oscuro"></button>
@@ -1711,6 +1761,204 @@ Coefficients:
   <h2 data-i18n="ck10H"></h2>
   <div class="ladder" id="t10Ladder"></div>
 </div>
+<div class="topic" data-topic="w11" hidden>
+  <h1 data-i18n11="title"></h1>
+  <p class="lede" data-i18n11="lede"></p>
+  <div class="callout">
+    <p><strong data-i18n11="introH"></strong><button class="info" data-pop="w11Why">i</button></p>
+    <p data-i18n11="introP"></p>
+  </div>
+
+  <!-- 1. INTERACTION WITH A DUMMY -->
+  <h2 id="w11int" class="big"><span class="sec">1</span><span data-i18n11="intH"></span><button class="info" data-pop="w11R">i</button></h2>
+  <p class="intro" data-i18n11="intP"></p>
+  <span class="formula" id="w11IntGenF"></span>
+
+  <div class="dual">
+    <div class="chart">
+      <svg id="w11DumSvg" viewBox="0 0 600 415" role="img"></svg>
+      <div class="legend" id="w11DumLeg"></div>
+      <p class="hint" data-i18n11="dumHint"></p>
+    </div>
+    <div class="panel">
+      <div class="result">
+        <div class="srow">
+          <label for="w11B2"><span data-i18n11="b2L"></span> <b id="w11B2V"></b></label>
+          <input type="range" id="w11B2" min="-15" max="20" step="0.5" value="5.5">
+          <label for="w11B3"><span data-i18n11="b3L"></span> <b id="w11B3V"></b></label>
+          <input type="range" id="w11B3" min="-1.5" max="2.0" step="0.05" value="0.99">
+        </div>
+        <div class="pills" style="margin-top:.75rem" id="w11DumPre"></div>
+      </div>
+      <div class="chart">
+        <svg id="w11MeDumSvg" viewBox="0 0 460 225" role="img"></svg>
+        <p class="hint" data-i18n11="meDumHint"></p>
+      </div>
+    </div>
+  </div>
+  <span class="formula" id="w11DumEq"></span>
+  <div class="statbar" id="w11DumStats"></div>
+
+  <h2 data-i18n11="dumRH"></h2>
+  <p class="intro" data-i18n11="dumRP"></p>
+  <div class="rtable"><table id="w11DumTab"></table></div>
+  <p class="intro" style="margin-top:1.1rem" data-i18n11="q1P"></p>
+  <div class="flip" id="w11Q1"></div>
+
+  <!-- 2. DERIVATIVES CRASH COURSE -->
+  <h2 id="w11der" class="big"><span class="sec">2</span><span data-i18n11="derH"></span><button class="info" data-pop="w11Der">i</button></h2>
+  <p class="intro" data-i18n11="derP"></p>
+  <div class="rules3" id="w11Rules"></div>
+  <span class="formula" id="w11DerExF"></span>
+  <h2 data-i18n11="derQuizH"></h2>
+  <p class="intro" data-i18n11="derQuizP"></p>
+  <div class="qgrid" id="w11DerQuiz"></div>
+
+  <!-- 3. CONTINUOUS (INTERVAL) INTERACTION -->
+  <h2 id="w11con" class="big"><span class="sec">3</span><span data-i18n11="conH"></span><button class="info" data-pop="w11Con">i</button></h2>
+  <p class="intro" data-i18n11="conP"></p>
+  <span class="formula" id="w11ConGenF"></span>
+
+  <div class="pills" role="group" id="w11ConPre" style="margin-top:.8rem"></div>
+  <span class="formula" id="w11ConEq" style="margin-top:.85rem"></span>
+
+  <div class="dual">
+    <div class="chart">
+      <svg id="w11FanSvg" viewBox="0 0 540 375" role="img"></svg>
+      <p class="hint" data-i18n11="fanHint"></p>
+    </div>
+    <div class="chart">
+      <svg id="w11MeConSvg" viewBox="0 0 540 375" role="img"></svg>
+      <p class="hint" data-i18n11="meConHint"></p>
+    </div>
+  </div>
+  <div class="result" style="margin-top:1rem">
+    <div class="srow">
+      <label for="w11Z"><span id="w11ZL"></span> <b id="w11ZV"></b></label>
+      <input type="range" id="w11Z" min="0" max="12" step="0.5" value="6">
+    </div>
+    <div class="statbar" id="w11ConStats" style="margin-top:.8rem"></div>
+    <p id="w11ConMsg" style="margin:.4rem 0 0"></p>
+  </div>
+
+  <div class="trapbox">
+    <h3><span data-i18n11="trapH"></span><button class="info" data-pop="w11Center">i</button></h3>
+    <p data-i18n11="trapP"></p>
+    <label class="chk"><input type="checkbox" id="w11CenterChk"> <span data-i18n11="centerLbl"></span></label>
+    <span class="formula" id="w11CenterF" style="margin-top:.75rem"></span>
+    <p class="small" id="w11CenterMsg"></p>
+  </div>
+
+  <!-- 4. QUADRATIC REGRESSION -->
+  <h2 id="w11quad" class="big"><span class="sec">4</span><span data-i18n11="quadH"></span><button class="info" data-pop="w11Fool">i</button></h2>
+  <p class="intro" data-i18n11="quadP"></p>
+  <span class="formula" id="w11QuadGenF"></span>
+
+  <div class="pills" role="group" id="w11QuadPre" style="margin-top:.85rem"></div>
+  <div class="dual">
+    <div class="chart">
+      <svg id="w11QuadSvg" viewBox="0 0 560 390" role="img"></svg>
+      <div class="legend" id="w11QuadLeg"></div>
+      <p class="hint" data-i18n11="quadHint"></p>
+    </div>
+    <div class="panel">
+      <div class="result">
+        <div class="srow">
+          <label for="w11Qb1"><span data-i18n11="qb1L"></span> <b id="w11Qb1V"></b></label>
+          <input type="range" id="w11Qb1" min="-6" max="6" step="0.2" value="5.2">
+          <label for="w11Qb2"><span data-i18n11="qb2L"></span> <b id="w11Qb2V"></b></label>
+          <input type="range" id="w11Qb2" min="-0.45" max="0.45" step="0.01" value="-0.21">
+          <label for="w11Qx0"><span data-i18n11="qx0L"></span> <b id="w11Qx0V"></b></label>
+          <input type="range" id="w11Qx0" min="0" max="20" step="0.5" value="6">
+        </div>
+      </div>
+      <div class="chart">
+        <svg id="w11QuadMeSvg" viewBox="0 0 460 205" role="img"></svg>
+        <p class="hint" data-i18n11="quadMeHint"></p>
+      </div>
+    </div>
+  </div>
+  <span class="formula" id="w11QuadEq"></span>
+  <div class="statbar" id="w11QuadStats"></div>
+  <div class="sign2" id="w11Sign2"></div>
+
+  <!-- 5. REAL LECTURE EXAMPLE: AGE & WAGES -->
+  <h2 id="w11age" class="big"><span class="sec">5</span><span data-i18n11="ageH"></span><button class="info" data-pop="w11AgePop">i</button></h2>
+  <p class="intro" data-i18n11="ageP"></p>
+  <pre class="rout" id="w11AgeR"></pre>
+
+  <div class="lab">
+    <div class="chart">
+      <svg id="w11AgeSvg" viewBox="0 0 600 410" role="img"></svg>
+      <div class="legend" id="w11AgeLeg"></div>
+      <p class="hint" data-i18n11="ageHint"></p>
+    </div>
+    <div class="panel">
+      <div class="result">
+        <div class="srow">
+          <label for="w11AgeS"><span data-i18n11="ageSL"></span> <b id="w11AgeSV"></b></label>
+          <input type="range" id="w11AgeS" min="18" max="68" step="1" value="40">
+          <label for="w11EduS"><span data-i18n11="eduSL"></span> <b id="w11EduSV"></b></label>
+          <input type="range" id="w11EduS" min="8" max="20" step="1" value="14">
+        </div>
+        <label class="chk"><input type="checkbox" id="w11AgeLin" checked> <span data-i18n11="ageLinL"></span></label>
+      </div>
+      <div class="result">
+        <div class="statbar" id="w11AgeStats"></div>
+        <span class="formula" id="w11AgeDerivF" style="margin:.6rem 0"></span>
+        <p id="w11AgeMsg" style="margin:.35rem 0 0"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. REGRESSION WITH LOGS -->
+  <h2 id="w11log" class="big"><span class="sec">6</span><span data-i18n11="logH"></span><button class="info" data-pop="w11LogPop">i</button></h2>
+  <p class="intro" data-i18n11="logP"></p>
+  <div class="sumt"><table class="logt" id="w11LogTab"></table></div>
+  <div class="callout" style="margin-top:1rem">
+    <p data-i18n11="logRule"></p>
+    <p class="small" data-i18n11="logCaveat"></p>
+  </div>
+
+  <div class="pills" role="group" id="w11LogMode" style="margin-top:1.1rem"></div>
+  <div class="lab">
+    <div class="chart">
+      <svg id="w11LogSvg" viewBox="0 0 600 400" role="img"></svg>
+      <label class="chk" style="margin:.5rem .25rem 0"><input type="checkbox" id="w11LogScale"> <span data-i18n11="logScaleL"></span></label>
+      <p class="hint" data-i18n11="logHint"></p>
+    </div>
+    <div class="panel">
+      <div class="result">
+        <div class="srow">
+          <label for="w11LogB"><span data-i18n11="logBL"></span> <b id="w11LogBV"></b></label>
+          <input type="range" id="w11LogB" min="-2" max="2" step="0.01" value="0.065">
+          <label for="w11LogDx"><span id="w11LogDxL"></span> <b id="w11LogDxV"></b></label>
+          <input type="range" id="w11LogDx" min="1" max="20" step="1" value="1">
+        </div>
+      </div>
+      <div class="result">
+        <span class="formula" id="w11LogEq" style="margin:0 0 .65rem"></span>
+        <div class="big-n" id="w11LogBig"></div>
+        <p id="w11LogMsg" style="margin:.35rem 0 0"></p>
+        <p class="small" id="w11LogExact"></p>
+      </div>
+    </div>
+  </div>
+
+  <h2 data-i18n11="logExH"></h2>
+  <p class="intro" data-i18n11="logExP"></p>
+  <pre class="rout" id="w11LogR"></pre>
+  <span class="formula" id="w11AirF"></span>
+  <div class="flip" id="w11Q2" style="margin-top:1rem"></div>
+
+  <!-- 7. SUMMARY + FINAL EXAM FORMULA SHEET -->
+  <h2 id="w11sum" class="big"><span class="sec">7</span><span data-i18n11="sumH"></span></h2>
+  <div class="ladder" id="w11Ladder"></div>
+
+  <h2 style="margin-top:3rem" data-i18n11="examH"></h2>
+  <p class="intro" data-i18n11="examP"></p>
+  <div class="examgrid" id="w11Exam"></div>
+</div>
 </div>
 
 <dialog class="pop" id="pop" aria-labelledby="popT">
@@ -2052,8 +2300,9 @@ en:{
 Object.assign(T.es, {
   tp7:'Correlación', tp8:'R² y supuestos', t7doc:'Statistics I · Correlación y regresión bivariada', t8doc:'Statistics I · R² y supuestos',
   n7a:'Mapa', n7b:'Correlación', n7c:'Regresión', n7d:'Contraste', n7e:'Bondad de ajuste', n7f:'Chuleta', n8a:'R²', n8b:'Supuestos', n8c:'Regresión múltiple', n8d:'R² ajustado',
-  tp9:'Especificación', tp10:'Dummies y outliers', t10doc:'Statistics I · Dummies y outliers',
+  tp9:'Especificación', tp10:'Dummies y outliers', tp11:'Interacciones y curvas', t10doc:'Statistics I · Dummies y outliers', t11doc:'Statistics I · Interacciones y no linealidad',
   n10a:'Dummies', n10b:'Rectas paralelas', n10c:'Categorías', n10d:'Outliers', n10e:'Regresión parcial', n10f:'DFBETAS', n10g:'¿Lo quito?',
+  n11a:'Dummy × X', n11b:'Derivadas', n11c:'Continua × X', n11d:'Cuadráticas', n11e:'Edad y salario', n11f:'Logaritmos', n11g:'Examen',
   t10title:'Dummies y outliers: grupos y observaciones que mandan',
   t10lede:'Primera mitad: cómo meter en una regresión variables que no son números (sí/no, región, canal) y qué significan sus coeficientes. Segunda mitad: cómo detectar si una sola observación está decidiendo tus resultados, y qué hacer con ella. Mismo orden que la clase.',
   r10H:'Repaso: sesgo frente a ineficiencia',
@@ -2167,8 +2416,9 @@ Object.assign(T.es.pops, {
 Object.assign(T.en, {
   tp7:'Correlation', tp8:'R² & assumptions', t7doc:'Statistics I · Correlation and bivariate regression', t8doc:'Statistics I · R² and assumptions',
   n7a:'Map', n7b:'Correlation', n7c:'Regression', n7d:'Testing', n7e:'Goodness of fit', n7f:'Cheat sheet', n8a:'R²', n8b:'Assumptions', n8c:'Multiple regression', n8d:'Adjusted R²',
-  tp9:'Specification', tp10:'Dummies & outliers', t10doc:'Statistics I · Dummies & outliers',
+  tp9:'Specification', tp10:'Dummies & outliers', tp11:'Interactions & curves', t10doc:'Statistics I · Dummies & outliers', t11doc:'Statistics I · Interactions & nonlinear regressions',
   n10a:'Dummies', n10b:'Parallel lines', n10c:'Categories', n10d:'Outliers', n10e:'Partial regression', n10f:'DFBETAS', n10g:'Drop it?',
+  n11a:'Dummy × X', n11b:'Derivatives', n11c:'Continuous × X', n11d:'Quadratics', n11e:'Age & wages', n11f:'Logs', n11g:'Exam sheet',
   t10title:'Dummies and outliers: groups and observations that call the shots',
   t10lede:'First half: how to put non-numeric variables (yes/no, region, channel) into a regression and what their coefficients mean. Second half: how to tell whether a single observation is deciding your results, and what to do about it. Same order as the lecture.',
   r10H:'Recap: bias versus inefficiency',
@@ -2281,7 +2531,7 @@ Object.assign(T.en.pops, {
 });
 
 let lang = 'es';
-let topic='w07'; try{ const s2=localStorage.getItem('statTopic'); if(['w07','w08','w09','w10'].includes(s2)) topic=s2; }catch(e){}
+let topic='w07'; try{ const s2=localStorage.getItem('statTopic'); if(['w07','w08','w09','w10','w11'].includes(s2)) topic=s2; }catch(e){}
 try { const s = localStorage.getItem('specLang'); if (s==='es'||s==='en') lang = s; } catch(e){}
 try { const st = localStorage.getItem('statTheme'); if (st==='light'||st==='dark') document.documentElement.setAttribute('data-theme', st); } catch(e){}
 const t = k => T[lang][k];
@@ -2313,7 +2563,9 @@ function ols(cols, y){
 const pop=document.getElementById('pop');
 document.addEventListener('click', e=>{
   const b=e.target.closest('.info'); if(!b) return;
-  const [h,body]=t('pops')[b.dataset.pop];
+  const entry = t('pops')[b.dataset.pop] || (window.W11_POPS && window.W11_POPS[lang]?.[b.dataset.pop]);
+  if(!entry) return;
+  const [h,body]=entry;
   document.getElementById('popT').textContent=h; document.getElementById('popB').innerHTML=body;
   if(pop.showModal) pop.showModal(); else pop.setAttribute('open','');
 });
@@ -2853,7 +3105,7 @@ function renderW10(){ renderRev10(); renderCode(); renderDum(); renderRTab(); re
 
 function renderAll(){ renderW10(); renderPh(); renderBr(); renderVenn1(); renderQuiz(); renderIce(); renderSign(); renderEx(); renderPt(); renderFlip(); renderMcVenn(); renderSim(false); renderRout(); renderHm(); renderVif(); renderVb(); renderStatic(); }
 function applyLang(){
-  document.documentElement.lang=lang; document.title=t(({w07:'t7doc',w08:'t8doc',w09:'doctitle',w10:'t10doc'})[topic]);
+  document.documentElement.lang=lang; document.title=t(({w07:'t7doc',w08:'t8doc',w09:'doctitle',w10:'t10doc',w11:'t11doc'})[topic]);
   document.querySelectorAll('[data-i18n]').forEach(e=>{ const v=t(e.dataset.i18n); if(typeof v==='string') e.innerHTML=v; });
   document.querySelectorAll('.info').forEach(b=>b.setAttribute('aria-label', lang==='es'?'Saber más':'Learn more'));
   document.getElementById('popX').setAttribute('aria-label', lang==='es'?'Cerrar':'Close');
@@ -2895,7 +3147,7 @@ function setTopic(tp, fromClick){
   document.querySelectorAll('.topic').forEach(d=>d.hidden=d.dataset.topic!==tp);
   document.querySelectorAll('.top nav').forEach(n=>n.hidden=n.dataset.topic!==tp);
   document.querySelectorAll('.topics button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.topic===tp));
-  document.title=t(({w07:'t7doc',w08:'t8doc',w09:'doctitle',w10:'t10doc'})[topic]);
+  document.title=t(({w07:'t7doc',w08:'t8doc',w09:'doctitle',w10:'t10doc',w11:'t11doc'})[topic]);
   try{ localStorage.setItem('statTopic',tp); }catch(e){}
   if(fromClick){ window.scrollTo({top:0, behavior:'instant'}); try{ history.replaceState(null,'','#'+tp); }catch(e){} }
   spy();
@@ -2903,7 +3155,7 @@ function setTopic(tp, fromClick){
 document.querySelectorAll('.topics button').forEach(b=>b.addEventListener('click',()=>setTopic(b.dataset.topic,true)));
 function fromHash(){
   const h=decodeURIComponent(location.hash.slice(1));
-  if(['w07','w08','w09','w10'].includes(h)){ if(h!==topic) setTopic(h,false); return; }
+  if(['w07','w08','w09','w10','w11'].includes(h)){ if(h!==topic) setTopic(h,false); return; }
   const tg=h && document.getElementById(h); const tp=tg && tg.closest('.topic');
   if(tp && tp.dataset.topic!==topic){ setTopic(tp.dataset.topic,false); tg.scrollIntoView(); }
 }
@@ -4466,6 +4718,1039 @@ window.addEventListener('stat-theme-change', render3d);
 applyLang();
 })();
 
+</script>
+<script>
+/* ===== W11: Interactions & Nonlinear Regressions ===== */
+(function(){
+const {frac:mF, sqrt:mR, hat:mH, what:mW, bar:mB, sum:mS, v:mV, p:mP, sep:mSep, row:mRow} = window.MT;
+const NS = 'http://www.w3.org/2000/svg';
+let lang = 'es';
+try { const s = localStorage.getItem('specLang'); if (s==='es'||s==='en') lang = s; } catch(e){}
+const L = (es, en) => lang === 'es' ? es : en;
+const fmt = (x, d=2) => {
+  const s = (Object.is(+x.toFixed(d), -0) ? 0 : +x.toFixed(d)).toFixed(d);
+  return (lang==='es' ? s.replace('.', ',') : s).replace('-', '−');
+};
+const sgn = (x, d=2) => (x >= 0 ? '+ ' : '− ') + fmt(Math.abs(x), d);
+const sgnTight = (x, d=2) => (x >= 0 ? '+' : '−') + fmt(Math.abs(x), d);
+function el(tag, attrs, parent, text){
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function makeRandn(rng){ return function(){ let u=0,v=0; while(!u)u=rng(); while(!v)v=rng(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }; }
+function axesXY(svg, o){
+  const sx = v => o.x0 + (v - o.xd[0]) / (o.xd[1] - o.xd[0]) * (o.x1 - o.x0);
+  const sy = v => o.yb - (v - o.yd[0]) / (o.yd[1] - o.yd[0]) * (o.yb - o.y0);
+  (o.xt||[]).forEach(v => {
+    el('line', {x1:sx(v), x2:sx(v), y1:o.y0, y2:o.yb, class:'gridline'}, svg);
+    el('text', {x:sx(v), y:o.yb+17, 'text-anchor':'middle', class:'tk'}, svg, o.xf ? o.xf(v) : fmt(v, o.xdp||0));
+  });
+  (o.yt||[]).forEach(v => {
+    el('line', {x1:o.x0, x2:o.x1, y1:sy(v), y2:sy(v), class:'gridline'}, svg);
+    el('text', {x:o.x0-8, y:sy(v)+4, 'text-anchor':'end', class:'tk'}, svg, o.yf ? o.yf(v) : fmt(v, o.ydp||0));
+  });
+  el('line', {x1:o.x0, x2:o.x1, y1:o.yb, y2:o.yb, class:'axis'}, svg);
+  el('line', {x1:o.x0, x2:o.x0, y1:o.y0, y2:o.yb, class:'axis'}, svg);
+  if (o.xl) el('text', {x:(o.x0+o.x1)/2, y:o.yb+38, 'text-anchor':'middle', class:'axt'}, svg, o.xl);
+  if (o.yl) el('text', {x:15, y:(o.y0+o.yb)/2, 'text-anchor':'middle', class:'axt', transform:`rotate(-90 15 ${(o.y0+o.yb)/2})`}, svg, o.yl);
+  const cid = svg.id + 'clip';
+  const cp = el('clipPath', {id:cid}, svg);
+  el('rect', {x:o.x0, y:o.y0, width:o.x1-o.x0, height:o.yb-o.y0}, cp);
+  return {sx, sy, g:el('g', {'clip-path':`url(#${cid})`}, svg)};
+}
+
+/* ---------- Bilingual Copy ---------- */
+const T11 = {
+es:{
+  title:'Interacciones y regresión no lineal: cuando el efecto deja de ser constante',
+  lede:'El último gran error de especificación es suponer que el efecto de x sobre y es siempre el mismo. Hay dos razones por las que falla: o depende de una tercera variable z (interacción), o cambia según en qué nivel de x estés (curvas cuadráticas y logaritmos). Mismo orden que las diapositivas de clase, con laboratorios interactivos y chuleta completa para el examen.',
+  introH:'¿Por qué un efecto deja de ser constante?',
+  introP:'El efecto del alcohol en la embriaguez depende del peso corporal; el efecto de la temperatura en el confort depende de la humedad; el efecto de la educación en la confianza política depende de la corrupción del país. En W10 metimos una dummy y salieron rectas paralelas (misma pendiente). Hoy rompemos el paralelismo y dejamos que las pendientes cambien.',
+  intH:'Interacción con una variable dummy',
+  intP:'La idea: el efecto de x sobre y es distinto según la categoría de la dummy z. Ejemplo de clase: ¿estudiar una hora más sube la nota igual para estudiantes con mentalidad de crecimiento (growth = 1) que con mentalidad fija (growth = 0)? Multiplicamos las dos variables para comprobarlo.',
+  dumHint:'Mueve b₂ (altura inicial en x = 0) y b₃ (diferencia de pendientes). Cuando b₃ = 0 vuelves a las rectas paralelas de W10.',
+  b2L:'b₂ (diferencia cuando horas = 0):',
+  b3L:'b₃ (interacción: pendiente extra para growth = 1):',
+  meDumHint:'Gráfico de efectos marginales (diapositiva 12): la pendiente estimada ∂results/∂study y su intervalo de confianza al 95 % para cada grupo.',
+  dumRH:'La salida de clase: horas de estudio × mentalidad de crecimiento',
+  dumRP:'Los números exactos de la diapositiva 9 (n = 50, R² = 0,921). Fíjate en la fila study:growth: es b₃ = 0,988*** (p < 0,001), así que la diferencia de pendientes entre ambos grupos es estadísticamente significativa.',
+  q1P:'Practica con las preguntas de clase (y dos trampas clásicas de examen). Pulsa cada tarjeta:',
+  tapSee:'Pulsa para ver',
+  derH:'Derivadas en un minuto: por qué aparecen aquí',
+  derP:'En una regresión lineal, el coeficiente es la pendiente constante: cuánto cambia ŷ al subir x en 1 unidad. Eso es, literalmente, la definición de derivada. Cuando hay una interacción o una curva, la pendiente ya no es un número fijo: es una función, y la derivada parcial ∂y/∂x nos da su fórmula exacta.',
+  derQuizH:'Practica calculando efectos marginales',
+  derQuizP:'Incluye los dos ejercicios de la diapositiva 18 más dos de cuadráticas. Elige la respuesta correcta:',
+  conH:'Interacción continua: una pendiente para cada valor de z',
+  conP:'Si la variable moderadora z no es una dummy 0/1 sino numérica (meses de mentalidad de crecimiento o nivel de estrés de 0 a 10), ya no hay solo dos rectas: hay una pendiente distinta para cada valor de z. Por eso usamos un gráfico de efectos marginales con su banda de confianza al 95 %.',
+  fanHint:'Izquierda (diapositiva 21): abanico de rectas para distintos valores de z. La línea destacada corresponde al z que elijas abajo.',
+  meConHint:'Derecha (diapositivas 22–23): gráfico de efectos marginales ∂y/∂x = b₁ + b₃·z con banda de confianza al 95 %. Si la banda no toca el 0, el efecto es significativo en ese z.',
+  trapH:'Trampa mortal de examen: b₁ NO es un «efecto principal»',
+  trapP:'En un modelo con interacción y = a + b₁x + b₂z + b₃(x·z), b₁ NO es el efecto medio de x: es el efecto de x únicamente cuando z = 0. Si z = 0 no existe en tus datos (por ejemplo, peso corporal = 0 kg o PIB = 0), b₁ por sí solo no tiene sentido sustantivo. Centrar z en su media resuelve la lectura sin cambiar el modelo.',
+  centerLbl:'Centrar z en su media (sustituir z por z − z̄)',
+  quadH:'Regresión cuadrática: engañar a MCO para ajustar curvas',
+  quadP:'Igual que añadimos el producto x·z para una interacción, podemos añadir x² (o x³) para capturar una curva. El truco de la diapositiva 28: MCO «no sabe» que x² es el cuadrado de x; lo trata como una columna más. El modelo sigue siendo lineal en los parámetros, pero la relación entre x e y ahora se curva.',
+  quadHint:'Ejemplo de la diapositiva 29 (duración de pareja y satisfacción) y otras formas. Mueve x₀ para ver cómo cambia la recta tangente a lo largo de la curva.',
+  qb1L:'b₁ (término lineal):',
+  qb2L:'b₂ (término cuadrático, curvatura):',
+  qx0L:'Punto de evaluación x₀:',
+  quadMeHint:'Efecto marginal ∂y/∂x = b₁ + 2b₂x. Es una recta: donde cruza el 0 está el máximo o mínimo (vértice) de la parábola.',
+  ageH:'Ejemplo real de clase: edad y salarios',
+  ageP:'Si asumimos una relación lineal entre edad y salario, alguien ganaría su salario máximo al final de su vida. La teoría sugiere una U invertida: el salario sube con la experiencia, alcanza un máximo y luego baja. Incluimos educación como control (diapositivas 31–34).',
+  ageHint:'Nube simulada con la forma de la diapositiva 33 y la curva exacta estimada en R (diapositiva 32). Mueve la edad para ver el efecto marginal y el pico salarial.',
+  ageSL:'Edad a evaluar (años):',
+  eduSL:'Educación fija (control, años):',
+  ageLinL:'Comparar con un ajuste lineal simple (mal especificado)',
+  logH:'Regresión con logaritmos: porcentajes y elasticidad',
+  logP:'Transformar y, x o ambas con el logaritmo natural (ln, escrito log en R y en las slides) también captura relaciones no lineales y permite leer los coeficientes en términos porcentuales. Pulsa cualquier fila de la tabla para probar ese modelo en el laboratorio.',
+  logRule:'<strong>Regla de oro (diapositiva 36):</strong> la variable que lleva logaritmo se interpreta como un cambio porcentual. En clase <code>log</code> y <code>ln</code> son siempre el logaritmo natural.',
+  logCaveat:'Ojo (diapositiva 39): para aplicar logaritmo la variable debe ser estrictamente positiva (idealmente > 1, como ventas, salarios, precios o PIB). No sirve si tiene ceros o negativos.',
+  logScaleL:'Ver en escala logarítmica (cómo lo «endereza» MCO en una recta)',
+  logHint:'Sin marcar ves la curva real en unidades originales (x, y). Al marcar la casilla, el eje con log se transforma y ves la recta exacta que ajusta MCO.',
+  logBL:'Coeficiente b₁:',
+  logExH:'Los dos ejemplos de clase: educación → salario y billetes de avión',
+  logExP:'Izquierda/arriba (diapositiva 38, log-level): un año extra de educación sube el salario un porcentaje constante (~6,5 %). Abajo (diapositiva 39, log-log): elasticidad de la demanda de billetes de avión.',
+  sumH:'Resumen de W11 en cuatro ideas',
+  examH:'Chuleta oficial de fórmulas para el examen final (diapositiva 3)',
+  examP:'Las 11 fórmulas y conceptos clave que el profesor listó al inicio de W11 para el examen. Pulsa la etiqueta de semana en cualquier tarjeta para saltar directo a su sección interactiva.'
+},
+en:{
+  title:'Interactions and nonlinear regression: when the effect stops being constant',
+  lede:'The final common specification error is assuming x’s effect on y is always constant. It fails in two ways: either it depends on a third variable z (interaction), or it varies across levels of x (quadratics and logs). Same order as the lecture slides, with interactive labs and a full final-exam formula sheet.',
+  introH:'Why does an effect stop being constant?',
+  introP:'The effect of alcohol on intoxication depends on body weight; the effect of temperature on comfort depends on humidity; the effect of education on political trust depends on a country’s corruption. In W10 a dummy gave parallel lines (same slope). Today we break parallelism and let slopes change.',
+  intH:'Interaction with a dummy variable',
+  intP:'The idea: x’s effect on y differs across categories of the dummy z. Lecture example: does an extra hour of study raise exam results equally for students with a growth mindset (growth = 1) versus a fixed mindset (growth = 0)? We test it by multiplying the two variables.',
+  dumHint:'Move b₂ (gap at x = 0) and b₃ (slope difference). Setting b₃ = 0 returns to W10’s parallel lines.',
+  b2L:'b₂ (gap when study hours = 0):',
+  b3L:'b₃ (interaction: extra slope for growth = 1):',
+  meDumHint:'Marginal effects plot (slide 12): estimated slope ∂results/∂study with 95% confidence interval for each mindset group.',
+  dumRH:'Lecture output: study hours × growth mindset',
+  dumRP:'Exact numbers from slide 9 (n = 50, R² = 0.921). Look at study:growth: b₃ = 0.988*** (p < 0.001), confirming that the two groups have significantly different slopes.',
+  q1P:'Practise with the lecture questions (plus two classic exam traps). Tap each card:',
+  tapSee:'Tap to see',
+  derH:'Differential calculus in one minute: why derivatives appear',
+  derP:'In a linear regression the coefficient is the constant slope: how much ŷ changes for a unit change in x. That is literally the definition of a derivative. With interactions or curves the slope is no longer constant—and the partial derivative ∂y/∂x gives us its exact formula.',
+  derQuizH:'Practise computing marginal effects',
+  derQuizP:'Includes both slide 18 exercises plus two quadratic checks. Pick the right answer:',
+  conH:'Interval-level (continuous) interaction: one slope per value of z',
+  conP:'When the conditioning variable z is continuous (months of growth mindset, or stress level 0–10), there aren’t just two lines—there is a different slope for every value of z. That’s why we plot marginal effects with a 95% confidence band.',
+  fanHint:'Left (slide 21): fan of regression lines across values of z. The bold line matches the z value selected below.',
+  meConHint:'Right (slides 22–23): marginal effects plot ∂y/∂x = b₁ + b₃·z with 95% CI band. Wherever the band excludes 0, the effect is statistically significant.',
+  trapH:'Classic exam trap: b₁ is NOT a “main effect”',
+  trapP:'In y = a + b₁x + b₂z + b₃(x·z), b₁ is NOT the average effect of x: it is the effect of x ONLY when z = 0. If z = 0 never occurs in your data (e.g., body weight = 0 kg or GDP = 0), b₁ alone has no substantive meaning. Mean-centring z fixes the reading without changing the model.',
+  centerLbl:'Mean-centre z (replace z with z − z̄)',
+  quadH:'Quadratic regression: fooling OLS to fit curves',
+  quadP:'Just as adding x·z captures an interaction, adding x² (or x³) captures a curve. Slide 28’s trick: OLS doesn’t “know” that x² is the square of x—it treats it as just another column. The model is still linear in parameters, yet the x–y curve bends.',
+  quadHint:'Slide 29 example (relationship duration & satisfaction) and other shapes. Slide x₀ to watch the tangent slope change along the curve.',
+  qb1L:'b₁ (linear term):',
+  qb2L:'b₂ (quadratic term, curvature):',
+  qx0L:'Evaluation point x₀:',
+  quadMeHint:'Marginal effect ∂y/∂x = b₁ + 2b₂x. It’s a straight line: where it crosses 0 is the parabola’s peak or valley (turning point).',
+  ageH:'Real lecture example: age and wages',
+  ageP:'If age and wages were linear, people would earn their highest wage at the very end of their lives. Theory predicts an inverted U: wages rise with experience, peak, and later decline. We control for education (slides 31–34).',
+  ageHint:'Simulated cloud matching slide 33 with the exact R curve from slide 32. Move age to see the marginal effect and peak earning age.',
+  ageSL:'Age to evaluate (years):',
+  eduSL:'Fixed education (control, years):',
+  ageLinL:'Compare with a naive linear fit (misspecified)',
+  logH:'Regression with logs: percentages and elasticity',
+  logP:'Taking the natural logarithm (ln, written log in R and the slides) of y, x, or both also models nonlinear curves and lets us read coefficients in percentage terms. Click any table row to load that model in the lab.',
+  logRule:'<strong>Golden rule (slide 36):</strong> whichever variable is logged is interpreted as a percentage change. In class <code>log</code> and <code>ln</code> always mean the natural log.',
+  logCaveat:'Caveat (slide 39): a logged variable must be strictly positive (works best for values > 1 such as sales, quantities, prices, wages, or GDP).',
+  logScaleL:'View on log scale (how OLS straightens it into a line)',
+  logHint:'Unchecked shows the curved relationship in original (x, y) units. Checked transforms the logged axis so you see the exact straight line OLS fits.',
+  logBL:'Coefficient b₁:',
+  logExH:'The two lecture examples: education → wage & airline tickets',
+  logExP:'Top (slide 38, log-level): one extra year of schooling raises predicted wage by a constant percentage (~6.5%). Bottom (slide 39, log-log): price elasticity of demand for airline tickets.',
+  sumH:'W11 in four key takeaways',
+  examH:'Official final-exam formula sheet (slide 3)',
+  examP:'All 11 formulas and concepts Prof. Kayser listed at the start of W11 for the final exam. Click any week badge to jump straight to that week’s interactive lab.'
+}
+};
+
+/* ---------- Pop-ups registered globally ---------- */
+window.W11_POPS = {
+es:{
+  w11Why:['Dos formas de romper el «efecto constante»',`<p>En un modelo lineal simple <code>y = a + b₁x + b₂z</code>, subir <code>x</code> en 1 unidad siempre cambia <code>y</code> en exactamente <code>b₁</code>, sin importar quién seas ni cuánto valga <code>x</code>.</p><ul><li><strong>Interacción</strong>: la pendiente de <code>x</code> cambia según el valor de otra variable <code>z</code> (ej. estudiar rinde más con mentalidad de crecimiento).</li><li><strong>No linealidad</strong>: la pendiente de <code>x</code> cambia según el propio nivel de <code>x</code> (ej. cumplir un año más sube el salario a los 25 pero lo baja a los 60).</li></ul>`],
+  w11R:['Cómo escribir interacciones en R (y qué no hacer nunca)',`<p>En R se usa el asterisco <code>*</code>:</p><span class="formula"><code>lm(results ~ study * growth, data = df)</code></span><p>Eso expande automáticamente a <code>study + growth + study:growth</code>.</p><p><strong>Regla de oro (jerarquía):</strong> nunca metas el producto <code>study:growth</code> sin incluir también los dos términos constitutivos (<code>study</code> y <code>growth</code>). Si quitas uno, fuerzas la recta a pasar por restricciones artificiales y sesgas la interacción.</p>`],
+  w11Der:['¿De verdad necesito saber cálculo?',`<p>Para todo Statistics I solo necesitas la <strong>regla de la potencia</strong> en 3 pasos:</p><span class="formula">${mF(`∂(${mV('c')} · ${mV('x')}<sup>${mV('n')}</sup>)`, `∂${mV('x')}`)} = ${mV('n')} · ${mV('c')} · ${mV('x')}<sup>${mV('n')}−1</sup></span><ul><li>Si un término no contiene <code>x</code> (como <code>a</code> o <code>b₂z</code>), su derivada respecto a <code>x</code> es <strong>0</strong>.</li><li>Si tiene <code>x¹</code> (como <code>b₁x</code> o <code>b₃xz</code>), el exponente 1 baja y queda <code>x⁰ = 1</code>: sobrevive todo lo que multiplica a <code>x</code> (<code>b₁</code> o <code>b₃z</code>).</li><li>Si tiene <code>x²</code> (como <code>b₂x²</code>), el 2 baja multiplicando y queda <code>2b₂x</code>.</li></ul>`],
+  w11Con:['Por qué hacen falta bandas de confianza en efectos marginales',`<p>El error estándar del efecto marginal ${mV('b')}<sub>1</sub> + ${mV('b')}<sub>3</sub>${mV('z')} también depende de ${mV('z')}:</p><span class="formula">se(${mV('b')}<sub>1</sub> + ${mV('b')}<sub>3</sub>${mV('z')}) = ${mR(`Var(${mV('b')}<sub>1</sub>) + ${mV('z')}<sup>2</sup> Var(${mV('b')}<sub>3</sub>) + 2${mV('z')} Cov(${mV('b')}<sub>1</sub>, ${mV('b')}<sub>3</sub>)`)}</span><p>Consecuencia clave: un efecto marginal puede ser estadísticamente significativo para unos valores de <code>z</code> y <strong>no significativo</strong> para otros, incluso aunque la tabla de R muestre estrellas en <code>b₁</code> o en <code>b₃</code>. En R se dibuja con <code>marginaleffects::plot_slopes()</code> o <code>interactions::interact_plot()</code>.</p>`],
+  w11Center:['Por qué centrar z aclara b₁ sin cambiar nada del modelo',`<p>Si sustituyes <code>z</code> por <code>z_c = z − z̄</code>, ahora <code>z_c = 0</code> significa «estar en la media de <code>z</code>».</p><ul><li>El nuevo <code>b₁</code> es el efecto de <code>x</code> en el caso medio (mucho más útil).</li><li><code>b₃</code> (la interacción), su error estándar, las predicciones <code>ŷ</code> y el <code>R²</code> son <strong>exactamente idénticos</strong>.</li></ul>`],
+  w11Fool:['Lineal en parámetros ≠ línea recta en el gráfico',`<p>El supuesto 1 de MCO exige linealidad en los <strong>parámetros</strong> (<code>a, b₁, b₂</code> entran sumando, sin elevarlos a potencias ni multiplicarlos entre sí), no en las variables <code>x</code>.</p><p>Por eso <code>y = a + b₁x + b₂x²</code> es un modelo completamente lineal para MCO: le das una columna llamada <code>x</code> y otra llamada <code>x2</code>, y minimiza los residuos al cuadrado igual que siempre.</p><p>En R se escribe <code>lm(wages ~ age + I(age^2) + education)</code>. Hace falta <code>I(...)</code> para que R interprete <code>^2</code> como potencia aritmética y no como operador de fórmula.</p>`],
+  w11AgePop:['Detalles del ejemplo de salarios (y nota sobre el redondeo)',`<p><strong>En R:</strong> <code>lm(wages ~ age + I(age^2) + education)</code>. Fíjate en que <code>age</code> y <code>age²</code> tienen un VIF altísimo por construcción, pero eso <strong>no es un problema</strong>: se interpretan siempre juntos mediante la derivada.</p><p><strong>Nota útil para el examen (diapositivas 32 y 34):</strong> en la salida de R (diap. 32), <code>age2 = −0,0098563</code> (≈ −0,010). Con ese valor exacto, a los 40 años:</p><span class="formula">${mF('∂wages', '∂age')} = 1,0174 − 2(0,009856)(40) = 0,229</span><p>Y el pico salarial está en <code>1,0174 / (2 × 0,009856) ≈ 51,6 años</code>. En la diapositiva 34 se truncó <code>−0,00986</code> a <code>−0,009</code> (y salió un pequeño desliz aritmético en el último número); usa siempre la fórmula <code>b₁ + 2b₂·age</code> con los coeficientes de la tabla.</p>`],
+  w11LogPop:['Aproximación rápida vs. cálculo exacto en modelos log',`<p>En un modelo <strong>log-level</strong> (<code>ln(y) = a + b₁x</code>), la regla rápida de clase es <code>%Δy ≈ 100·b₁</code> por cada +1 en <code>x</code>.</p><p>El cambio porcentual <strong>exacto</strong> es:</p><span class="formula">%Δ${mV('y')}<sub>exacto</sub> = 100 · (${mV('e')}<sup>${mV('b')}<sub>1</sub></sup> − 1)</span><p>Para <code>|b₁| &lt; 0,10</code> la diferencia es minúscula (con <code>b₁ = 0,065</code>: 6,5 % aprox. frente a 6,72 % exacto). Para <code>b₁</code> grande (p. ej. <code>0,50</code>), conviene recordar la fórmula exacta (64,9 % frente a 50 %).</p><p>En <strong>log-log</strong>, <code>b₁</code> es directamente la elasticidad exacta para cambios pequeños, y para un cambio grande se usa <code>(1 + %Δx/100)<sup>b₁</sup> − 1</code>.</p>`]
+},
+en:{
+  w11Why:['Two ways to break the “constant effect” assumption',`<p>In a plain linear model <code>y = a + b₁x + b₂z</code>, raising <code>x</code> by 1 unit always shifts <code>y</code> by exactly <code>b₁</code>, regardless of who you are or how big <code>x</code> already is.</p><ul><li><strong>Interaction</strong>: <code>x</code>’s slope changes with another variable <code>z</code> (e.g. studying pays off more with a growth mindset).</li><li><strong>Nonlinearity</strong>: <code>x</code>’s slope changes with <code>x</code> itself (e.g. an extra year of age raises wages at 25 but lowers them at 60).</li></ul>`],
+  w11R:['How to write interactions in R (and what never to do)',`<p>In R, use the asterisk <code>*</code>:</p><span class="formula"><code>lm(results ~ study * growth, data = df)</code></span><p>This automatically expands to <code>study + growth + study:growth</code>.</p><p><strong>Golden rule (hierarchy):</strong> never include the product <code>study:growth</code> without also including both constituent terms (<code>study</code> and <code>growth</code>). Dropping them imposes artificial constraints and biases the interaction.</p>`],
+  w11Der:['Do I really need calculus?',`<p>For all of Statistics I you only need the 3-step <strong>power rule</strong>:</p><span class="formula">${mF(`∂(${mV('c')} · ${mV('x')}<sup>${mV('n')}</sup>)`, `∂${mV('x')}`)} = ${mV('n')} · ${mV('c')} · ${mV('x')}<sup>${mV('n')}−1</sup></span><ul><li>Any term without <code>x</code> (like <code>a</code> or <code>b₂z</code>) has derivative <strong>0</strong> with respect to <code>x</code>.</li><li>For <code>x¹</code> (like <code>b₁x</code> or <code>b₃xz</code>), exponent 1 drops down and <code>x⁰ = 1</code>: everything multiplying <code>x</code> survives (<code>b₁</code> or <code>b₃z</code>).</li><li>For <code>x²</code> (like <code>b₂x²</code>), the 2 comes down in front leaving <code>2b₂x</code>.</li></ul>`],
+  w11Con:['Why marginal effects plots need confidence bands',`<p>The standard error of the marginal effect ${mV('b')}<sub>1</sub> + ${mV('b')}<sub>3</sub>${mV('z')} also depends on ${mV('z')}:</p><span class="formula">se(${mV('b')}<sub>1</sub> + ${mV('b')}<sub>3</sub>${mV('z')}) = ${mR(`Var(${mV('b')}<sub>1</sub>) + ${mV('z')}<sup>2</sup> Var(${mV('b')}<sub>3</sub>) + 2${mV('z')} Cov(${mV('b')}<sub>1</sub>, ${mV('b')}<sub>3</sub>)`)}</span><p>Key takeaway: a marginal effect can be statistically significant at some values of <code>z</code> and <strong>not significant</strong> at others, even if the R table shows stars on <code>b₁</code> or <code>b₃</code>. In R, plot it with <code>marginaleffects::plot_slopes()</code> or <code>interactions::interact_plot()</code>.</p>`],
+  w11Center:['Why mean-centring z clarifies b₁ without changing the model',`<p>Replacing <code>z</code> with <code>z_c = z − z̄</code> makes <code>z_c = 0</code> mean “at the average value of <code>z</code>”.</p><ul><li>The new <code>b₁</code> is now the effect of <code>x</code> for an average case (far easier to read).</li><li><code>b₃</code> (the interaction), its standard error, all predictions <code>ŷ</code>, and <code>R²</code> remain <strong>100% identical</strong>.</li></ul>`],
+  w11Fool:['Linear in parameters ≠ straight line on the chart',`<p>OLS assumption 1 requires linearity in the <strong>parameters</strong> (<code>a, b₁, b₂</code> enter additively), not in the variables <code>x</code>.</p><p>So <code>y = a + b₁x + b₂x²</code> is completely linear for OLS: you hand it one column called <code>x</code> and another called <code>x2</code>, and it minimises squared residuals as usual.</p><p>In R write <code>lm(wages ~ age + I(age^2) + education)</code>. The <code>I(...)</code> wrapper tells R to treat <code>^2</code> as arithmetic squaring rather than a formula operator.</p>`],
+  w11AgePop:['Details on the wages example (and slide rounding note)',`<p><strong>In R:</strong> <code>lm(wages ~ age + I(age^2) + education)</code>. Note that <code>age</code> and <code>age²</code> naturally have high VIFs, which is <strong>harmless</strong> because they are always interpreted jointly via the derivative.</p><p><strong>Helpful exam note (slides 32 & 34):</strong> in the R output (slide 32), <code>age2 = −0.0098563</code> (≈ −0.010). Plugging the exact table numbers at age 40 gives:</p><span class="formula">${mF('∂wages', '∂age')} = 1.0174 − 2(0.009856)(40) = 0.229</span><p>And the wage peak sits at <code>1.0174 / (2 × 0.009856) ≈ 51.6 years</code>. Slide 34 truncated <code>−0.00986</code> to <code>−0.009</code> (with a tiny arithmetic slip on the final number); always apply <code>b₁ + 2b₂·age</code> directly from the regression table.</p>`],
+  w11LogPop:['Quick approximation vs exact change in log models',`<p>In a <strong>log-level</strong> model (<code>ln(y) = a + b₁x</code>), the quick lecture rule is <code>%Δy ≈ 100·b₁</code> for a +1 change in <code>x</code>.</p><p>The <strong>exact</strong> percentage change is:</p><span class="formula">%Δ${mV('y')}<sub>exact</sub> = 100 · (${mV('e')}<sup>${mV('b')}<sub>1</sub></sup> − 1)</span><p>For <code>|b₁| &lt; 0.10</code> the gap is tiny (at <code>b₁ = 0.065</code>: 6.5% approx vs 6.72% exact). For larger <code>b₁</code> (e.g. <code>0.50</code>), remember the exact formula (64.9% vs 50%).</p><p>In <strong>log-log</strong>, <code>b₁</code> is directly the exact elasticity for small changes; for larger changes use <code>(1 + %Δx/100)<sup>b₁</sup> − 1</code>.</p>`]
+}
+};
+
+/* ---------- 1. DUMMY INTERACTION LAB (Slides 8-15) ---------- */
+const dumData = (() => {
+  const r = mulberry32(1101), rn = makeRandn(mulberry32(1102));
+  const pts = [];
+  for (let i = 0; i < 50; i++) {
+    const g = i < 25 ? 0 : 1;
+    const x = 0.5 + (i % 25) * 0.78 + (r() - 0.5) * 0.6;
+    const e = rn() * 3.6;
+    pts.push({ x: Math.max(0.3, Math.min(19.7, x)), g, e });
+  }
+  return pts;
+})();
+let dumB2 = 5.45, dumB3 = 0.99;
+const dumA = 50.60, dumB1 = 1.03;
+
+function renderDummyInt(){
+  document.getElementById('w11IntGenF').innerHTML =
+    mRow(`${mV('y')} = ${mV('a')} + ${mV('b')}<sub>1</sub>${mV('x')} + ${mV('b')}<sub>2</sub>${mV('z')} + ${mV('b')}<sub>3</sub>(${mV('x')} × ${mV('z')}) + ε`) +
+    mRow(`${L('Si', 'When')} ${mV('z')} = 0: ${mF(`∂${mV('y')}`, `∂${mV('x')}`)} = <span class="hl">${mV('b')}<sub>1</sub></span>${mSep}${L('Si', 'When')} ${mV('z')} = 1: ${mF(`∂${mV('y')}`, `∂${mV('x')}`)} = <span class="hr">${mV('b')}<sub>1</sub> + ${mV('b')}<sub>3</sub></span>`);
+  document.getElementById('w11B2V').textContent = sgnTight(dumB2, 2);
+  document.getElementById('w11B3V').textContent = sgnTight(dumB3, 2);
+  document.getElementById('w11B2').value = dumB2;
+  document.getElementById('w11B3').value = dumB3;
+
+  // Presets
+  const pres = [
+    ['lec', L('Números de clase (b₃ = +0,99)', 'Lecture numbers (b₃ = +0.99)'), 5.45, 0.99],
+    ['par', L('Sin interacción (b₃ = 0, paralelas)', 'No interaction (b₃ = 0, parallel)'), 5.45, 0],
+    ['cross', L('Cruce / efecto inverso (b₃ = −1,20)', 'Crossover / reversal (b₃ = −1.20)'), 15, -1.20]
+  ];
+  const pBox = document.getElementById('w11DumPre');
+  pBox.innerHTML = pres.map(p => `<button data-k="${p[0]}" aria-pressed="${Math.abs(dumB2-p[2])<0.06 && Math.abs(dumB3-p[3])<0.03}">${p[1]}</button>`).join('');
+  pBox.querySelectorAll('button').forEach((b, idx) => b.onclick = () => { dumB2 = pres[idx][2]; dumB3 = pres[idx][3]; renderDummyInt(); });
+
+  const s0 = dumB1, s1 = dumB1 + dumB3;
+  const svg = document.getElementById('w11DumSvg'); svg.innerHTML = '';
+  const ax = axesXY(svg, {
+    x0:60, x1:580, y0:18, yb:355, xd:[0,20], yd:[35,115],
+    xt:[0,5,10,15,20], yt:[40,60,80,100],
+    xl:L('horas de estudio (study)', 'study hours (study)'),
+    yl:L('nota en el examen (results)', 'study results (results)')
+  });
+  dumData.forEach(p => {
+    const y = dumA + dumB1 * p.x + dumB2 * p.g + dumB3 * p.x * p.g + p.e;
+    el('circle', {cx:ax.sx(p.x), cy:ax.sy(y), r:4.5, style:`fill:${p.g?'var(--res)':'var(--line)'};opacity:.72`}, ax.g);
+  });
+  // Lines
+  el('line', {x1:ax.sx(0), y1:ax.sy(dumA), x2:ax.sx(20), y2:ax.sy(dumA + s0*20), style:'stroke:var(--line);stroke-width:3.2'}, ax.g);
+  el('line', {x1:ax.sx(0), y1:ax.sy(dumA + dumB2), x2:ax.sx(20), y2:ax.sy(dumA + dumB2 + s1*20), style:'stroke:var(--res);stroke-width:3.2'}, ax.g);
+  // Intercept gap marker at x = 0
+  if (Math.abs(dumB2) > 2) {
+    el('line', {x1:ax.sx(0.4), x2:ax.sx(0.4), y1:ax.sy(dumA), y2:ax.sy(dumA + dumB2), style:'stroke:var(--mean);stroke-width:3'}, svg);
+    el('text', {x:ax.sx(0.8), y:ax.sy(dumA + dumB2/2)+4, class:'tk halo', style:'fill:var(--mean);font-weight:600'}, svg, `b₂ = ${sgnTight(dumB2,1)}`);
+  }
+  // End-of-line slope labels (clamped inside plot)
+  const y0End = Math.max(42, Math.min(108, dumA + s0*18));
+  const y1End = Math.max(42, Math.min(108, dumA + dumB2 + s1*18));
+  const sepY = Math.abs(ax.sy(y0End) - ax.sy(y1End)) < 22 ? 14 : 0;
+  el('text', {x:ax.sx(19.5), y:ax.sy(y0End) + (y0End <= y1End ? 15 : -10) + sepY, 'text-anchor':'end', class:'tk halo', style:'fill:var(--line);font-weight:600'}, svg, `${L('pend.', 'slope')} = ${fmt(s0,2)}`);
+  el('text', {x:ax.sx(19.5), y:ax.sy(y1End) + (y1End > y0End ? -10 : 15) - sepY, 'text-anchor':'end', class:'tk halo', style:'fill:var(--res);font-weight:600'}, svg, `${L('pend.', 'slope')} = ${fmt(s1,2)}`);
+
+  document.getElementById('w11DumLeg').innerHTML =
+    `<span><i class="swl" style="border-color:var(--line)"></i>${L('Mentalidad fija (growth = 0)', 'Fixed mindset (growth = 0)')}</span>` +
+    `<span><i class="swl" style="border-color:var(--res)"></i>${L('Mentalidad de crecimiento (growth = 1)', 'Growth mindset (growth = 1)')}</span>`;
+
+  // Companion Marginal Effects Plot (Slide 12)
+  const meSvg = document.getElementById('w11MeDumSvg'); meSvg.innerHTML = '';
+  const loY = Math.min(-0.8, s0 - 0.5, s1 - 0.5), hiY = Math.max(2.6, s0 + 0.55, s1 + 0.55);
+  const yt = []; for (let v = Math.ceil(loY); v <= Math.floor(hiY); v += 1) yt.push(v);
+  const axM = axesXY(meSvg, {
+    x0:52, x1:440, y0:14, yb:178, xd:[0,3], yd:[loY, hiY], yt,
+    yl:'∂y / ∂x'
+  });
+  el('line', {x1:52, x2:440, y1:axM.sy(0), y2:axM.sy(0), style:'stroke:var(--axis);stroke-dasharray:5 4;stroke-width:1.4'}, axM.g);
+  const se0 = 0.127, se1 = 0.145;
+  [[0.82, s0, se0, 'var(--line)', L('Fija (growth = 0)', 'Fixed (growth = 0)')],
+   [2.18, s1, se1, 'var(--res)', L('Crecimiento (growth = 1)', 'Growth (growth = 1)')]].forEach(([xp, est, se, col, lbl]) => {
+    const cx = axM.sx(xp), ci = 1.96 * se;
+    el('line', {x1:cx, x2:cx, y1:axM.sy(est - ci), y2:axM.sy(est + ci), style:`stroke:${col};stroke-width:3.5;stroke-linecap:round`}, axM.g);
+    el('circle', {cx, cy:axM.sy(est), r:6.5, style:`fill:${col};stroke:var(--paper);stroke-width:2`}, meSvg);
+    el('text', {x:cx+12, y:axM.sy(est)+4, class:'tk halo', style:`fill:${col};font-weight:600`}, meSvg, fmt(est, 3));
+    el('text', {x:cx, y:198, 'text-anchor':'middle', class:'tk'}, meSvg, lbl);
+  });
+
+  // Live equation + statbar
+  document.getElementById('w11DumEq').innerHTML =
+    `${mW(mV('results'))} = ${fmt(dumA,2)} + <span class="hl">${fmt(dumB1,2)}</span> · ${mV('study')} ${dumB2>=0?'+':'−'} <span style="color:var(--mean);font-weight:600">${fmt(Math.abs(dumB2),2)}</span> · ${mV('growth')} ${dumB3>=0?'+':'−'} <span class="hr">${fmt(Math.abs(dumB3),2)}</span> · (${mV('study')} × ${mV('growth')})`;
+
+  document.getElementById('w11DumStats').innerHTML = [
+    [L('Efecto si growth = 0 (b₁)', 'Effect when growth = 0 (b₁)'), sgnTight(s0, 3) + L(' pts/h', ' pts/h'), 'c-l'],
+    [L('Efecto si growth = 1 (b₁ + b₃)', 'Effect when growth = 1 (b₁ + b₃)'), sgnTight(s1, 3) + L(' pts/h', ' pts/h'), 'c-r'],
+    [L('Diferencia de pendientes (b₃)', 'Slope difference (b₃)'), sgnTight(dumB3, 2), Math.abs(dumB3)<0.01 ? 'c-m' : 'c-o']
+  ].map(([l, v, c]) => `<div class="st"><span class="lbl">${l}</span><span class="val ${c}">${v}</span></div>`).join('');
+}
+
+// Slide 9 R Table + Q1 flip cards
+let q1St = {};
+function renderDumStatic(){
+  const loc = s => lang==='es' ? s.replace(/(\d)\.(\d)/g, '$1,$2') : s;
+  const th = lang==='es' ? ['Término','Estimación','Error est.','t','Signif.'] : ['Term','Estimate','Std. err.','t','Signif.'];
+  const rows = [
+    ['','study','1.033','(0.127)','8.13','*** (p < 0.001)'],
+    ['','growth','5.446','(2.320)','2.35','** (p < 0.05)'],
+    ['hot','study:growth','0.988','(0.192)','5.15','*** (p < 0.001)'],
+    ['','(Intercept)','50.599','(1.453)','34.82','*** (p < 0.001)'],
+    ['grp', L('N = 50  ·  R² = 0,921  ·  R² ajustado = 0,916  ·  Error est. residuos = 3,939 (46 g.l.)  ·  F = 179,213***', 'N = 50  ·  R² = 0.921  ·  Adjusted R² = 0.916  ·  Residual Std. Error = 3.939 (df = 46)  ·  F = 179.213***')]
+  ];
+  document.getElementById('w11DumTab').innerHTML =
+    `<tr>${th.map(h=>`<th>${h}</th>`).join('')}</tr>` +
+    rows.map(r => r[0]==='grp' ? `<tr class="grp"><td colspan="5">${r[1]}</td></tr>` : `<tr class="${r[0]}">${r.slice(1).map(c=>`<td>${loc(c)}</td>`).join('')}</tr>`).join('');
+
+  const qs = lang==='es' ? [
+    {q:'¿Cuál es el efecto de estudiar cuando growth = 0?', a:'1,033 puntos por cada hora extra. Al sustituir growth = 0 desaparecen los términos b₂ y b₃.'},
+    {q:'¿Cuál es el efecto de estudiar cuando growth = 1?', a:'1,033 + 0,988 = 2,021 puntos por hora: casi el doble de rendimiento por hora estudiada.'},
+    {q:'¿Qué significa exactamente growth = 5,446?', a:'Es la diferencia de nota esperada cuando study = 0 horas (el salto en el intercepto), NO la diferencia media global.'},
+    {q:'¿Cómo sabemos si las dos pendientes son distintas?', a:'Mirando la fila study:growth: b₃ = 0,988 con error est. 0,192 (t = 5,15, p < 0,001). Rechazamos que las rectas sean paralelas.'}
+  ] : [
+    {q:'What is the effect of studying when growth = 0?', a:'1.033 points per extra hour. Setting growth = 0 drops both b₂ and b₃.'},
+    {q:'What is the effect of studying when growth = 1?', a:'1.033 + 0.988 = 2.021 points per hour: nearly double the return to each study hour.'},
+    {q:'What does growth = 5.446 actually mean?', a:'The expected score gap specifically when study = 0 hours (the intercept shift), NOT the overall average difference.'},
+    {q:'How do we know the two slopes truly differ?', a:'Check study:growth: b₃ = 0.988 with s.e. 0.192 (t = 5.15, p < 0.001). We reject parallel lines.'}
+  ];
+  const box = document.getElementById('w11Q1'); box.innerHTML = '';
+  qs.forEach((item, i) => {
+    const b = document.createElement('button');
+    if (q1St[i]) b.className = 'open';
+    b.innerHTML = `<span class="q">${item.q}</span><span class="a">${q1St[i] ? item.a : T11[lang].tapSee}</span>`;
+    b.setAttribute('aria-expanded', !!q1St[i]);
+    b.onclick = () => { q1St[i] = !q1St[i]; renderDumStatic(); };
+    box.appendChild(b);
+  });
+}
+document.getElementById('w11B2').addEventListener('input', e => { dumB2 = +e.target.value; renderDummyInt(); });
+document.getElementById('w11B3').addEventListener('input', e => { dumB3 = +e.target.value; renderDummyInt(); });
+
+/* ---------- 2. DERIVATIVES CRASH COURSE & QUIZ (Slides 16-18) ---------- */
+let derAns = {};
+function renderDer(){
+  const rules = lang==='es' ? [
+    ['1','Quita lo que no tiene x','Cualquier término donde no aparezca la variable respecto a la que derivas (como a o b₂z) se vuelve 0 y desaparece.'],
+    ['2','Multiplica por el exponente','Toma el exponente que lleva x y pásalo delante multiplicando al coeficiente (en x² baja un 2; en x¹ baja un 1).'],
+    ['3','Resta 1 al exponente','Si era x² pasa a x¹ = x. Si era x¹ pasa a x⁰ = 1, así que solo queda lo que multiplicaba a x.']
+  ] : [
+    ['1','Drop terms without x','Any term that does not contain the variable you differentiate with respect to (like a or b₂z) becomes 0 and disappears.'],
+    ['2','Multiply by the exponent','Bring x’s exponent down in front to multiply its coefficient (x² brings down 2; x¹ brings down 1).'],
+    ['3','Reduce the exponent by 1','x² becomes x¹ = x. x¹ becomes x⁰ = 1, leaving only whatever multiplied x.']
+  ];
+  document.getElementById('w11Rules').innerHTML = rules.map(r => `<div class="rule"><span class="rn">${r[0]}</span><h3>${r[1]}</h3><p>${r[2]}</p></div>`).join('');
+  document.getElementById('w11DerExF').innerHTML =
+    `${mV('y')} = ${mV('a')} + ${mV('b')}<sub>1</sub>${mV('x')}<sub>1</sub> + ${mV('b')}<sub>2</sub>${mV('x')}<sub>1</sub><sup>2</sup> + ε${mSep}⇒${mSep}${mF(`∂${mV('y')}`, `∂${mV('x')}<sub>1</sub>`)} = <span class="hl">${mV('b')}<sub>1</sub> + 2${mV('b')}<sub>2</sub>${mV('x')}<sub>1</sub></span>`;
+
+  const qs = [
+    {
+      h: L('Ejercicio 1 (diap. 18): efecto marginal de estudiar', 'Exercise 1 (slide 18): marginal effect of studying'),
+      expr: `${mV('results')} = ${mV('a')} + ${mV('b')}<sub>1</sub>${mV('study')} + ${mV('b')}<sub>2</sub>${mV('growth')} + ${mV('b')}<sub>3</sub>${mV('study')}·${mV('growth')} + ε &nbsp;⇒&nbsp; ${mF(`∂${mV('results')}`, `∂${mV('study')}`)} = ?`,
+      opts: [
+        `${mV('b')}<sub>1</sub>`,
+        `${mV('b')}<sub>1</sub> + ${mV('b')}<sub>3</sub> · ${mV('growth')}`,
+        `${mV('b')}<sub>1</sub> + ${mV('b')}<sub>2</sub> + ${mV('b')}<sub>3</sub>`
+      ],
+      ok: 1,
+      fb: L('Quitamos a y b₂·growth (no tienen study). De b₁·study queda b₁, y de b₃·study·growth queda b₃·growth.', 'Drop a and b₂·growth (no study). From b₁·study we keep b₁; from b₃·study·growth we keep b₃·growth.')
+    },
+    {
+      h: L('Ejercicio 2 (diap. 18): efecto marginal de growth', 'Exercise 2 (slide 18): marginal effect of growth'),
+      expr: `${mV('results')} = ${mV('a')} + ${mV('b')}<sub>1</sub>${mV('study')} + ${mV('b')}<sub>2</sub>${mV('growth')} + ${mV('b')}<sub>3</sub>${mV('study')}·${mV('growth')} + ε &nbsp;⇒&nbsp; ${mF(`∂${mV('results')}`, `∂${mV('growth')}`)} = ?`,
+      opts: [
+        `${mV('b')}<sub>2</sub> + ${mV('b')}<sub>3</sub> · ${mV('study')}`,
+        `${mV('b')}<sub>2</sub> + ${mV('b')}<sub>3</sub> · ${mV('growth')}`,
+        `${mV('b')}<sub>1</sub> + ${mV('b')}<sub>3</sub> · ${mV('study')}`
+      ],
+      ok: 0,
+      fb: L('Ahora derivamos respecto a growth: desaparecen a y b₁·study, y sobrevive b₂ + b₃·study. ¡Las interacciones son simétricas!', 'Now we differentiate with respect to growth: a and b₁·study drop out, leaving b₂ + b₃·study. Interactions are symmetric!')
+    },
+    {
+      h: L('Ejercicio 3: efecto marginal en una cuadrática', 'Exercise 3: marginal effect in a quadratic'),
+      expr: `${mV('y')} = ${mV('a')} + ${mV('b')}<sub>1</sub>${mV('x')} + ${mV('b')}<sub>2</sub>${mV('x')}<sup>2</sup> + ${mV('b')}<sub>3</sub>${mV('z')} + ${mV('e')} &nbsp;⇒&nbsp; ${mF(`∂${mV('y')}`, `∂${mV('x')}`)} = ?`,
+      opts: [
+        `${mV('b')}<sub>1</sub> + ${mV('b')}<sub>2</sub>${mV('x')}`,
+        `${mV('b')}<sub>1</sub> + 2${mV('b')}<sub>2</sub>${mV('x')}`,
+        `${mV('b')}<sub>1</sub> + 2${mV('b')}<sub>2</sub>${mV('x')} + ${mV('b')}<sub>3</sub>`
+      ],
+      ok: 1,
+      fb: L('b₃z no tiene x (se va). En b₂x² baja el 2 multiplicando y el exponente queda en 1: b₁ + 2b₂x.', 'b₃z has no x (drops out). In b₂x² the 2 comes down in front leaving exponent 1: b₁ + 2b₂x.')
+    },
+    {
+      h: L('Ejercicio 4: evaluar en un punto concreto', 'Exercise 4: evaluating at a specific point'),
+      expr: `${mW(mV('y'))} = 10 + 4${mV('x')} − 0${L(',', '.')}2${mV('x')}<sup>2</sup> &nbsp;⇒&nbsp; ${L('¿pendiente en', 'slope at')} ${mV('x')} = 10?`,
+      opts: [
+        `0 &nbsp;(${L('justo el máximo', 'right at the peak')})`,
+        `+2`,
+        `−4`
+      ],
+      ok: 0,
+      fb: L('∂y/∂x = 4 − 2(0,2)x = 4 − 0,4x. Al enchufar x = 10: 4 − 4 = 0. ¡En x = 10 la curva llega a su máximo!', '∂y/∂x = 4 − 2(0.2)x = 4 − 0.4x. Plugging x = 10: 4 − 4 = 0. At x = 10 the curve hits its peak!')
+    }
+  ];
+
+  const box = document.getElementById('w11DerQuiz'); box.innerHTML = '';
+  qs.forEach((q, qi) => {
+    const card = document.createElement('div'); card.className = 'qcard';
+    const picked = derAns[qi];
+    card.innerHTML = `<h3>${q.h}</h3><div class="qexpr">${q.expr}</div><div class="quiz"></div><p class="qfb small"></p>`;
+    const qz = card.querySelector('.quiz');
+    const fb = card.querySelector('.qfb');
+    q.opts.forEach((opt, oi) => {
+      const b = document.createElement('button');
+      if (picked !== undefined) {
+        if (oi === q.ok) b.className = 'right';
+        else if (oi === picked) b.className = 'wrong';
+      }
+      b.innerHTML = `<b>${['A','B','C'][oi]}</b><span>${opt}</span>`;
+      b.onclick = () => { derAns[qi] = oi; renderDer(); };
+      qz.appendChild(b);
+    });
+    if (picked !== undefined) {
+      fb.innerHTML = (picked === q.ok ? `<strong style="color:var(--ok)">${L('¡Correcto!', 'Correct!')}</strong> ` : `<strong style="color:var(--res)">${L('Casi:', 'Not quite:')}</strong> `) + q.fb;
+    }
+    box.appendChild(card);
+  });
+}
+
+/* ---------- 3. CONTINUOUS INTERACTION LAB (Slides 19-25) ---------- */
+const CON_PRES = [
+  {
+    id:'growth',
+    es:'Mentalidad de crecimiento (meses, diap. 22)', en:'Growth mindset (months, slide 22)',
+    a:54.02, b1:0.61, b2:1.33, b3:0.56,
+    zMin:0, zMax:12, zStep:0.5, zMean:6, zUnitEs:'meses', zUnitEn:'months',
+    zNameEs:'growth (meses)', zNameEn:'growth (months)',
+    zVar:'growth',
+    se1:0.22, se3:0.038, cov13:-0.0055,
+    fanLevels:[0, 3, 6, 9, 12]
+  },
+  {
+    id:'stress',
+    es:'Nivel de estrés (inversión de signo, diap. 23)', en:'Stress level (sign reversal, slide 23)',
+    a:49.58, b1:1.09, b2:0.78, b3:-1.54,
+    zMin:0, zMax:10, zStep:0.5, zMean:5, zUnitEs:'pts', zUnitEn:'pts',
+    zNameEs:'estrés (0–10)', zNameEn:'stress (0–10)',
+    zVar:'stress',
+    se1:0.26, se3:0.046, cov13:-0.009,
+    fanLevels:[0, 2.5, 5, 7.5, 10]
+  },
+  {
+    id:'cond',
+    es:'Significativo solo en valores altos de z', en:'Significant only at high z',
+    a:40, b1:-0.15, b2:0.9, b3:0.28,
+    zMin:0, zMax:10, zStep:0.5, zMean:5, zUnitEs:'', zUnitEn:'',
+    zNameEs:'moderador z (0–10)', zNameEn:'moderator z (0–10)',
+    zVar:'z',
+    se1:0.42, se3:0.065, cov13:-0.022,
+    fanLevels:[0, 2.5, 5, 7.5, 10]
+  }
+];
+let conIdx = 0, conZ = 6;
+
+function renderCon(){
+  const P = CON_PRES[conIdx];
+  document.getElementById('w11ConGenF').innerHTML =
+    mRow(`${mV('y')} = ${mV('a')} + ${mV('b')}<sub>1</sub>${mV('x')} + ${mV('b')}<sub>2</sub>${mV('z')} + ${mV('b')}<sub>3</sub>(${mV('x')} × ${mV('z')}) + ε`) +
+    mRow(`${mF(`∂${mV('y')}`, `∂${mV('x')}`)} = <span class="hl">${mV('b')}<sub>1</sub> + ${mV('b')}<sub>3</sub> · ${mV('z')}</span>${mSep}${mF(`∂${mV('y')}`, `∂${mV('z')}`)} = <span style="color:var(--mean);font-weight:600">${mV('b')}<sub>2</sub> + ${mV('b')}<sub>3</sub> · ${mV('x')}</span>`);
+
+  const preBox = document.getElementById('w11ConPre');
+  preBox.innerHTML = CON_PRES.map((p, i) => `<button data-i="${i}" aria-pressed="${i===conIdx}">${L(p.es, p.en)}</button>`).join('');
+  preBox.querySelectorAll('button').forEach(b => b.onclick = () => {
+    conIdx = +b.dataset.i;
+    conZ = CON_PRES[conIdx].zMean;
+    renderCon();
+  });
+
+  const zS = document.getElementById('w11Z');
+  zS.min = P.zMin; zS.max = P.zMax; zS.step = P.zStep;
+  if (conZ < P.zMin || conZ > P.zMax) conZ = P.zMean;
+  zS.value = conZ;
+  document.getElementById('w11ZL').textContent = L(`Valor elegido de ${P.zNameEs}:`, `Chosen value of ${P.zNameEn}:`);
+  document.getElementById('w11ZV').textContent = `${fmt(conZ, 1)} ${L(P.zUnitEs, P.zUnitEn)}`.trim();
+
+  document.getElementById('w11ConEq').innerHTML =
+    `${mW(mV('result'))} = ${fmt(P.a,2)} ${sgn(P.b1,2)} · ${mV('study')} ${sgn(P.b2,2)} · ${mV(P.zVar)} ${sgn(P.b3,2)} · (${mV('study')} × ${mV(P.zVar)})`;
+
+  // Left SVG: Fan of lines (y vs study for multiple z)
+  const fanSvg = document.getElementById('w11FanSvg'); fanSvg.innerHTML = '';
+  const ysAll = [];
+  P.fanLevels.concat([conZ]).forEach(zv => {
+    [0, 10].forEach(xv => ysAll.push(P.a + P.b1*xv + P.b2*zv + P.b3*xv*zv));
+  });
+  const yMinF = Math.floor(Math.min(...ysAll) / 10) * 10 - 5;
+  const yMaxF = Math.ceil(Math.max(...ysAll) / 10) * 10 + 5;
+  const ySpan = yMaxF - yMinF;
+  const yStepF = ySpan > 120 ? 40 : ySpan > 60 ? 20 : 10;
+  const ytF = []; for (let v = Math.ceil(yMinF/yStepF)*yStepF; v <= yMaxF; v += yStepF) ytF.push(v);
+
+  const axF = axesXY(fanSvg, {
+    x0:56, x1:460, y0:18, yb:320, xd:[0,10], yd:[yMinF, yMaxF],
+    xt:[0,2,4,6,8,10], yt:ytF,
+    xl:L('horas de estudio (x)', 'study hours (x)'),
+    yl:L('nota predicha (ŷ)', 'predicted result (ŷ)')
+  });
+  P.fanLevels.forEach(zv => {
+    const y0 = P.a + P.b2*zv, y1 = P.a + P.b1*10 + P.b2*zv + P.b3*10*zv;
+    el('line', {x1:axF.sx(0), y1:axF.sy(y0), x2:axF.sx(10), y2:axF.sy(y1), style:'stroke:var(--axis);stroke-width:1.8;opacity:.7'}, axF.g);
+    el('text', {x:466, y:axF.sy(y1)+4, class:'tk'}, fanSvg, `z=${fmt(zv,0)}`);
+  });
+  // Active z line highlighted
+  const ay0 = P.a + P.b2*conZ, ay1 = P.a + P.b1*10 + P.b2*conZ + P.b3*10*conZ;
+  el('line', {x1:axF.sx(0), y1:axF.sy(ay0), x2:axF.sx(10), y2:axF.sy(ay1), style:'stroke:var(--line);stroke-width:3.8'}, axF.g);
+  el('circle', {cx:axF.sx(10), cy:axF.sy(ay1), r:5, style:'fill:var(--line);stroke:var(--paper);stroke-width:2'}, fanSvg);
+
+  // Right SVG: Marginal Effects Plot with 95% CI ribbon
+  const meSvg = document.getElementById('w11MeConSvg'); meSvg.innerHTML = '';
+  const meAt = z => P.b1 + P.b3 * z;
+  const seAt = z => Math.sqrt(Math.max(0.001, P.se1*P.se1 + z*z*P.se3*P.se3 + 2*z*P.cov13));
+  const loM = Math.min(-0.8, meAt(P.zMin) - 2*seAt(P.zMin), meAt(P.zMax) - 2*seAt(P.zMax)) - 0.5;
+  const hiM = Math.max(0.8, meAt(P.zMin) + 2*seAt(P.zMin), meAt(P.zMax) + 2*seAt(P.zMax)) + 0.5;
+  const mSpan = hiM - loM;
+  const mStep = mSpan > 14 ? 5 : mSpan > 6 ? 2 : 1;
+  const ytM = []; for (let v = Math.ceil(loM/mStep)*mStep; v <= hiM; v += mStep) ytM.push(v);
+  const xtM = []; const zSp = (P.zMax - P.zMin) / 4;
+  for (let i = 0; i <= 4; i++) xtM.push(+(P.zMin + i*zSp).toFixed(1));
+
+  const axM = axesXY(meSvg, {
+    x0:58, x1:520, y0:18, yb:320, xd:[P.zMin, P.zMax], yd:[loM, hiM],
+    xt:xtM, yt:ytM, xdp:P.zMax===10?1:0,
+    xl:L(P.zNameEs, P.zNameEn),
+    yl:L('efecto marginal ∂y/∂x', 'marginal effect ∂y/∂x')
+  });
+  // Zero line
+  el('line', {x1:58, x2:520, y1:axM.sy(0), y2:axM.sy(0), style:'stroke:var(--ink);stroke-width:1.4;stroke-dasharray:6 4;opacity:.75'}, axM.g);
+  // Confidence ribbon
+  const Npts = 48;
+  let up = [], dn = [], mid = [];
+  for (let i = 0; i <= Npts; i++) {
+    const z = P.zMin + (P.zMax - P.zMin) * i / Npts;
+    const m = meAt(z), ci = 1.96 * seAt(z);
+    up.push(`${axM.sx(z).toFixed(1)},${axM.sy(m + ci).toFixed(1)}`);
+    dn.unshift(`${axM.sx(z).toFixed(1)},${axM.sy(m - ci).toFixed(1)}`);
+    mid.push(`${i?'L':'M'}${axM.sx(z).toFixed(1)},${axM.sy(m).toFixed(1)}`);
+  }
+  el('polygon', {points:up.concat(dn).join(' '), style:'fill:var(--res);opacity:.17'}, axM.g);
+  el('path', {d:mid.join(' '), style:'fill:none;stroke:var(--res);stroke-width:3'}, axM.g);
+
+  // Active z vertical guide & point
+  const curM = meAt(conZ), curSe = seAt(conZ), ciLo = curM - 1.96*curSe, ciHi = curM + 1.96*curSe;
+  const sig = ciLo > 0 || ciHi < 0;
+  el('line', {x1:axM.sx(conZ), x2:axM.sx(conZ), y1:18, y2:320, style:'stroke:var(--line);stroke-width:1.6;stroke-dasharray:4 4'}, axM.g);
+  el('line', {x1:axM.sx(conZ), x2:axM.sx(conZ), y1:axM.sy(ciLo), y2:axM.sy(ciHi), style:`stroke:${sig?'var(--line)':'var(--muted)'};stroke-width:4;stroke-linecap:round`}, axM.g);
+  el('circle', {cx:axM.sx(conZ), cy:axM.sy(curM), r:6.5, style:`fill:${sig?'var(--line)':'var(--muted)'};stroke:var(--paper);stroke-width:2`}, meSvg);
+
+  document.getElementById('w11ConStats').innerHTML = [
+    [L('Efecto marginal ∂y/∂x', 'Marginal effect ∂y/∂x'), sgnTight(curM, 2), curM>=0?'c-l':'c-r'],
+    [L('IC al 95 %', '95% CI'), `(${fmt(ciLo,2)} ; ${fmt(ciHi,2)})`, sig?'c-o':'c-m'],
+    [L('¿Significativo aquí?', 'Significant here?'), sig ? L('Sí (excluye 0)', 'Yes (excludes 0)') : L('No (contiene 0)', 'No (includes 0)'), sig?'c-o':'c-r']
+  ].map(([l, v, c]) => `<div class="st"><span class="lbl">${l}</span><span class="val ${c}" style="font-size:1.18rem">${v}</span></div>`).join('');
+
+  const zCross = -P.b1 / P.b3;
+  const crossNote = (zCross > P.zMin && zCross < P.zMax)
+    ? L(` El efecto cambia de signo alrededor de z = ${fmt(zCross, 2)}.`, ` The effect flips sign around z = ${fmt(zCross, 2)}.`)
+    : '';
+  document.getElementById('w11ConMsg').textContent = L(
+    `Cuando ${P.zNameEs} = ${fmt(conZ,1)}, una hora extra de estudio cambia la nota predicha en ${sgnTight(curM,2)} puntos (b₁ + b₃·z = ${fmt(P.b1,2)} ${sgn(P.b3,2)} × ${fmt(conZ,1)}).${crossNote}`,
+    `When ${P.zNameEn} = ${fmt(conZ,1)}, one extra study hour changes the predicted score by ${sgnTight(curM,2)} points (b₁ + b₃·z = ${fmt(P.b1,2)} ${sgn(P.b3,2)} × ${fmt(conZ,1)}).${crossNote}`
+  );
+
+  // Centering demo (Slide 25)
+  const centered = document.getElementById('w11CenterChk').checked;
+  const b1C = P.b1 + P.b3 * P.zMean;
+  const aC = P.a + P.b2 * P.zMean;
+  if (!centered) {
+    document.getElementById('w11CenterF').innerHTML =
+      `${mW(mV('y'))} = ${fmt(P.a,2)} ${sgn(P.b1,2)} · ${mV('x')} ${sgn(P.b2,2)} · ${mV('z')} ${sgn(P.b3,2)} · (${mV('x')} × ${mV('z')})${mSep}⇒${mSep}<span class="hr">${mV('b')}<sub>1</sub> = ${fmt(P.b1,2)}</span> (${L('solo cuando z = 0', 'only when z = 0')})`;
+    document.getElementById('w11CenterMsg').textContent = L(
+      `Aquí b₁ = ${fmt(P.b1,2)} describe únicamente el caso extremo z = 0. Marca la casilla para centrar z en su media (z̄ = ${fmt(P.zMean,1)}).`,
+      `Here b₁ = ${fmt(P.b1,2)} describes only the edge case z = 0. Check the box to mean-centre z at z̄ = ${fmt(P.zMean,1)}.`
+    );
+  } else {
+    document.getElementById('w11CenterF').innerHTML =
+      `${mW(mV('y'))} = ${fmt(aC,2)} ${sgn(b1C,2)} · ${mV('x')} ${sgn(P.b2,2)} · (${mV('z')} − ${fmt(P.zMean,1)}) ${sgn(P.b3,2)} · ${mV('x')}(${mV('z')} − ${fmt(P.zMean,1)})${mSep}⇒${mSep}<span class="hl">${mV('b')}<sub>1</sub> = ${fmt(b1C,2)}</span> (${L(`en la media z̄ = ${fmt(P.zMean,1)}`, `at mean z̄ = ${fmt(P.zMean,1)}`)})`;
+    document.getElementById('w11CenterMsg').textContent = L(
+      `Ahora b₁ = ${fmt(b1C,2)} es el efecto de x para una observación media (z = ${fmt(P.zMean,1)}). Fíjate en que b₃ = ${fmt(P.b3,2)} y las predicciones NO cambian nada.`,
+      `Now b₁ = ${fmt(b1C,2)} is x’s effect for an average case (z = ${fmt(P.zMean,1)}). Notice b₃ = ${fmt(P.b3,2)} and all predictions stay identical.`
+    );
+  }
+}
+document.getElementById('w11Z').addEventListener('input', e => { conZ = +e.target.value; renderCon(); });
+document.getElementById('w11CenterChk').addEventListener('change', renderCon);
+
+/* ---------- 4. QUADRATIC REGRESSION LAB (Slides 26-30) ---------- */
+const quadNoise = (() => {
+  const r = mulberry32(1140), rn = makeRandn(mulberry32(1141));
+  const arr = [];
+  for (let i = 0; i < 65; i++) arr.push({ x: 0.4 + r() * 19.2, e: rn() * 4.2 });
+  return arr;
+})();
+const QUAD_PRES = [
+  { k:'concave', es:'Cóncava ∩ (diap. 29: pareja)', en:'Concave ∩ (slide 29: relationship)', a:51, b1:5.2, b2:-0.21, x0:6 },
+  { k:'convex', es:'Convexa ∪ (diap. 30)', en:'Convex ∪ (slide 30)', a:85, b1:-4.4, b2:0.22, x0:5 },
+  { k:'dimin', es:'Rendimientos decrecientes', en:'Diminishing returns', a:45, b1:3.6, b2:-0.07, x0:8 },
+  { k:'lin', es:'Recta (b₂ = 0)', en:'Straight line (b₂ = 0)', a:50, b1:2.0, b2:0.0, x0:10 }
+];
+let qA = 51, qB1 = 5.2, qB2 = -0.21, qX0 = 6;
+
+function renderQuad(){
+  document.getElementById('w11QuadGenF').innerHTML =
+    mRow(`${mV('y')} = ${mV('a')} + ${mV('b')}<sub>1</sub>${mV('x')} + ${mV('b')}<sub>2</sub>${mV('x')}<sup>2</sup> + ${mV('b')}<sub>3</sub>${mV('z')} + ${mV('e')}`) +
+    mRow(`${mF(`∂${mV('y')}`, `∂${mV('x')}`)} = <span class="hl">${mV('b')}<sub>1</sub> + 2${mV('b')}<sub>2</sub>${mV('x')}</span>${mSep}${L('vértice (donde ∂y/∂x = 0):', 'turning point (∂y/∂x = 0):')} &nbsp; ${mV('x')}<sup>*</sup> = −${mF(`${mV('b')}<sub>1</sub>`, `2${mV('b')}<sub>2</sub>`)}`);
+
+  const pBox = document.getElementById('w11QuadPre');
+  pBox.innerHTML = QUAD_PRES.map((p, i) => `<button data-i="${i}" aria-pressed="${Math.abs(qB1-p.b1)<0.05 && Math.abs(qB2-p.b2)<0.005}">${L(p.es, p.en)}</button>`).join('');
+  pBox.querySelectorAll('button').forEach(b => b.onclick = () => {
+    const p = QUAD_PRES[+b.dataset.i];
+    qA = p.a; qB1 = p.b1; qB2 = p.b2; qX0 = p.x0;
+    renderQuad();
+  });
+
+  document.getElementById('w11Qb1').value = qB1;
+  document.getElementById('w11Qb2').value = qB2;
+  document.getElementById('w11Qx0').value = qX0;
+  document.getElementById('w11Qb1V').textContent = sgnTight(qB1, 1);
+  document.getElementById('w11Qb2V').textContent = sgnTight(qB2, 2);
+  document.getElementById('w11Qx0V').textContent = fmt(qX0, 1);
+
+  const f = x => qA + qB1 * x + qB2 * x * x;
+  const df = x => qB1 + 2 * qB2 * x;
+  const ys = []; for (let x = 0; x <= 20; x += 0.5) ys.push(f(x));
+  const yLo = Math.floor((Math.min(...ys) - 10) / 10) * 10;
+  const yHi = Math.ceil((Math.max(...ys) + 10) / 10) * 10;
+  const yStep = (yHi - yLo) > 80 ? 20 : 10;
+  const yt = []; for (let v = Math.ceil(yLo/yStep)*yStep; v <= yHi; v += yStep) yt.push(v);
+
+  const svg = document.getElementById('w11QuadSvg'); svg.innerHTML = '';
+  const ax = axesXY(svg, {
+    x0:56, x1:540, y0:18, yb:330, xd:[0,20], yd:[yLo, yHi],
+    xt:[0,5,10,15,20], yt,
+    xl:L('duración / variable x', 'duration / variable x'),
+    yl:L('satisfacción / variable y', 'satisfaction / variable y')
+  });
+  quadNoise.forEach(p => {
+    el('circle', {cx:ax.sx(p.x), cy:ax.sy(f(p.x) + p.e), r:3.6, style:'fill:var(--line);opacity:.48'}, ax.g);
+  });
+  let dPath = '';
+  for (let i = 0; i <= 80; i++) {
+    const x = i * 20 / 80;
+    dPath += (i?'L':'M') + ax.sx(x).toFixed(1) + ',' + ax.sy(f(x)).toFixed(1);
+  }
+  el('path', {d:dPath, style:'fill:none;stroke:var(--res);stroke-width:3.2'}, ax.g);
+
+  // Turning point marker
+  const hasTurn = Math.abs(qB2) > 1e-4;
+  const xStar = hasTurn ? -qB1 / (2 * qB2) : NaN;
+  if (hasTurn && xStar >= 0 && xStar <= 20) {
+    el('line', {x1:ax.sx(xStar), x2:ax.sx(xStar), y1:18, y2:330, style:'stroke:var(--mean);stroke-width:1.6;stroke-dasharray:5 4'}, ax.g);
+    el('text', {x:Math.min(525, Math.max(70, ax.sx(xStar))), y:32, 'text-anchor':'middle', class:'tk halo', style:'fill:var(--mean);font-weight:600'}, svg, `x* = ${fmt(xStar,1)}`);
+  }
+
+  // Tangent line at x0
+  const y0 = f(qX0), sl = df(qX0);
+  const tx1 = Math.max(0, qX0 - 3.5), tx2 = Math.min(20, qX0 + 3.5);
+  el('line', {x1:ax.sx(tx1), y1:ax.sy(y0 + sl*(tx1 - qX0)), x2:ax.sx(tx2), y2:ax.sy(y0 + sl*(tx2 - qX0)), style:'stroke:var(--ink);stroke-width:2.6;stroke-dasharray:7 4'}, ax.g);
+  el('circle', {cx:ax.sx(qX0), cy:ax.sy(y0), r:6.5, style:'fill:var(--ink);stroke:var(--paper);stroke-width:2'}, svg);
+
+  document.getElementById('w11QuadLeg').innerHTML =
+    `<span><i class="swl" style="border-color:var(--res)"></i>${L('Curva ajustada', 'Fitted curve')}</span>` +
+    `<span><i class="swl" style="border-color:var(--ink);border-top-style:dashed"></i>${L(`Tangente en x₀ = ${fmt(qX0,1)}`, `Tangent at x₀ = ${fmt(qX0,1)}`)}</span>` +
+    `<span><i class="swl" style="border-color:var(--mean);border-top-style:dashed"></i>${L('Vértice x*', 'Turning point x*')}</span>`;
+
+  // Marginal effect line SVG
+  const mSvg = document.getElementById('w11QuadMeSvg'); mSvg.innerHTML = '';
+  const m0 = df(0), m20 = df(20);
+  const mLo = Math.min(-1, m0, m20) - 0.8, mHi = Math.max(1, m0, m20) + 0.8;
+  const mSt = (mHi - mLo) > 10 ? 4 : 2;
+  const ytM = []; for (let v = Math.ceil(mLo/mSt)*mSt; v <= mHi; v += mSt) ytM.push(v);
+  const axM = axesXY(mSvg, {
+    x0:48, x1:442, y0:14, yb:160, xd:[0,20], yd:[mLo, mHi],
+    xt:[0,5,10,15,20], yt:ytM, yl:'∂y / ∂x'
+  });
+  el('line', {x1:48, x2:442, y1:axM.sy(0), y2:axM.sy(0), style:'stroke:var(--axis);stroke-dasharray:5 4;stroke-width:1.4'}, axM.g);
+  el('line', {x1:axM.sx(0), y1:axM.sy(m0), x2:axM.sx(20), y2:axM.sy(m20), style:'stroke:var(--line);stroke-width:3'}, axM.g);
+  if (hasTurn && xStar >= 0 && xStar <= 20) {
+    el('circle', {cx:axM.sx(xStar), cy:axM.sy(0), r:5, style:'fill:var(--mean);stroke:var(--paper);stroke-width:2'}, mSvg);
+  }
+  el('circle', {cx:axM.sx(qX0), cy:axM.sy(sl), r:6, style:'fill:var(--ink);stroke:var(--paper);stroke-width:2'}, mSvg);
+  el('text', {x:Math.min(410, Math.max(75, axM.sx(qX0)+10)), y:Math.max(26, axM.sy(sl)-8), class:'tk halo', style:'fill:var(--ink);font-weight:600'}, mSvg, sgnTight(sl, 2));
+
+  document.getElementById('w11QuadEq').innerHTML =
+    `${mH(mV('y'))} = ${fmt(qA,1)} ${sgn(qB1,2)} · ${mV('x')} ${sgn(qB2,2)} · ${mV('x')}<sup>2</sup>${mSep}⇒${mSep}${mF(`∂${mV('y')}`, `∂${mV('x')}`)} = ${fmt(qB1,2)} ${sgn(2*qB2,2)} · ${mV('x')}`;
+
+  const shape = Math.abs(qB2) < 0.005 ? L('Lineal (sin curva)', 'Linear (flat)') : (qB2 < 0 ? L('Cóncava ∩ (máximo)', 'Concave ∩ (peak)') : L('Convexa ∪ (mínimo)', 'Convex ∪ (valley)'));
+  document.getElementById('w11QuadStats').innerHTML = [
+    [L(`Pendiente en x₀ = ${fmt(qX0,1)}`, `Slope at x₀ = ${fmt(qX0,1)}`), sgnTight(sl, 2), sl>=0?'c-l':'c-r'],
+    [L('Vértice x* = −b₁ / (2b₂)', 'Turning point x* = −b₁ / (2b₂)'), hasTurn ? fmt(xStar, 1) : '—', 'c-m'],
+    [L('Forma de la curva', 'Curve shape'), shape, 'c-o']
+  ].map(([l, v, c]) => `<div class="st"><span class="lbl">${l}</span><span class="val ${c}" style="font-size:1.15rem">${v}</span></div>`).join('');
+
+  // Slide 30 two sign cards
+  document.getElementById('w11Sign2').innerHTML = `
+    <div class="scard">
+      <svg viewBox="0 0 110 80" aria-hidden="true">
+        <line x1="12" y1="68" x2="100" y2="68" class="axis"/><line x1="12" y1="10" x2="12" y2="68" class="axis"/>
+        <path d="M 20 18 Q 56 80 94 18" fill="none" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h3>${L('b₁ negativo y b₂ positivo → Convexa (∪)', 'b₁ negative & b₂ positive → Convex (∪)')}</h3>
+        <p>${L('Al principio baja, pero el término positivo b₂x² acaba dominando y la curva remonta hacia arriba.', 'Starts downward, then the positive b₂x² term grows faster than b₁x and bends predicted y upward.')}</p>
+      </div>
+    </div>
+    <div class="scard">
+      <svg viewBox="0 0 110 80" aria-hidden="true">
+        <line x1="12" y1="68" x2="100" y2="68" class="axis"/><line x1="12" y1="10" x2="12" y2="68" class="axis"/>
+        <path d="M 20 60 Q 56 -2 94 60" fill="none" stroke="var(--res)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h3>${L('b₁ positivo y b₂ negativo → Cóncava (∩)', 'b₁ positive & b₂ negative → Concave (∩)')}</h3>
+        <p>${L('Sube al principio, se va frenando y acaba cayendo tras pasar el máximo (como edad y salarios).', 'Rises at first, “tapers off”, and eventually declines past its peak (like age and wages).')}</p>
+      </div>
+    </div>`;
+}
+document.getElementById('w11Qb1').addEventListener('input', e => { qB1 = +e.target.value; renderQuad(); });
+document.getElementById('w11Qb2').addEventListener('input', e => { qB2 = +e.target.value; renderQuad(); });
+document.getElementById('w11Qx0').addEventListener('input', e => { qX0 = +e.target.value; renderQuad(); });
+
+/* ---------- 5. REAL LECTURE EXAMPLE: AGE & WAGES (Slides 31-34) ---------- */
+const ageCloud = (() => {
+  const r = mulberry32(1150), rn = makeRandn(mulberry32(1151));
+  const arr = [];
+  for (let i = 0; i < 240; i++) {
+    const age = 17 + Math.floor(r() * 52);
+    const ed = 10 + r() * 8;
+    const w = Math.max(3, Math.min(48, -17.8942 + 1.0174*age - 0.0098563*age*age + 0.8027*ed + rn()*6.2));
+    arr.push({ age, w });
+  }
+  return arr;
+})();
+let ageVal = 40, eduVal = 14;
+
+function renderAge(){
+  document.getElementById('w11AgeR').innerHTML =
+`&gt; summary(lm(wages ~ age + I(age^2) + education, data = d))
+
+Coefficients:
+             Estimate Std. Error t value Pr(&gt;|t|)
+(Intercept) -17.89423    1.00568  -17.79  &lt; 2e-16 ***
+age          <b class="hl"> 1.01741</b>    0.05229   19.46  &lt; 2e-16 ***
+age2         <b class="hi">-0.00986</b>    0.00067  -14.75  &lt; 2e-16 ***
+education     0.80270    0.03546   22.63  &lt; 2e-16 ***
+---
+Residual standard error: 6.642 on 3983 degrees of freedom
+Multiple R-squared: 0.288,  Adjusted R-squared: 0.2874`;
+
+  document.getElementById('w11AgeSV').textContent = `${ageVal} ${L('años', 'yrs')}`;
+  document.getElementById('w11EduSV').textContent = `${eduVal} ${L('años', 'yrs')}`;
+  const showLin = document.getElementById('w11AgeLin').checked;
+
+  const a0 = -17.894229, b1 = 1.0174072, b2 = -0.0098563, b3 = 0.8026979;
+  const fW = age => a0 + b1*age + b2*age*age + b3*eduVal;
+  const dfW = age => b1 + 2*b2*age;
+  const peak = -b1 / (2*b2);
+
+  // Approximate naive linear fit over age 17..68 for the same education
+  const linW = age => (fW(22) + fW(62))/2 - 0.14*(42 - age) + 1.8;
+
+  const svg = document.getElementById('w11AgeSvg'); svg.innerHTML = '';
+  const ax = axesXY(svg, {
+    x0:56, x1:580, y0:18, yb:350, xd:[15,72], yd:[0,45],
+    xt:[20,30,40,50,60,70], yt:[0,10,20,30,40],
+    xl:L('edad (age)', 'age'), yl:L('salario por hora (wages)', 'hourly wages')
+  });
+  ageCloud.forEach(p => el('circle', {cx:ax.sx(p.age), cy:ax.sy(p.w), r:2.8, style:'fill:var(--ink);opacity:.22'}, ax.g));
+  if (showLin) {
+    el('line', {x1:ax.sx(17), y1:ax.sy(linW(17)), x2:ax.sx(69), y2:ax.sy(linW(69)), style:'stroke:var(--muted);stroke-width:2.4;stroke-dasharray:8 5'}, ax.g);
+  }
+  let dp = '';
+  for (let age = 17; age <= 69; age++) dp += (age===17?'M':'L') + ax.sx(age).toFixed(1) + ',' + ax.sy(fW(age)).toFixed(1);
+  el('path', {d:dp, style:'fill:none;stroke:var(--line);stroke-width:3.5'}, ax.g);
+
+  // Peak marker
+  el('line', {x1:ax.sx(peak), x2:ax.sx(peak), y1:18, y2:350, style:'stroke:var(--mean);stroke-width:1.5;stroke-dasharray:5 4'}, ax.g);
+  el('text', {x:ax.sx(peak), y:32, 'text-anchor':'middle', class:'tk halo', style:'fill:var(--mean);font-weight:600'}, svg, `${L('pico', 'peak')} ≈ ${fmt(peak,1)}`);
+
+  // Tangent & selected age point
+  const wCur = fW(ageVal), slCur = dfW(ageVal);
+  const t1 = Math.max(17, ageVal - 8), t2 = Math.min(69, ageVal + 8);
+  el('line', {x1:ax.sx(t1), y1:ax.sy(wCur + slCur*(t1-ageVal)), x2:ax.sx(t2), y2:ax.sy(wCur + slCur*(t2-ageVal)), style:'stroke:var(--res);stroke-width:2.6;stroke-dasharray:6 3'}, ax.g);
+  el('circle', {cx:ax.sx(ageVal), cy:ax.sy(wCur), r:7, style:'fill:var(--res);stroke:var(--paper);stroke-width:2.2'}, svg);
+
+  document.getElementById('w11AgeLeg').innerHTML =
+    `<span><i class="swl" style="border-color:var(--line)"></i>${L('Ajuste cuadrático', 'Quadratic fit')}</span>` +
+    (showLin ? `<span><i class="swl" style="border-color:var(--muted);border-top-style:dashed"></i>${L('Ajuste lineal (erróneo)', 'Linear fit (misspecified)')}</span>` : '') +
+    `<span><i class="swl" style="border-color:var(--res);border-top-style:dashed"></i>${L(`Tangente a los ${ageVal} años`, `Tangent at age ${ageVal}`)}</span>`;
+
+  document.getElementById('w11AgeStats').innerHTML = [
+    [L(`Salario predicho (${ageVal} a.)`, `Predicted wage (age ${ageVal})`), `$${fmt(wCur,2)}/h`, 'c-l'],
+    [L('Efecto marginal (+1 año)', 'Marginal effect (+1 yr)'), sgnTight(slCur,3), slCur>=0?'c-o':'c-r'],
+    [L('Edad del pico salarial', 'Peak earning age'), `${fmt(peak,1)} ${L('años', 'yrs')}`, 'c-m']
+  ].map(([l, v, c]) => `<div class="st"><span class="lbl">${l}</span><span class="val ${c}" style="font-size:1.18rem">${v}</span></div>`).join('');
+
+  document.getElementById('w11AgeDerivF').innerHTML =
+    `${mF(`∂${mW(mV('wages'))}`, `∂${mV('age')}`)} = 1${L(',', '.')}0174 − 2(0${L(',', '.')}00986)(${ageVal}) = <span class="${slCur>=0?'hl':'hr'}">${sgnTight(slCur,3)}</span>`;
+
+  document.getElementById('w11AgeMsg').textContent = slCur > 0.02
+    ? L(`A los ${ageVal} años (con ${eduVal} años de educación), un año más de edad se asocia con +${fmt(slCur,3)} $/h adicionales. El salario sigue subiendo, pero cada vez más despacio hasta llegar al pico en ${fmt(peak,1)} años.`,
+        `At age ${ageVal} (with ${eduVal} yrs of education), one extra year of age is associated with +$${fmt(slCur,3)}/hr. Wages are still rising, though more slowly as they approach the peak at age ${fmt(peak,1)}.`)
+    : (slCur < -0.02
+      ? L(`A los ${ageVal} años ya se ha superado el pico salarial (${fmt(peak,1)} años): cada año adicional se asocia con ${fmt(slCur,3)} $/h menos. Una recta simple nunca habría detectado esta caída.`,
+          `At age ${ageVal} we are past the wage peak (age ${fmt(peak,1)}): each extra year is associated with $${fmt(slCur,3)}/hr less. A straight line could never capture this downturn.`)
+      : L(`A los ${ageVal} años estás prácticamente en el vértice de la parábola (${fmt(peak,1)} años): la pendiente es casi cero.`,
+          `At age ${ageVal} you are right at the parabola’s peak (age ${fmt(peak,1)}): the slope is nearly zero.`));
+}
+document.getElementById('w11AgeS').addEventListener('input', e => { ageVal = +e.target.value; renderAge(); });
+document.getElementById('w11EduS').addEventListener('input', e => { eduVal = +e.target.value; renderAge(); });
+document.getElementById('w11AgeLin').addEventListener('change', renderAge);
+
+/* ---------- 6. LOG REGRESSION LAB (Slides 35-39) ---------- */
+const LOG_MODES = {
+  'lin-lin': {
+    es:'Level–Level', en:'Level–Level', dv:'y', iv:'x',
+    bMin:-5, bMax:5, bStep:0.1, bDef:2.0, dxDef:1, dxMax:10,
+    xNameEs:'horas (x)', xNameEn:'hours (x)', yNameEs:'puntos (y)', yNameEn:'points (y)',
+    xLo:1, xHi:20, x0:10, a:20,
+    interp:() => `Δ${mV('y')} = ${mV('b')}<sub>1</sub> Δ${mV('x')}`
+  },
+  'lin-log': {
+    es:'Level–Log', en:'Level–Log', dv:'y', iv:'ln(x)',
+    bMin:-4, bMax:6, bStep:0.1, bDef:1.5, dxDef:10, dxMax:50,
+    xNameEs:'PIB per cápita (x)', xNameEn:'GDP per capita (x)', yNameEs:'derechos políticos (y)', yNameEn:'political rights (y)',
+    xLo:1, xHi:50, x0:10, a:2.0,
+    interp:() => `Δ${mV('y')} ≈ ${mF(`${mV('b')}<sub>1</sub>`, '100')} · %Δ${mV('x')}`
+  },
+  'log-lin': {
+    es:'Log–Level', en:'Log–Level', dv:'ln(y)', iv:'x',
+    bMin:-0.25, bMax:0.25, bStep:0.005, bDef:0.065, dxDef:1, dxMax:8,
+    xNameEs:'educación (años)', xNameEn:'education (years)', yNameEs:'salario (€/h)', yNameEn:'wage ($/hr)',
+    xLo:6, xHi:22, x0:12, a:2.1,
+    interp:() => `%Δ${mV('y')} ≈ (100 · ${mV('b')}<sub>1</sub>) · Δ${mV('x')}`
+  },
+  'log-log': {
+    es:'Log–Log (elasticidad)', en:'Log–Log (elasticity)', dv:'ln(y)', iv:'ln(x)',
+    bMin:-2.5, bMax:2.5, bStep:0.05, bDef:-1.2, dxDef:10, dxMax:50,
+    xNameEs:'precio billete (€)', xNameEn:'ticket price ($)', yNameEs:'billetes vendidos', yNameEn:'ticket sales',
+    xLo:40, xHi:300, x0:100, a:10.5,
+    interp:() => `%Δ${mV('y')} = ${mV('b')}<sub>1</sub> · %Δ${mV('x')}`
+  }
+};
+let logMode = 'log-lin', logB = 0.065, logDx = 1;
+let q2St = {};
+
+function renderLog(){
+  const M = LOG_MODES[logMode];
+  // Interactive 4-row reference table (Slide 36)
+  const th = lang==='es' ? ['Modelo','Variable Y','Variable X','Interpretación (regla de clase)'] : ['Model','DV (Y)','Indep. Var (X)','Interpretation (lecture rule)'];
+  const keys = ['lin-lin', 'lin-log', 'log-lin', 'log-log'];
+  const tbl = document.getElementById('w11LogTab');
+  tbl.innerHTML = `<tr>${th.map(h=>`<th>${h}</th>`).join('')}</tr>` +
+    keys.map(k => {
+      const m = LOG_MODES[k];
+      return `<tr data-k="${k}" class="${k===logMode?'on':''}"><td>${L(m.es, m.en)}</td><td><code>${m.dv}</code></td><td><code>${m.iv}</code></td><td style="font-family:'Newsreader',Georgia,serif;font-size:1.04rem">${m.interp()}</td></tr>`;
+    }).join('');
+  tbl.querySelectorAll('tr[data-k]').forEach(tr => tr.onclick = () => switchLog(tr.dataset.k));
+
+  const mBox = document.getElementById('w11LogMode');
+  mBox.innerHTML = keys.map(k => `<button data-k="${k}" aria-pressed="${k===logMode}">${L(LOG_MODES[k].es, LOG_MODES[k].en)}</button>`).join('');
+  mBox.querySelectorAll('button').forEach(b => b.onclick = () => switchLog(b.dataset.k));
+
+  const bEl = document.getElementById('w11LogB'), dxEl = document.getElementById('w11LogDx');
+  bEl.min = M.bMin; bEl.max = M.bMax; bEl.step = M.bStep; bEl.value = logB;
+  dxEl.min = 1; dxEl.max = M.dxMax; dxEl.step = 1; dxEl.value = logDx;
+  const xIsLog = logMode === 'lin-log' || logMode === 'log-log';
+  const yIsLog = logMode === 'log-lin' || logMode === 'log-log';
+
+  document.getElementById('w11LogBV').textContent = fmt(logB, logMode==='log-lin' ? 3 : 2);
+  document.getElementById('w11LogDxL').textContent = xIsLog ? L('Cambio porcentual en X (%Δx):', 'Percentage change in X (%Δx):') : L('Cambio en unidades de X (Δx):', 'Unit change in X (Δx):');
+  document.getElementById('w11LogDxV').textContent = xIsLog ? `+${logDx} %` : `+${logDx}`;
+
+  const logScale = document.getElementById('w11LogScale').checked;
+  const evalY = x => {
+    if (logMode === 'lin-lin') return M.a + logB * x;
+    if (logMode === 'lin-log') return M.a + logB * Math.log(x);
+    if (logMode === 'log-lin') return Math.exp(M.a + logB * x);
+    return Math.exp(M.a + logB * Math.log(x));
+  };
+  const tx = x => (logScale && xIsLog) ? Math.log(x) : x;
+  const ty = y => (logScale && yIsLog) ? Math.log(Math.max(1e-6, y)) : y;
+
+  const xs = [], ys = [];
+  for (let i = 0; i <= 80; i++) {
+    const x = M.xLo + (M.xHi - M.xLo) * i / 80;
+    xs.push(tx(x)); ys.push(ty(evalY(x)));
+  }
+  const xMin = Math.min(...xs), xMax = Math.max(...xs);
+  let yMin = Math.min(...ys), yMax = Math.max(...ys);
+  const pad = Math.max(0.4, (yMax - yMin) * 0.14);
+  yMin -= pad; yMax += pad;
+
+  const makeTicks = (lo, hi, n=4) => {
+    const arr = []; for (let i = 0; i <= n; i++) arr.push(lo + (hi - lo) * i / n); return arr;
+  };
+  const svg = document.getElementById('w11LogSvg'); svg.innerHTML = '';
+  const ax = axesXY(svg, {
+    x0:64, x1:578, y0:18, yb:340, xd:[xMin, xMax], yd:[yMin, yMax],
+    xt:makeTicks(xMin, xMax, 4), yt:makeTicks(yMin, yMax, 4),
+    xdp:(logScale && xIsLog)?1:0, ydp:(yMax-yMin)<10?1:0,
+    xl:(logScale && xIsLog ? 'ln(' : '') + L(M.xNameEs, M.xNameEn) + (logScale && xIsLog ? ')' : ''),
+    yl:(logScale && yIsLog ? 'ln(' : '') + L(M.yNameEs, M.yNameEn) + (logScale && yIsLog ? ')' : '')
+  });
+  let dPath = '';
+  for (let i = 0; i < xs.length; i++) dPath += (i?'L':'M') + ax.sx(xs[i]).toFixed(1) + ',' + ax.sy(ys[i]).toFixed(1);
+  el('path', {d:dPath, style:'fill:none;stroke:var(--line);stroke-width:3.5'}, ax.g);
+
+  // Highlighted step from x0 -> x1
+  const x0 = M.x0;
+  const x1 = Math.min(M.xHi, xIsLog ? x0 * (1 + logDx/100) : x0 + logDx);
+  const y0 = evalY(x0), y1 = evalY(x1);
+  const px0 = ax.sx(tx(x0)), py0 = ax.sy(ty(y0)), px1 = ax.sx(tx(x1)), py1 = ax.sy(ty(y1));
+  el('path', {d:`M${px0},${py0} H${px1} V${py1}`, style:'fill:none;stroke:var(--res);stroke-width:2.4;stroke-dasharray:5 3'}, ax.g);
+  el('circle', {cx:px0, cy:py0, r:6, style:'fill:var(--mean);stroke:var(--paper);stroke-width:2'}, svg);
+  el('circle', {cx:px1, cy:py1, r:6, style:'fill:var(--res);stroke:var(--paper);stroke-width:2'}, svg);
+
+  // Equations + plain language translation
+  const eqEl = document.getElementById('w11LogEq');
+  const bigEl = document.getElementById('w11LogBig');
+  const msgEl = document.getElementById('w11LogMsg');
+  const exEl = document.getElementById('w11LogExact');
+
+  if (logMode === 'lin-lin') {
+    const dy = logB * logDx;
+    eqEl.innerHTML = `${mH(mV('y'))} = ${fmt(M.a,1)} ${sgn(logB,2)} · ${mV('x')}`;
+    bigEl.textContent = `${sgnTight(dy,2)} ${L('unidades', 'units')}`;
+    bigEl.className = 'big-n' + (dy < 0 ? ' bad' : '');
+    msgEl.textContent = L(`Subir x en +${logDx} cambia y en ${sgnTight(dy,2)} unidades constantes (siempre la misma pendiente).`, `Raising x by +${logDx} changes y by ${sgnTight(dy,2)} constant units (same slope everywhere).`);
+    exEl.textContent = '';
+  } else if (logMode === 'lin-log') {
+    const dyApprox = (logB / 100) * logDx;
+    const dyExact = logB * Math.log(1 + logDx / 100);
+    eqEl.innerHTML = `${mH(mV('y'))} = ${fmt(M.a,1)} ${sgn(logB,2)} · ln(${mV('x')})`;
+    bigEl.textContent = `${sgnTight(dyApprox,3)} ${L('unidades', 'units')}`;
+    bigEl.className = 'big-n' + (dyApprox < 0 ? ' bad' : '');
+    msgEl.textContent = L(`Regla rápida: un aumento del +${logDx} % en x cambia y en (b₁/100) × ${logDx} = ${sgnTight(dyApprox,3)} unidades. El efecto se achata a medida que x crece.`, `Quick rule: a +${logDx}% increase in x shifts y by (b₁/100) × ${logDx} = ${sgnTight(dyApprox,3)} units. The curve flattens as x grows.`);
+    exEl.textContent = L(`Cambio exacto con ln(1 + ${logDx}/100): ${sgnTight(dyExact,3)} unidades.`, `Exact change using ln(1 + ${logDx}/100): ${sgnTight(dyExact,3)} units.`);
+  } else if (logMode === 'log-lin') {
+    const pctApprox = 100 * logB * logDx;
+    const pctExact = 100 * (Math.exp(logB * logDx) - 1);
+    eqEl.innerHTML = `${mW(`ln(${mV('y')})`)} = ${fmt(M.a,2)} ${sgn(logB,3)} · ${mV('x')}`;
+    bigEl.textContent = `${sgnTight(pctApprox,1)} %`;
+    bigEl.className = 'big-n' + (pctApprox < 0 ? ' bad' : '');
+    msgEl.textContent = L(`Regla rápida: subir x en +${logDx} cambia y aproximadamente un (100 × ${fmt(logB,3)}) × ${logDx} = ${sgnTight(pctApprox,1)} % (efecto porcentual constante → curva exponencial en euros).`, `Quick rule: raising x by +${logDx} changes y by roughly (100 × ${fmt(logB,3)}) × ${logDx} = ${sgnTight(pctApprox,1)}% (constant percentage effect → exponential curve in dollars).`);
+    exEl.textContent = L(`Cambio porcentual exacto 100·(e^(b₁·Δx) − 1): ${sgnTight(pctExact,1)} %.`, `Exact percentage change 100·(e^(b₁·Δx) − 1): ${sgnTight(pctExact,1)}%.`);
+  } else {
+    const pctApprox = logB * logDx;
+    const pctExact = 100 * (Math.pow(1 + logDx/100, logB) - 1);
+    eqEl.innerHTML = `${mW(`ln(${mV('y')})`)} = ${fmt(M.a,1)} ${sgn(logB,2)} · ln(${mV('x')})`;
+    bigEl.textContent = `${sgnTight(pctApprox,1)} %`;
+    bigEl.className = 'big-n' + (pctApprox < 0 ? ' bad' : '');
+    msgEl.textContent = L(`Elasticidad = ${fmt(logB,2)}: si x sube un +${logDx} %, y cambia aproximadamente un ${sgnTight(pctApprox,1)} %.`, `Elasticity = ${fmt(logB,2)}: a +${logDx}% increase in x changes y by roughly ${sgnTight(pctApprox,1)}%.`);
+    exEl.textContent = L(`Cambio exacto con (1 + ${logDx}/100)^b₁ − 1: ${sgnTight(pctExact,1)} %.`, `Exact change using (1 + ${logDx}/100)^b₁ − 1: ${sgnTight(pctExact,1)}%.`);
+  }
+
+  // Exact Slide 38 R Output + Slide 39 Airline ticket elasticity + Q2 flip cards
+  document.getElementById('w11LogR').innerHTML =
+`&gt; summary(lm(log(wage) ~ ed, data = d))
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)
+(Intercept) 5.838779   0.030997  188.37  &lt; 2e-16 ***
+ed          <b class="hl">0.065204</b>   0.002358   27.65  &lt; 2e-16 ***
+---
+Residual standard error: 0.4243 on 4163 degrees of freedom
+Multiple R-squared: 0.1552,  Adjusted R-squared: 0.155`;
+
+  document.getElementById('w11AirF').innerHTML =
+    `${mW(`ln(${mV('ticketsales')})`)} = 10${L(',', '.')}5 − <span class="hr">1${L(',', '.')}2</span> · ln(${mV('price')})${mSep}⇒${mSep}${L('subir el precio un +1 % reduce las ventas un −1,2 % (demanda elástica)', 'a +1% price rise lowers ticket sales by −1.2% (elastic demand)')}`;
+
+  const q2 = lang==='es' ? [
+    {q:'En log(wage) = 5,84 + 0,065·ed, ¿cómo se lee 0,065?', a:'Log-level: un año extra de educación se asocia de media con un +6,5 % más de salario (100 × 0,065).'},
+    {q:'En log(ticketsales) = 10,5 − 1,2·log(price), ¿si el precio sube un 10 %?', a:'Log-log (elasticidad): las ventas de billetes caen aproximadamente un 12 % (10 % × −1,2).'},
+    {q:'En polrts = a + 1,51·log(gdp), ¿cómo se lee 1,51?', a:'Level-log (como gdpcln en W08–W10): un +1 % de PIB se asocia con +0,0151 puntos de derechos políticos (1,51 / 100), o un +10 % con +0,15 puntos.'},
+    {q:'¿Puedo aplicar log() a una variable con ceros o valores negativos?', a:'No: ln(0) = −∞ y ln(negativo) no existe. Por eso funciona mejor con precios, salarios, PIB o ventas (valores > 1).'}
+  ] : [
+    {q:'In log(wage) = 5.84 + 0.065·ed, how do you read 0.065?', a:'Log-level: one extra year of education is associated on average with +6.5% higher wages (100 × 0.065).'},
+    {q:'In log(ticketsales) = 10.5 − 1.2·log(price), what if price rises 10%?', a:'Log-log (elasticity): predicted ticket sales fall by roughly 12% (10% × −1.2).'},
+    {q:'In polrts = a + 1.51·log(gdp), how do you read 1.51?', a:'Level-log (like gdpcln in W08–W10): a +1% GDP rise goes with +0.0151 political rights points (1.51 / 100), or +10% with +0.15 points.'},
+    {q:'Can you take log() of a variable with zeros or negatives?', a:'No: ln(0) = −∞ and ln(negative) is undefined. That’s why logs work best for prices, wages, GDP, or sales (> 1).'}
+  ];
+  const q2Box = document.getElementById('w11Q2'); q2Box.innerHTML = '';
+  q2.forEach((item, i) => {
+    const b = document.createElement('button');
+    if (q2St[i]) b.className = 'open';
+    b.innerHTML = `<span class="q">${item.q}</span><span class="a">${q2St[i] ? item.a : T11[lang].tapSee}</span>`;
+    b.setAttribute('aria-expanded', !!q2St[i]);
+    b.onclick = () => { q2St[i] = !q2St[i]; renderLog(); };
+    q2Box.appendChild(b);
+  });
+}
+function switchLog(k){
+  logMode = k;
+  logB = LOG_MODES[k].bDef;
+  logDx = LOG_MODES[k].dxDef;
+  renderLog();
+}
+document.getElementById('w11LogB').addEventListener('input', e => { logB = +e.target.value; renderLog(); });
+document.getElementById('w11LogDx').addEventListener('input', e => { logDx = +e.target.value; renderLog(); });
+document.getElementById('w11LogScale').addEventListener('change', renderLog);
+
+/* ---------- 7. SUMMARY LADDER & FINAL EXAM FORMULA SHEET (Slide 3) ---------- */
+function renderSumExam(){
+  const lad = lang==='es' ? [
+    ['Interacción dummy × X','Rompe las rectas paralelas: el grupo z = 0 tiene pendiente b₁ y el grupo z = 1 tiene pendiente b₁ + b₃.'],
+    ['Interacción continua × X','La pendiente es ∂y/∂x = b₁ + b₃·z. Recuerda: b₁ es solo el efecto cuando z = 0, nunca el efecto global. Usa gráficos de efectos marginales con IC al 95 %.'],
+    ['Regresión cuadrática','MCO trata x² como una columna más. La pendiente cambia en cada x (∂y/∂x = b₁ + 2b₂x) y el pico/valle está en x* = −b₁/(2b₂).'],
+    ['Logaritmos (4 casos)','La variable que lleva ln se lee en %. Log-level → %Δy ≈ 100·b₁·Δx; level-log → Δy ≈ (b₁/100)·%Δx; log-log → elasticidad b₁.']
+  ] : [
+    ['Dummy × X interaction','Breaks parallel lines: group z = 0 has slope b₁ and group z = 1 has slope b₁ + b₃.'],
+    ['Continuous × X interaction','Slope is ∂y/∂x = b₁ + b₃·z. Remember: b₁ is only the effect at z = 0, never a “main effect”. Always inspect a marginal effects plot with 95% CIs.'],
+    ['Quadratic regression','OLS treats x² as just another column. Slope varies with x (∂y/∂x = b₁ + 2b₂x), and the peak/valley sits at x* = −b₁/(2b₂).'],
+    ['Log models (4 cases)','Whichever variable is logged is read in %. Log-level → %Δy ≈ 100·b₁·Δx; level-log → Δy ≈ (b₁/100)·%Δx; log-log → elasticity b₁.']
+  ];
+  document.getElementById('w11Ladder').innerHTML = lad.map((c, i) => `<div class="rung"><span class="k">${i+1}</span><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+
+  const exam = [
+    ['Estadístico t', 't-statistic', 'W07', '#contraste', `${mV('t')} = ${mF(`${mV('b')} − ${mV('H')}<sub>0</sub>`, 's.e.')}`, L('Cuántos errores estándar separan b de H₀ (normalmente 0). Si |t| > ~2, p < 0,05.', 'How many standard errors separate b from H₀ (usually 0). If |t| > ~2, p < 0.05.')],
+    ['Pendiente MCO', 'OLS slope', 'W07', '#regresion', `${mV('b')} = ${mF(`cov(${mV('x')}, ${mV('y')})`, `var(${mV('x')})`)}`, L('Covariación de x e y dividida entre la variación de x por sí sola.', 'Covariation of x and y divided by x’s own variance.')],
+    ['Recta de regresión', 'Regression line', 'W07', '#regresion', `${mH(mV('y'))}<sub>${mV('i')}</sub> = ${mV('a')} + ${mV('b')}${mV('x')}<sub>${mV('i')}</sub>`, L('Predicción lineal: constante a (cuando x = 0) más pendiente b por x.', 'Linear prediction: intercept a (at x = 0) plus slope b times x.')],
+    ['Error estándar de b', 'Standard error of b', 'W07', '#contraste', `se(β) = ${mF('RMSE', `${mV('s')}<sub>${mV('x')}</sub>`)} &nbsp; (${mF('RMSE', mR(`${mS}(${mV('x')}<sub>${mV('i')}</sub> − ${mB(mV('x'))})<sup>2</sup>`))})`, L('Sube con el ruido (RMSE) y baja con más muestra o más dispersión en x.', 'Grows with noise (RMSE) and shrinks with larger n or more spread in x.')],
+    ['Bondad de ajuste R²', 'Goodness of fit R²', 'W08', '#r2', `${mV('R')}<sup>2</sup> = ${mF('RSS', 'TSS')} = ${mF(`${mS}<sub>${mV('i')}</sub>(${mH(mV('y'))}<sub>${mV('i')}</sub> − ${mB(mV('y'))})<sup>2</sup>`, `${mS}<sub>${mV('i')}</sub>(${mV('y')}<sub>${mV('i')}</sub> − ${mB(mV('y'))})<sup>2</sup>`)}`, L('Proporción de la varianza de y explicada por el modelo (entre 0 y 1).', 'Share of y’s variance explained by the model (between 0 and 1).')],
+    ['Dirección del sesgo OVB', 'Direction of OVB bias', 'W09', '#ovb', `${L('sesgo', 'bias')} ≈ β<sub>2</sub> × corr(${mV('x')}<sub>1</sub>, ${mV('x')}<sub>2</sub>)`, L('Multiplica el signo del efecto de la omitida sobre y por su correlación con x₁.', 'Multiply the sign of the omitted variable’s effect on y by its correlation with x₁.')],
+    ['VIF y tolerancia', 'VIF & tolerance', 'W09', '#diag', `${mR('VIF')}${mSep}${L('tolerancia', 'tolerance')} = ${mF('1', 'VIF')} = 1 − ${mV('R')}<sup>2</sup><sub>${mV('j')}</sub>`, L('√VIF dice por cuánto se multiplica el error estándar; 1/VIF es la variación propia de Xⱼ.', '√VIF is the s.e. inflation factor; 1/VIF is Xⱼ’s own unshared variance.')],
+    ['Influencia de un outlier', 'Outlier influence', 'W10', '#out', `${L('influencia = palanca × discrepancia', 'influence = leverage × discrepancy')}`, L('Un punto solo mueve la recta si es extremo en X (palanca) y se sale del patrón en Y (discrepancia).', 'A point pulls the line only when it is extreme in X (leverage) and off-pattern in Y (discrepancy).')],
+    ['Modelo de interacción', 'Interaction model', 'W11', '#w11int', `${mV('y')} = ${mV('a')} + ${mV('b')}<sub>1</sub>${mV('x')} + ${mV('b')}<sub>2</sub>${mV('z')} + ${mV('b')}<sub>3</sub>(${mV('x')} × ${mV('z')}) + ε`, L('Permite que el efecto de x dependa de z (incluir siempre x, z y su producto).', 'Lets x’s effect depend on z (always include x, z, and their product).')],
+    ['Efecto marginal (interacción)', 'Marginal effect (interaction)', 'W11', '#w11con', `${mF(`∂${mV('y')}`, `∂${mV('x')}`)} = ${mV('b')}<sub>1</sub> + ${mV('b')}<sub>3</sub> · ${mV('z')}`, L('Pendiente de x condicionada a z. Ojo: b₁ es solo cuando z = 0.', 'Slope of x conditional on z. Watch out: b₁ is only when z = 0.')],
+    ['Ajuste cuadrático', 'Quadratic fit', 'W11', '#w11quad', `${mV('y')} = ${mV('a')} + ${mV('b')}<sub>1</sub>${mV('x')} + ${mV('b')}<sub>2</sub>${mV('x')}<sup>2</sup> + ${mV('b')}<sub>3</sub>${mV('z')} + ${mV('e')}${mSep}${mF(`∂${mV('y')}`, `∂${mV('x')}`)} = ${mV('b')}<sub>1</sub> + 2${mV('b')}<sub>2</sub>${mV('x')}`, L('Captura curvas ∩ o ∪ con MCO. Vértice en x* = −b₁ / (2b₂).', 'Captures ∩ or ∪ curves with OLS. Turning point at x* = −b₁ / (2b₂).')]
+  ];
+  document.getElementById('w11Exam').innerHTML = exam.map(([es, en, wk, href, f, note]) =>
+    `<div class="excard"><div class="exh"><h3>${L(es, en)}</h3><a class="wk" href="${href}">${wk} →</a></div><div class="exf">${f}</div><p>${note}</p></div>`
+  ).join('');
+}
+
+function applyLang11(){
+  document.querySelectorAll('[data-i18n11]').forEach(e => {
+    const v = T11[lang][e.dataset.i18n11];
+    if (typeof v === 'string') e.innerHTML = v;
+  });
+  document.querySelectorAll('.topic[data-topic="w11"] .info').forEach(b => b.setAttribute('aria-label', L('Saber más', 'Learn more')));
+  renderDummyInt();
+  renderDumStatic();
+  renderDer();
+  renderCon();
+  renderQuad();
+  renderAge();
+  renderLog();
+  renderSumExam();
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+  lang = b.dataset.lang;
+  applyLang11();
+}));
+applyLang11();
+})();
 </script>
 </body>
 </html>
